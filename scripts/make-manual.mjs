@@ -306,7 +306,6 @@ workflows.push({name:'Which facilities stand on ground below the sea level proje
   {click:'#configure-step',label:'Configure…',opens:RULES},
   {choose:'ruleset-choice',label:'Ruleset',value:'authored',shown:'Write rules for this step',dialog:RULES},
   {click:'#ruleset-config #config-apply',label:'Apply',dialog:RULES},
-  {choose:'ruleset-records',label:'Records arrive as',value:'table',shown:'A table',dialog:RULES},
   {click:'#rule-editor #config-apply',label:'Apply',dialog:RULES},
   {connect:{from:'nearest',to:'height',port:'subjects'}},
   {select:'height'},

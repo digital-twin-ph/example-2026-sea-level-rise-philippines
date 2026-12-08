@@ -161,7 +161,7 @@
     },
     {
      "fill": "source-label",
-     "label": "Name",
+     "label": "Label",
      "value": "AR6 projection sites"
     },
     {
@@ -226,7 +226,7 @@
     },
     {
      "fill": "map-label",
-     "label": "Results tab name",
+     "label": "Label",
      "value": "Facilities and gauges"
     },
     {
@@ -384,7 +384,7 @@
     },
     {
      "fill": "source-label",
-     "label": "Name",
+     "label": "Label",
      "value": "AR6 projection sites"
     },
     {
@@ -1554,7 +1554,7 @@
     },
     {
      "fill": "source-label",
-     "label": "Name",
+     "label": "Label",
      "value": "AR6 projection sites"
     },
     {

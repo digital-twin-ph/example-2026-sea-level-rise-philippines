@@ -27,7 +27,7 @@ const steps={
     // which is the only reason the test passed: this generator had drifted from its own output, so regenerating it
     // would have replaced two working steps with ones that click nothing.
     {click:'#config-apply',label:'Apply'},
-    {fill:'source-label',label:'Name',value:label},
+    {fill:'source-label',label:'Label',value:label},
     {click:'[data-label-form="source-label"] button',label:'Apply label'}],
   // THE FACILITIES, AS A PERSON FINDS THEM: Find health facilities, the Humanitarian OpenStreetMap Team's country
   // export, kept where they fall in the study area. Hospitals and clinics with a name are its defaults.
@@ -218,7 +218,7 @@ workflows.push({name:'Which tide gauge’s projection applies to each facility, 
   {click:'#add-point-input',label:'Add point input'},
   {connect:{from:'sites',to:'map',port:'points_2'}},
   {select:'map'},
-  {fill:'map-label',label:'Results tab name',value:'Facilities and gauges'},
+  {fill:'map-label',label:'Label',value:'Facilities and gauges'},
   {add:'table_output',as:'table'},
   {connect:{from:'nearest',to:'table',port:'table'}},
   {run:true},

@@ -1,4 +1,5 @@
-"""Cut the two grids this example reads around Manila from where they are published, reading only what is needed.
+"""Cut the two grids this example reads around each tide gauge's city from where they are published, reading only what
+is needed.
 
     python -I scripts/make_grid_subsets.py data/
 
@@ -9,10 +10,10 @@ EGM2008 needs no subset: cdn.proj.org allows it, and Fieldwork reads it there.
 - DTU25MSS (Andersen and Nilsson, DTU Space, doi:10.11583/DTU.29412275, CC BY 4.0): the mean sea surface of 1993-2012
   above the WGS84 ellipsoid, 0.01 degree. Its values sit at grid nodes, and the subset keeps them so (PixelIsPoint).
 - DeltaDTM v1.1 (Pronk et al. 2024, doi:10.4121/21997565, CC BY 4.0): bare ground above EGM2008, 1 arcsecond, from
-  the two tiles inside Asia.zip that cover the study area. A value of 30 is DeltaDTM's ceiling, not a height.
+  the tiles inside Asia.zip that cover each place; a tile DeltaDTM does not hold (no coast in it) is skipped. A value of 30 is DeltaDTM's ceiling, not a height.
 
 Both are written unchanged in value, as single-band GeoTIFFs in EPSG:4326, deflate-compressed. Needs h5py, numpy and
-rasterio. Reads about 30 MB.
+rasterio. Reads about 15 MB a tile.
 """
 from __future__ import annotations
 
@@ -31,9 +32,27 @@ from rasterio.windows import from_bounds
 
 DTU = "https://ndownloader.figshare.com/files/55747802"  # DTU25MSS_WGS84.nc, 2,947,503,242 bytes
 ASIA = "https://data.4tu.nl/file/1da2e70f-6c4d-4b03-86bd-b53e789cc629/672eba4c-1334-44c6-8119-8879ded25912"
-TILES = ["DeltaDTM_v1_1_N14E120.tif", "DeltaDTM_v1_1_N14E121.tif"]
-# The study area, 120.93-121.05 E and 14.52-14.68 N, with room around it.
-WEST, EAST, SOUTH, NORTH = 120.90, 121.10, 14.50, 14.70
+# EACH PLACE IS A TIDE GAUGE'S CITY OR MUNICIPALITY (the practitioner, 2026-12-09: "Manila needs its list of hospitals
+# for those places where tide gauges are", then "The city it stands in"): its bounds in geoBoundaries' PHL ADM3
+# (gbOpen, 2020, CC BY 3.0 IGO), with 0.02 degrees around. Manila keeps its first box, which holds the City of Manila's
+# fourteen ADM3 districts, so its files are as they were.
+PLACES = {
+    "manila": (120.90, 14.50, 121.10, 14.70),
+    "jolo": (120.97, 6.02, 121.04, 6.09),
+    "cebu": (123.75, 10.23, 123.95, 10.52),
+    "legazpi": (123.66, 12.96, 123.89, 13.28),
+    "davao": (125.20, 6.94, 125.71, 7.59),
+    "tacloban": (124.86, 11.16, 125.06, 11.38),
+    "surigao": (125.40, 9.64, 125.77, 9.95),
+    "san-jose": (120.95, 12.13, 121.29, 12.71),
+}
+
+
+def tiles(west: float, south: float, east: float, north: float) -> list[str]:
+    """DeltaDTM's one-degree tiles, named by their south-west corner, that the box touches."""
+    import math
+    return [f"DeltaDTM_v1_1_N{lat:02d}E{lon:03d}.tif" for lat in range(math.floor(south), math.floor(north) + 1)
+            for lon in range(math.floor(west), math.floor(east) + 1)]
 
 
 class HTTPRange(io.RawIOBase):
@@ -76,13 +95,13 @@ class HTTPRange(io.RawIOBase):
         return n
 
 
-def dtu_subset(path: str) -> None:
-    with h5py.File(HTTPRange(DTU), "r") as h:
-        lat, lon = h["latitude"][:], h["longitude"][:]
-        r0, r1 = int(np.searchsorted(lat, SOUTH - 1e-9)), int(np.searchsorted(lat, NORTH + 1e-9))
-        c0, c1 = int(np.searchsorted(lon, WEST - 1e-9)), int(np.searchsorted(lon, EAST + 1e-9))
-        mss = h["mss"][r0:r1, c0:c1][::-1]  # north first, as a GeoTIFF is written
-        north_node, west_node = float(lat[r1 - 1]), float(lon[c0])
+def dtu_subset(h, path: str, box: tuple[float, float, float, float]) -> None:
+    WEST, SOUTH, EAST, NORTH = box
+    lat, lon = h["latitude"][:], h["longitude"][:]
+    r0, r1 = int(np.searchsorted(lat, SOUTH - 1e-9)), int(np.searchsorted(lat, NORTH + 1e-9))
+    c0, c1 = int(np.searchsorted(lon, WEST - 1e-9)), int(np.searchsorted(lon, EAST + 1e-9))
+    mss = h["mss"][r0:r1, c0:c1][::-1]  # north first, as a GeoTIFF is written
+    north_node, west_node = float(lat[r1 - 1]), float(lon[c0])
     profile = dict(driver="GTiff", width=mss.shape[1], height=mss.shape[0], count=1, dtype="float64", crs="EPSG:4326",
                    # A node grid: the tie point is the first node. rasterio writes AREA_OR_POINT from the tag below.
                    transform=from_origin(west_node - 0.005, north_node + 0.005, 0.01, 0.01), compress="deflate")
@@ -93,10 +112,13 @@ def dtu_subset(path: str) -> None:
     print(path, mss.shape)
 
 
-def deltadtm_subset(path: str) -> None:
-    zip_file = zipfile.ZipFile(HTTPRange(ASIA, block=4 << 20))
+def deltadtm_subset(zip_file, path: str, box: tuple[float, float, float, float]) -> None:
+    WEST, SOUTH, EAST, NORTH = box
+    held = set(zip_file.namelist())
+    names = [n for n in tiles(*box) if n in held]
+    print(path, "tiles", names, "not held", [n for n in tiles(*box) if n not in held])
     sources = []
-    for name in TILES:
+    for name in names:
         memory = MemoryFile(zip_file.read(name))
         sources.append(memory.open())
     # CUT ON THE SOURCE'S OWN CELL EDGES. Bounds that fall between them make merge resample, shifting every cell by a
@@ -118,5 +140,10 @@ def deltadtm_subset(path: str) -> None:
 
 if __name__ == "__main__":
     folder = sys.argv[1].rstrip("/")
-    dtu_subset(f"{folder}/dtu25mss-manila.tif")
-    deltadtm_subset(f"{folder}/deltadtm-manila.tif")
+    chosen = sys.argv[2:] or list(PLACES)
+    with h5py.File(HTTPRange(DTU), "r") as h:
+        for place in chosen:
+            dtu_subset(h, f"{folder}/dtu25mss-{place}.tif", PLACES[place])
+    zip_file = zipfile.ZipFile(HTTPRange(ASIA, block=4 << 20))
+    for place in chosen:
+        deltadtm_subset(zip_file, f"{folder}/deltadtm-{place}.tif", PLACES[place])

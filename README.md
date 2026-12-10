@@ -71,8 +71,9 @@ checks made. Eight works are cited.
 5. **Where is the ground below the 2100 sea level, at Manila and Surigao?** The level at each gauge,
    above EGM2008: the sea surface above the geoid, plus the shift, plus the rise. Two ways to draw where the ground
    is below it: **Contour lines** gives the area as polygons, **Clip raster** keeps only the ground's cells below
-   it. The Department of Health registry's hospitals are on each map. Nothing is drawn at the other six gauges,
-   where the level is not established.
+   it. The Department of Health registry's hospitals are on each map. A third map shows each city's ground, its
+   heights in colour with hillshade under them. Nothing is drawn at the other six gauges, where the level is not
+   established.
 
 ## What this does not say
 

@@ -1894,6 +1894,66 @@
      "value": "1"
     },
     {
+     "fill": "raster-source-title",
+     "label": "Dataset title",
+     "value": "EGM2008 geoid heights (PROJ grid us_nga_egm08_25.tif)",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-provider",
+     "label": "Provider / publisher",
+     "value": "US National Geospatial-Intelligence Agency; grid published by PROJ",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-sourceURL",
+     "label": "Dataset landing page URL",
+     "value": "https://cdn.proj.org/",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-downloadURL",
+     "label": "Original asset download URL",
+     "value": "https://cdn.proj.org/us_nga_egm08_25.tif",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-identifier",
+     "label": "DOI or other identifier",
+     "value": "doi:10.1029/2011JB008916",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-citation",
+     "label": "Recommended citation",
+     "value": "Pavlis, N. K., Holmes, S. A., Kenyon, S. C., and Factor, J. K. 2012. The development and evaluation of the Earth Gravitational Model 2008 (EGM2008). Journal of Geophysical Research: Solid Earth 117, B04406.",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-license",
+     "label": "License / terms",
+     "value": "Public domain",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-version",
+     "label": "Product / release version",
+     "value": "EGM2008, 2.5 arcminute grid",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-units",
+     "label": "Pixel value units",
+     "value": "m",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-notes",
+     "label": "Methods, limitations and source notes",
+     "value": "The geoid’s height above the WGS84 ellipsoid. Values at grid nodes. Only the window around the study area is read.",
+     "dialog": "Raster input"
+    },
+    {
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Raster input"
@@ -1930,6 +1990,66 @@
      "value": "1"
     },
     {
+     "fill": "raster-source-title",
+     "label": "Dataset title",
+     "value": "DTU25MSS mean sea surface",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-provider",
+     "label": "Provider / publisher",
+     "value": "DTU Space",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-sourceURL",
+     "label": "Dataset landing page URL",
+     "value": "https://doi.org/10.11583/DTU.29412275",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-identifier",
+     "label": "DOI or other identifier",
+     "value": "doi:10.11583/DTU.29412275",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-citation",
+     "label": "Recommended citation",
+     "value": "Andersen, O. B., and Nilsson, B. 2025. DTU25MSS. DTU Space.",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-license",
+     "label": "License / terms",
+     "value": "CC BY 4.0",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-version",
+     "label": "Product / release version",
+     "value": "DTU25MSS",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-temporalCoverage",
+     "label": "Year or temporal coverage",
+     "value": "1993–2012",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-units",
+     "label": "Pixel value units",
+     "value": "m",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-notes",
+     "label": "Methods, limitations and source notes",
+     "value": "The mean sea surface above the WGS84 ellipsoid, 0.01°, values at grid nodes as published. data/dtu25mss-manila.tif is cut from DTU25MSS_WGS84.nc by scripts/make_grid_subsets.py, values unchanged.",
+     "dialog": "Raster input"
+    },
+    {
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Raster input"
@@ -1964,6 +2084,60 @@
      "choose": "raster-padding",
      "label": "Extra source coverage (when preparing a file)",
      "value": "1"
+    },
+    {
+     "fill": "raster-source-title",
+     "label": "Dataset title",
+     "value": "DeltaDTM: a global coastal digital terrain model",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-provider",
+     "label": "Provider / publisher",
+     "value": "4TU.ResearchData",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-sourceURL",
+     "label": "Dataset landing page URL",
+     "value": "https://data.4tu.nl/datasets/1da2e70f-6c4d-4b03-86bd-b53e789cc629",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-identifier",
+     "label": "DOI or other identifier",
+     "value": "doi:10.4121/21997565",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-citation",
+     "label": "Recommended citation",
+     "value": "Pronk, M., et al. 2024. DeltaDTM: A global coastal digital terrain model. Scientific Data 11, 273. doi:10.1038/s41597-024-03091-9",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-license",
+     "label": "License / terms",
+     "value": "CC BY 4.0",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-version",
+     "label": "Product / release version",
+     "value": "v1.1",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-units",
+     "label": "Pixel value units",
+     "value": "m",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-notes",
+     "label": "Methods, limitations and source notes",
+     "value": "Bare ground above EGM2008, 1 arcsecond. 30 is its ceiling, not a height. data/deltadtm-manila.tif is cut from tiles N14E120 and N14E121 by scripts/make_grid_subsets.py, values unchanged.",
+     "dialog": "Raster input"
     },
     {
      "click": "#config-apply",
@@ -4049,6 +4223,66 @@
      "value": "1"
     },
     {
+     "fill": "raster-source-title",
+     "label": "Dataset title",
+     "value": "EGM2008 geoid heights (PROJ grid us_nga_egm08_25.tif)",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-provider",
+     "label": "Provider / publisher",
+     "value": "US National Geospatial-Intelligence Agency; grid published by PROJ",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-sourceURL",
+     "label": "Dataset landing page URL",
+     "value": "https://cdn.proj.org/",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-downloadURL",
+     "label": "Original asset download URL",
+     "value": "https://cdn.proj.org/us_nga_egm08_25.tif",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-identifier",
+     "label": "DOI or other identifier",
+     "value": "doi:10.1029/2011JB008916",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-citation",
+     "label": "Recommended citation",
+     "value": "Pavlis, N. K., Holmes, S. A., Kenyon, S. C., and Factor, J. K. 2012. The development and evaluation of the Earth Gravitational Model 2008 (EGM2008). Journal of Geophysical Research: Solid Earth 117, B04406.",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-license",
+     "label": "License / terms",
+     "value": "Public domain",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-version",
+     "label": "Product / release version",
+     "value": "EGM2008, 2.5 arcminute grid",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-units",
+     "label": "Pixel value units",
+     "value": "m",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-notes",
+     "label": "Methods, limitations and source notes",
+     "value": "The geoid’s height above the WGS84 ellipsoid. Values at grid nodes. Only the window around the study area is read.",
+     "dialog": "Raster input"
+    },
+    {
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Raster input"
@@ -4082,6 +4316,66 @@
      "value": "1"
     },
     {
+     "fill": "raster-source-title",
+     "label": "Dataset title",
+     "value": "DTU25MSS mean sea surface",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-provider",
+     "label": "Provider / publisher",
+     "value": "DTU Space",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-sourceURL",
+     "label": "Dataset landing page URL",
+     "value": "https://doi.org/10.11583/DTU.29412275",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-identifier",
+     "label": "DOI or other identifier",
+     "value": "doi:10.11583/DTU.29412275",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-citation",
+     "label": "Recommended citation",
+     "value": "Andersen, O. B., and Nilsson, B. 2025. DTU25MSS. DTU Space.",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-license",
+     "label": "License / terms",
+     "value": "CC BY 4.0",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-version",
+     "label": "Product / release version",
+     "value": "DTU25MSS",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-temporalCoverage",
+     "label": "Year or temporal coverage",
+     "value": "1993–2012",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-units",
+     "label": "Pixel value units",
+     "value": "m",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-notes",
+     "label": "Methods, limitations and source notes",
+     "value": "The mean sea surface above the WGS84 ellipsoid, 0.01°, values at grid nodes as published. data/dtu25mss-manila.tif is cut from DTU25MSS_WGS84.nc by scripts/make_grid_subsets.py, values unchanged.",
+     "dialog": "Raster input"
+    },
+    {
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Raster input"
@@ -4113,6 +4407,60 @@
      "choose": "raster-padding",
      "label": "Extra source coverage (when preparing a file)",
      "value": "1"
+    },
+    {
+     "fill": "raster-source-title",
+     "label": "Dataset title",
+     "value": "DeltaDTM: a global coastal digital terrain model",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-provider",
+     "label": "Provider / publisher",
+     "value": "4TU.ResearchData",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-sourceURL",
+     "label": "Dataset landing page URL",
+     "value": "https://data.4tu.nl/datasets/1da2e70f-6c4d-4b03-86bd-b53e789cc629",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-identifier",
+     "label": "DOI or other identifier",
+     "value": "doi:10.4121/21997565",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-citation",
+     "label": "Recommended citation",
+     "value": "Pronk, M., et al. 2024. DeltaDTM: A global coastal digital terrain model. Scientific Data 11, 273. doi:10.1038/s41597-024-03091-9",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-license",
+     "label": "License / terms",
+     "value": "CC BY 4.0",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-version",
+     "label": "Product / release version",
+     "value": "v1.1",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-units",
+     "label": "Pixel value units",
+     "value": "m",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-notes",
+     "label": "Methods, limitations and source notes",
+     "value": "Bare ground above EGM2008, 1 arcsecond. 30 is its ceiling, not a height. data/deltadtm-manila.tif is cut from tiles N14E120 and N14E121 by scripts/make_grid_subsets.py, values unchanged.",
+     "dialog": "Raster input"
     },
     {
      "click": "#config-apply",
@@ -4206,6 +4554,66 @@
      "value": "1"
     },
     {
+     "fill": "raster-source-title",
+     "label": "Dataset title",
+     "value": "EGM2008 geoid heights (PROJ grid us_nga_egm08_25.tif)",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-provider",
+     "label": "Provider / publisher",
+     "value": "US National Geospatial-Intelligence Agency; grid published by PROJ",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-sourceURL",
+     "label": "Dataset landing page URL",
+     "value": "https://cdn.proj.org/",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-downloadURL",
+     "label": "Original asset download URL",
+     "value": "https://cdn.proj.org/us_nga_egm08_25.tif",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-identifier",
+     "label": "DOI or other identifier",
+     "value": "doi:10.1029/2011JB008916",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-citation",
+     "label": "Recommended citation",
+     "value": "Pavlis, N. K., Holmes, S. A., Kenyon, S. C., and Factor, J. K. 2012. The development and evaluation of the Earth Gravitational Model 2008 (EGM2008). Journal of Geophysical Research: Solid Earth 117, B04406.",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-license",
+     "label": "License / terms",
+     "value": "Public domain",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-version",
+     "label": "Product / release version",
+     "value": "EGM2008, 2.5 arcminute grid",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-units",
+     "label": "Pixel value units",
+     "value": "m",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-notes",
+     "label": "Methods, limitations and source notes",
+     "value": "The geoid’s height above the WGS84 ellipsoid. Values at grid nodes. Only the window around the study area is read.",
+     "dialog": "Raster input"
+    },
+    {
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Raster input"
@@ -4239,6 +4647,66 @@
      "value": "1"
     },
     {
+     "fill": "raster-source-title",
+     "label": "Dataset title",
+     "value": "DTU25MSS mean sea surface",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-provider",
+     "label": "Provider / publisher",
+     "value": "DTU Space",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-sourceURL",
+     "label": "Dataset landing page URL",
+     "value": "https://doi.org/10.11583/DTU.29412275",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-identifier",
+     "label": "DOI or other identifier",
+     "value": "doi:10.11583/DTU.29412275",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-citation",
+     "label": "Recommended citation",
+     "value": "Andersen, O. B., and Nilsson, B. 2025. DTU25MSS. DTU Space.",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-license",
+     "label": "License / terms",
+     "value": "CC BY 4.0",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-version",
+     "label": "Product / release version",
+     "value": "DTU25MSS",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-temporalCoverage",
+     "label": "Year or temporal coverage",
+     "value": "1993–2012",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-units",
+     "label": "Pixel value units",
+     "value": "m",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-notes",
+     "label": "Methods, limitations and source notes",
+     "value": "The mean sea surface above the WGS84 ellipsoid, 0.01°, values at grid nodes as published. data/dtu25mss-surigao.tif is cut from DTU25MSS_WGS84.nc by scripts/make_grid_subsets.py, values unchanged.",
+     "dialog": "Raster input"
+    },
+    {
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Raster input"
@@ -4270,6 +4738,60 @@
      "choose": "raster-padding",
      "label": "Extra source coverage (when preparing a file)",
      "value": "1"
+    },
+    {
+     "fill": "raster-source-title",
+     "label": "Dataset title",
+     "value": "DeltaDTM: a global coastal digital terrain model",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-provider",
+     "label": "Provider / publisher",
+     "value": "4TU.ResearchData",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-sourceURL",
+     "label": "Dataset landing page URL",
+     "value": "https://data.4tu.nl/datasets/1da2e70f-6c4d-4b03-86bd-b53e789cc629",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-identifier",
+     "label": "DOI or other identifier",
+     "value": "doi:10.4121/21997565",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-citation",
+     "label": "Recommended citation",
+     "value": "Pronk, M., et al. 2024. DeltaDTM: A global coastal digital terrain model. Scientific Data 11, 273. doi:10.1038/s41597-024-03091-9",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-license",
+     "label": "License / terms",
+     "value": "CC BY 4.0",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-version",
+     "label": "Product / release version",
+     "value": "v1.1",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-units",
+     "label": "Pixel value units",
+     "value": "m",
+     "dialog": "Raster input"
+    },
+    {
+     "fill": "raster-source-notes",
+     "label": "Methods, limitations and source notes",
+     "value": "Bare ground above EGM2008, 1 arcsecond. 30 is its ceiling, not a height. data/deltadtm-surigao.tif is cut from tile N09E125 by scripts/make_grid_subsets.py, values unchanged.",
+     "dialog": "Raster input"
     },
     {
      "click": "#config-apply",
@@ -5181,6 +5703,52 @@
      "value": "Manila: ground below the 2100 level"
     },
     {
+     "note": "Manila’s ground itself: DeltaDTM’s heights, with relief, to read the level’s polygons against."
+    },
+    {
+     "add": "map_output",
+     "as": "manilaRelief"
+    },
+    {
+     "connect": {
+      "from": "manilaArea",
+      "to": "manilaRelief",
+      "port": "area"
+     }
+    },
+    {
+     "connect": {
+      "from": "manilaGround",
+      "to": "manilaRelief",
+      "port": "raster"
+     }
+    },
+    {
+     "select": "manilaRelief"
+    },
+    {
+     "fill": "map-label",
+     "label": "Label",
+     "value": "Manila: the ground’s heights"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Map"
+    },
+    {
+     "choose": "raster-relief",
+     "label": "Relief",
+     "value": "under",
+     "shown": "Hillshade under the colours",
+     "dialog": "Map"
+    },
+    {
+     "click": "#map-config #config-apply",
+     "label": "Apply",
+     "dialog": "Map"
+    },
+    {
      "note": "Surigao’s level, its gauge’s row of the levels."
     },
     {
@@ -5326,6 +5894,52 @@
      "fill": "map-label",
      "label": "Label",
      "value": "Surigao: ground below the 2100 level"
+    },
+    {
+     "note": "Surigao’s ground itself: DeltaDTM’s heights, with relief, to read the level’s polygons against."
+    },
+    {
+     "add": "map_output",
+     "as": "surigaoRelief"
+    },
+    {
+     "connect": {
+      "from": "surigaoArea",
+      "to": "surigaoRelief",
+      "port": "area"
+     }
+    },
+    {
+     "connect": {
+      "from": "surigaoGround",
+      "to": "surigaoRelief",
+      "port": "raster"
+     }
+    },
+    {
+     "select": "surigaoRelief"
+    },
+    {
+     "fill": "map-label",
+     "label": "Label",
+     "value": "Surigao: the ground’s heights"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Map"
+    },
+    {
+     "choose": "raster-relief",
+     "label": "Relief",
+     "value": "under",
+     "shown": "Hillshade under the colours",
+     "dialog": "Map"
+    },
+    {
+     "click": "#map-config #config-apply",
+     "label": "Apply",
+     "dialog": "Map"
     },
     {
      "note": "Run. It stops at Contour lines and asks which column of the level’s table holds the level: the run has made the table, so its columns can now be chosen."

@@ -142,6 +142,23 @@ const RULES='Apply ruleset',SAMPLE='Sample a raster at points or over areas';
 const predicate=column=>`fwa:${column.replace(/[^A-Za-z0-9]+(.)/g,(_,c)=>c.toUpperCase()).replace(/[^A-Za-z0-9]/g,'')}`;
 const at=(r,part,extra='')=>`[data-rule="${r}"]${extra}[data-part="${part}"]`;
 const cond=(r,c)=>`[data-group="0"][data-condition="${c}"]`;
+// WHERE EACH RASTER COMES FROM, as the README's sources say, written into the raster's source fields (Fieldwork's labels).
+const SOURCE_LABELS={title:'Dataset title',provider:'Provider / publisher',sourceURL:'Dataset landing page URL',downloadURL:'Original asset download URL',
+  identifier:'DOI or other identifier',citation:'Recommended citation',license:'License / terms',version:'Product / release version',
+  temporalCoverage:'Year or temporal coverage',units:'Pixel value units',notes:'Methods, limitations and source notes'};
+const SOURCES={
+  egm:{title:'EGM2008 geoid heights (PROJ grid us_nga_egm08_25.tif)',provider:'US National Geospatial-Intelligence Agency; grid published by PROJ',
+    sourceURL:'https://cdn.proj.org/',downloadURL:'https://cdn.proj.org/us_nga_egm08_25.tif',identifier:'doi:10.1029/2011JB008916',
+    citation:'Pavlis, N. K., Holmes, S. A., Kenyon, S. C., and Factor, J. K. 2012. The development and evaluation of the Earth Gravitational Model 2008 (EGM2008). Journal of Geophysical Research: Solid Earth 117, B04406.',
+    license:'Public domain',version:'EGM2008, 2.5 arcminute grid',units:'m',notes:'The geoid’s height above the WGS84 ellipsoid. Values at grid nodes. Only the window around the study area is read.'},
+  mss:file=>({title:'DTU25MSS mean sea surface',provider:'DTU Space',sourceURL:'https://doi.org/10.11583/DTU.29412275',identifier:'doi:10.11583/DTU.29412275',
+    citation:'Andersen, O. B., and Nilsson, B. 2025. DTU25MSS. DTU Space.',license:'CC BY 4.0',version:'DTU25MSS',temporalCoverage:'1993–2012',units:'m',
+    notes:`The mean sea surface above the WGS84 ellipsoid, 0.01°, values at grid nodes as published. ${file} is cut from DTU25MSS_WGS84.nc by scripts/make_grid_subsets.py, values unchanged.`}),
+  ground:(file,tiles)=>({title:'DeltaDTM: a global coastal digital terrain model',provider:'4TU.ResearchData',sourceURL:'https://data.4tu.nl/datasets/1da2e70f-6c4d-4b03-86bd-b53e789cc629',
+    identifier:'doi:10.4121/21997565',citation:'Pronk, M., et al. 2024. DeltaDTM: A global coastal digital terrain model. Scientific Data 11, 273. doi:10.1038/s41597-024-03091-9',
+    license:'CC BY 4.0',version:'v1.1',units:'m',
+    notes:`Bare ground above EGM2008, 1 arcsecond. 30 is its ceiling, not a height. ${file} is cut from tile${tiles.length>1?'s':''} ${tiles.join(' and ')} by scripts/make_grid_subsets.py, values unchanged.`})};
+const describe=about=>Object.entries(about).map(([key,value])=>({fill:`raster-source-${key}`,label:SOURCE_LABELS[key],value,dialog:'Raster input'}));
 const rasterFrom=(as,area,source)=>[
   {add:'raster_input',as},{connect:{from:area,to:as,port:'area'}},{select:as},
   {click:'#prepare-raster',label:'Configure…'},
@@ -151,6 +168,7 @@ const rasterFrom=(as,area,source)=>[
     {click:'#raster-url-read',label:'Read'}]
    :[{file:'raster-file',label:'GeoTIFF or NetCDF file',path:source.path}]),
   {choose:'raster-padding',label:'Extra source coverage (when preparing a file)',value:'1'},
+  ...describe(source.about),
   {click:'#config-apply',label:'Apply',dialog:'Raster input'}];
 const sampleAt=(as,{points,raster,attribute,unit,bilinear})=>[
   {add:'sample_raster',as},{connect:{from:points,to:as,port:'points'}},{connect:{from:raster,to:as,port:'raster'}},{select:as},
@@ -301,11 +319,11 @@ workflows.push({name:'Which facilities stand on ground below the sea level proje
   ...steps.findFacilities('facilities','area'),
   ...steps.points('sites','data/ar6-projection-sites.geojson','AR6 projection sites'),
   {note:'The geoid, EGM2008, read where PROJ publishes it: only the window around the study area is fetched. Its values sit at grid nodes, and it says so.'},
-  ...rasterFrom('egm','area',{url:'https://cdn.proj.org/us_nga_egm08_25.tif'}),
+  ...rasterFrom('egm','area',{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm}),
   {note:'The mean sea surface of 1993–2012, DTU25MSS, from the subset in this repository: DTU’s server lets no browser read the whole file in parts. Download the whole file from DTU instead and choose it here, if you prefer.'},
-  ...rasterFrom('mss','area',{path:'data/dtu25mss-manila.tif'}),
+  ...rasterFrom('mss','area',{path:'data/dtu25mss-manila.tif',about:SOURCES.mss('data/dtu25mss-manila.tif')}),
   {note:'The ground, DeltaDTM, from the subset in this repository: bare ground above EGM2008, about 30 m cells, a mean absolute error of 0.45 m. A value of 30 is its ceiling, above its range.'},
-  ...rasterFrom('ground','area',{path:'data/deltadtm-manila.tif'}),
+  ...rasterFrom('ground','area',{path:'data/deltadtm-manila.tif',about:SOURCES.ground('data/deltadtm-manila.tif',['N14E120','N14E121'])}),
   {note:'At the gauges: the geoid and the sea surface, each read between the four nearest cells, as PROJ reads a geoid.'},
   ...sampleAt('gaugeGeoid',{points:'sites',raster:'egm',attribute:'egm2008_m',unit:'metres above the WGS84 ellipsoid',bilinear:true}),
   ...sampleAt('gaugeSea',{points:'gaugeGeoid',raster:'mss',attribute:'mss_m',unit:'metres above the WGS84 ellipsoid, 1993–2012',bilinear:true}),
@@ -440,12 +458,12 @@ workflows.push({name:'What does each tide gauge’s record say about the AR6 bas
 // projected rise. Only Manila and Surigao have every year the shift needs; at the other six the level is not
 // established, so nothing is drawn there.
 const CONTOUR='Contour lines',CLIP='Clip raster';
-const city=(c,{name,gauge,area,unit,mss,ground})=>[
+const city=(c,{name,gauge,area,unit,mss,ground,tiles})=>[
   {note:`${name}: its study area, the geoid read around it, and the two subsets in this repository.`},
   ...steps.area(`${c}Area`,area,unit),
-  ...rasterFrom(`${c}Egm`,`${c}Area`,{url:'https://cdn.proj.org/us_nga_egm08_25.tif'}),
-  ...rasterFrom(`${c}Mss`,`${c}Area`,{path:mss}),
-  ...rasterFrom(`${c}Ground`,`${c}Area`,{path:ground})];
+  ...rasterFrom(`${c}Egm`,`${c}Area`,{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm}),
+  ...rasterFrom(`${c}Mss`,`${c}Area`,{path:mss,about:SOURCES.mss(mss)}),
+  ...rasterFrom(`${c}Ground`,`${c}Area`,{path:ground,about:SOURCES.ground(ground,tiles)})];
 const pathways=(c,{name,gauge})=>[
   {note:`${name}’s level, its gauge’s row of the levels.`},
   ...steps.keep(`${c}Level`,'level','site_id',gauge),
@@ -468,7 +486,16 @@ const pathways=(c,{name,gauge})=>[
   {connect:{from:`${c}Below`,to:`${c}Map`,port:'polygons'}},
   {connect:{from:`${c}Clip`,to:`${c}Map`,port:'raster'}},
   {select:`${c}Map`},
-  {fill:'map-label',label:'Label',value:`${name}: ground below the 2100 level`}];
+  {fill:'map-label',label:'Label',value:`${name}: ground below the 2100 level`},
+  {note:`${name}’s ground itself: DeltaDTM’s heights, with relief, to read the level’s polygons against.`},
+  {add:'map_output',as:`${c}Relief`},
+  {connect:{from:`${c}Area`,to:`${c}Relief`,port:'area'}},
+  {connect:{from:`${c}Ground`,to:`${c}Relief`,port:'raster'}},
+  {select:`${c}Relief`},
+  {fill:'map-label',label:'Label',value:`${name}: the ground’s heights`},
+  {click:'#configure-step',label:'Configure\u2026',opens:'Map'},
+  {choose:'raster-relief',label:'Relief',value:'under',shown:'Hillshade under the colours',dialog:'Map'},
+  {click:'#map-config #config-apply',label:'Apply',dialog:'Map'}];
 const configurePathways=(c,{name})=>[
   {select:`${c}Below`},
   {click:'#configure-step',label:'Configure…',opens:CONTOUR},
@@ -478,8 +505,8 @@ const configurePathways=(c,{name})=>[
   {click:'#configure-step',label:'Configure…',opens:CLIP},
   {choose:'clip-level-column',label:'Keep only the cells below the level in “Select rows by value”: its column',value:'level_m',dialog:CLIP},
   {click:'#config-apply',label:'Apply',dialog:CLIP}];
-const MANILA={name:'Manila',gauge:'145',area:'data/manila-study-area.geojson',unit:'Manila coastal study area',mss:'data/dtu25mss-manila.tif',ground:'data/deltadtm-manila.tif'};
-const SURIGAO={name:'Surigao',gauge:'1708',area:'data/surigao-study-area.geojson',unit:'Surigao coastal study area',mss:'data/dtu25mss-surigao.tif',ground:'data/deltadtm-surigao.tif'};
+const MANILA={name:'Manila',gauge:'145',area:'data/manila-study-area.geojson',unit:'Manila coastal study area',mss:'data/dtu25mss-manila.tif',ground:'data/deltadtm-manila.tif',tiles:['N14E120','N14E121']};
+const SURIGAO={name:'Surigao',gauge:'1708',area:'data/surigao-study-area.geojson',unit:'Surigao coastal study area',mss:'data/dtu25mss-surigao.tif',ground:'data/deltadtm-surigao.tif',tiles:['N09E125']};
 workflows.push({name:'Where is the ground below the 2100 sea level, at Manila and Surigao?',steps:[
   ...steps.newWorkflow(),
   ...steps.name('Where is the ground below the 2100 sea level, at Manila and Surigao?'),

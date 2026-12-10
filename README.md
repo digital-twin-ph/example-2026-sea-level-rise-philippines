@@ -47,9 +47,11 @@ time, so a later retrieval may find a different number; the project records when
 
 ## Workflows
 
-The project file `fieldwork-project.json.gz` holds the workflows and a write-up of fourteen notes, as it would be
-submitted: the question and the datum diagram in the Introduction, sources and methods, the two findings, and in the
-Discussion what the land's motion means, why this is not a flood map, and the checks made. Eight works are cited.
+The project file `fieldwork-project.json.gz` holds the workflows and a write-up of twenty notes, the diagram among them, as it would be
+submitted: the question and the datum diagram in the Introduction; sources and methods, with how to read the diagram
+and the two parts of the offset; the findings, from the gauges to the sea level projected at Manila and Surigao; and in
+the Discussion what the land's motion means, why a few centimetres are kept, why this is not a flood map, and the
+checks made. Eight works are cited.
 `manual.json` builds all of it from an empty canvas.
 
 1. **Which tide gauge's projection applies to each facility, and how far is it?** **Measure distance** finds each
@@ -62,6 +64,15 @@ Discussion what the land's motion means, why this is not a flood map, and the ch
    each facility and the sea surface and geoid at each gauge. Rules written on the canvas put the ground above the AR6
    baseline, and the published ruleset *Compare a projected rise with an elevation* sets the rise against it:
    **16 of 194**. A check in Python on the source files gives the same.
+4. **What does each tide gauge's record say about the AR6 baseline?** The eight gauges' annual means, downloaded
+   from PSMSL (its terms allow no copy here), read by Tabular data. The shift from the 1993–2012 mean to the
+   1995–2014 mean is the gauge's 2013 and 2014 less its 1993 and 1994, over 20: **29.35 mm at Manila, 8.05 mm at
+   Surigao**. The other six lack at least one of those years, so their shift is not established.
+5. **Where is the ground below the 2100 sea level, at Manila and Surigao?** The level at each gauge,
+   above EGM2008: the sea surface above the geoid, plus the shift, plus the rise. Two ways to draw where the ground
+   is below it: **Contour lines** gives the area as polygons, **Clip raster** keeps only the ground's cells below
+   it. The Department of Health registry's hospitals are on each map. Nothing is drawn at the other six gauges,
+   where the level is not established.
 
 ## What this does not say
 
@@ -80,8 +91,8 @@ From Fieldwork's research note on terrain models and vertical datums, 2026-11-07
 
 **How the third workflow does it, with no national datum.** A mean sea surface is a height above the ellipsoid; a geoid
 is too. At the gauge, DTU25MSS less EGM2008 is the 1993–2012 mean sea level above EGM2008, the surface DeltaDTM measures
-from: 0.90 m at the sites file's position. The gauge's own record (PSMSL 145) puts 1995–2014, the AR6 baseline, 0.037 m
-higher. So ground DeltaDTM gives as H stands about H − 0.94 m above the baseline there. NAMRIA's geoid fitted to mean
+from: 0.93 m at PSMSL's position for the gauge. The gauge's own record (PSMSL 145) puts 1995–2014, the AR6 baseline, 0.029 m
+higher (the fourth workflow). So ground DeltaDTM gives as H stands about H − 0.96 m above the baseline there. NAMRIA's geoid fitted to mean
 sea level agrees within 10 cm, its stated error, but it does not say which years its mean sea level stands for, which
 by the gauge's record matters by up to 0.76 m.
 
@@ -148,14 +159,29 @@ kinds other than hospital and clinic, unnamed facilities and those outside the s
 **Ground:** DeltaDTM v1.1, Pronk, M., et al. 2024. DeltaDTM: A global coastal digital terrain model. *Scientific Data*
 11, 273. [doi:10.1038/s41597-024-03091-9](https://doi.org/10.1038/s41597-024-03091-9); data
 [doi:10.4121/21997565](https://doi.org/10.4121/21997565). CC BY 4.0. `data/deltadtm-manila.tif` is cut from its two
-tiles N14E120 and N14E121, values unchanged. The paper is in `docs/`, under the same licence.
+tiles N14E120 and N14E121, values unchanged; `data/deltadtm-surigao.tif` from N09E125, the same way, by
+`scripts/make_grid_subsets.py`, which reproduces the Manila files byte for byte. The paper is in `docs/`, under the same licence.
 
 **Mean sea surface:** DTU25MSS, Andersen, O. B., and Nilsson, B. 2025, DTU Space,
 [doi:10.11583/DTU.29412275](https://doi.org/10.11583/DTU.29412275). CC BY 4.0. `data/dtu25mss-manila.tif` is cut from
-`DTU25MSS_WGS84.nc`, values unchanged.
+`DTU25MSS_WGS84.nc`, values unchanged. `data/dtu25mss-surigao.tif` likewise, by the same script.
 
 **Geoid:** EGM2008, US National Geospatial-Intelligence Agency, public domain, read by Fieldwork from PROJ's
-`us_nga_egm08_25.tif` on cdn.proj.org.
+`us_nga_egm08_25.tif` on cdn.proj.org. Its paper: Pavlis, N. K., Holmes, S. A., Kenyon, S. C., and Factor, J. K. 2012,
+Journal of Geophysical Research: Solid Earth 117, B04406, [doi:10.1029/2011JB008916](https://doi.org/10.1029/2011JB008916).
+Free to read at the journal.
+
+**Hospitals of the Department of Health registry:** `data/non-commercial/hospitals-doh-registry.csv`, 83
+hospitals near the eight gauges, from the PhilFacilities API, each linked to its record in the Department of Health's
+National Health Facility Registry. 79 positions come from the National Housing Authority's geoserver, 2 from
+OpenStreetMap, and 2 hospitals have none. The licence of the positions is not established, so the file is kept
+apart from the openly licensed files here. PhilFacilities states that its data rights vary by source.
+
+**Tide gauge records:** PSMSL, [psmsl.org](https://psmsl.org/data/obtaining/). Not copied here: the fourth workflow asks you
+to download the eight annual files from PSMSL, and the fifth reuses them.
+
+**Surigao's study area:** a box inside Surigao City's bounds in geoBoundaries' PHL ADM3 (gbOpen, 2020, CC BY 3.0
+IGO).
 
 **Study area, diagram, manual and scripts:** the Fieldwork project, [digital-twin-ph](https://github.com/digital-twin-ph).
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), no rights reserved, as in the rulesets example.

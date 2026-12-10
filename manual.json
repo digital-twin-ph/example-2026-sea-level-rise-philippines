@@ -432,7 +432,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/0c800449a43832213af4eaab941457bccdb8a8e3/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/dec3db4cafc0433dc391e5394e734effe29afd74/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -1032,7 +1032,7 @@
     {
      "fill": "note-text",
      "label": "The note",
-     "value": "**Three heights in one frame.** The ground under each facility is DeltaDTM’s bare ground above EGM2008, about 30 m cells, the cell containing the facility. Local mean sea level comes from the gauge: DTU25MSS, the 1993–2012 mean sea surface above the ellipsoid, less EGM2008’s height there, both read between the four nearest cells, plus 0.037 m, by which the gauge’s own record puts 1995–2014 above 1993–2012. Ground above the AR6 baseline is the ground less that sea level, and the published ruleset *Compare a projected rise with an elevation* sets the rise against it. No national datum is used."
+     "value": "**Three heights in one frame.** The ground under each facility is DeltaDTM’s bare ground above EGM2008, about 30 m cells, the cell containing the facility. Local mean sea level comes from the gauge: DTU25MSS, the 1993–2012 mean sea surface above the ellipsoid, less EGM2008’s height there, both read between the four nearest cells, plus 0.029 m, by which the gauge’s own record puts 1995–2014 above 1993–2012 (the fourth workflow). Ground above the AR6 baseline is the ground less that sea level, and the published ruleset *Compare a projected rise with an elevation* sets the rise against it. No national datum is used."
     },
     {
      "choose": "note-function",
@@ -1140,6 +1140,242 @@
      "label": "Add note"
     },
     {
+     "click": "[data-add-note=\"Methods\"]",
+     "view": "notes",
+     "label": "note"
+    },
+    {
+     "fill": "note-text",
+     "label": "The note",
+     "value": "**What EGM2008 is.** A height has to be measured from something. Satellite positioning measures from the ellipsoid, a smooth mathematical shape of the Earth. The sea, left to gravity alone, would rest on a lumpier surface, the geoid, which rises and falls with the mass of rock beneath it. EGM2008, the Earth Gravitational Model of 2008, maps that surface for the whole world, from satellite and ground measurements of gravity. At Manila’s gauge it lies 43.0 m above the ellipsoid. DeltaDTM gives the ground’s height above EGM2008, so it is the surface every height here is set against; Fieldwork reads it from the grid PROJ publishes. It is where the sea would rest, not where it does: the real average sea stands 0.96 m above it here, the offset in the diagram."
+    },
+    {
+     "choose": "note-function",
+     "label": "Function",
+     "value": "method"
+    },
+    {
+     "choose": "note-words",
+     "label": "Whose words?",
+     "value": "points"
+    },
+    {
+     "choose": "note-argument",
+     "label": "Whose argument?",
+     "value": "reports"
+    },
+    {
+     "click": "[data-note-tab=\"cite\"]",
+     "label": "Citations"
+    },
+    {
+     "choose": "cite-type",
+     "label": "Kind of work",
+     "value": "article"
+    },
+    {
+     "fill": "cite-authors",
+     "label": "Authors, one per line",
+     "value": "Pavlis, Nikolaos K.\nHolmes, Simon A.\nKenyon, Steve C.\nFactor, John K."
+    },
+    {
+     "fill": "cite-title",
+     "label": "Title",
+     "value": "The development and evaluation of the Earth Gravitational Model 2008 (EGM2008)"
+    },
+    {
+     "fill": "cite-published",
+     "label": "Published",
+     "value": "2012"
+    },
+    {
+     "fill": "cite-container",
+     "label": "Journal or containing work",
+     "value": "Journal of Geophysical Research: Solid Earth"
+    },
+    {
+     "fill": "cite-volume",
+     "label": "Volume",
+     "value": "117"
+    },
+    {
+     "fill": "cite-pages",
+     "label": "Pages",
+     "value": "B04406"
+    },
+    {
+     "fill": "cite-doi",
+     "label": "DOI",
+     "value": "10.1029/2011JB008916"
+    },
+    {
+     "click": "#cite-add",
+     "label": "Add citation"
+    },
+    {
+     "choose": "cite-type",
+     "label": "Kind of work",
+     "value": "dataset"
+    },
+    {
+     "fill": "cite-authors",
+     "label": "Authors, one per line",
+     "value": "National Geospatial-Intelligence Agency"
+    },
+    {
+     "fill": "cite-title",
+     "label": "Title",
+     "value": "EGM2008 geoid heights, 2.5-minute grid (us_nga_egm08_25.tif), as PROJ publishes it"
+    },
+    {
+     "fill": "cite-published",
+     "label": "Published",
+     "value": "2008"
+    },
+    {
+     "fill": "cite-publisher",
+     "label": "Publisher",
+     "value": "PROJ"
+    },
+    {
+     "fill": "cite-url",
+     "label": "URL",
+     "value": "https://cdn.proj.org/us_nga_egm08_25.tif"
+    },
+    {
+     "fill": "cite-retrieved",
+     "label": "Accessed",
+     "value": "2026-12-10"
+    },
+    {
+     "click": "#cite-add",
+     "label": "Add citation"
+    },
+    {
+     "click": "#note-save",
+     "label": "Add note"
+    },
+    {
+     "click": "[data-add-note=\"Methods\"]",
+     "view": "notes",
+     "label": "note"
+    },
+    {
+     "fill": "note-text",
+     "label": "The note",
+     "value": "**Reading the diagram.** Every height in this study is drawn on the one cross-section above, read from the bottom up. The geoid is where the sea would rest under gravity alone, and the ground’s height, H, is measured from it. Above the geoid is the average sea of 1995–2014, the AR6 baseline; the gap between the two is the offset. On top of the baseline is the AR6 rise. A place is below the sea projected for 2100 when its H is less than the offset plus the rise."
+    },
+    {
+     "choose": "note-function",
+     "label": "Function",
+     "value": "method"
+    },
+    {
+     "click": "#note-save",
+     "label": "Add note"
+    },
+    {
+     "click": "[data-add-note=\"Methods\"]",
+     "view": "notes",
+     "label": "note"
+    },
+    {
+     "fill": "note-text",
+     "label": "The note",
+     "value": "**The offset, in two parts.** The first part is the average sea surface of 1993–2012, from DTU25MSS, less the geoid: 0.93 m at Manila’s gauge and 1.14 m at Surigao’s. The second part is how much higher the sea stood in 1995–2014, the years AR6 measures from, than in 1993–2012. Each gauge’s own record gives it: the averages of 2013 and 2014 less those of 1993 and 1994, divided by 20, because every year between is in both periods and cancels. It is 29 mm at Manila and 8 mm at Surigao. So the offset is 0.96 m at Manila and 1.15 m at Surigao."
+    },
+    {
+     "choose": "note-function",
+     "label": "Function",
+     "value": "method"
+    },
+    {
+     "choose": "note-words",
+     "label": "Whose words?",
+     "value": "points"
+    },
+    {
+     "choose": "note-argument",
+     "label": "Whose argument?",
+     "value": "reports"
+    },
+    {
+     "click": "[data-note-tab=\"cite\"]",
+     "label": "Citations"
+    },
+    {
+     "choose": "cite-type",
+     "label": "Kind of work",
+     "value": "dataset"
+    },
+    {
+     "fill": "cite-authors",
+     "label": "Authors, one per line",
+     "value": "Andersen, Ole Baltazar\nNilsson, Bjarke"
+    },
+    {
+     "fill": "cite-title",
+     "label": "Title",
+     "value": "DTU25MSS Mean Sea Surface"
+    },
+    {
+     "fill": "cite-published",
+     "label": "Published",
+     "value": "2025"
+    },
+    {
+     "fill": "cite-publisher",
+     "label": "Publisher",
+     "value": "Technical University of Denmark"
+    },
+    {
+     "fill": "cite-doi",
+     "label": "DOI",
+     "value": "10.11583/DTU.29412275"
+    },
+    {
+     "click": "#cite-add",
+     "label": "Add citation"
+    },
+    {
+     "choose": "cite-type",
+     "label": "Kind of work",
+     "value": "webpage"
+    },
+    {
+     "fill": "cite-authors",
+     "label": "Authors, one per line",
+     "value": "Permanent Service for Mean Sea Level"
+    },
+    {
+     "fill": "cite-title",
+     "label": "Title",
+     "value": "Manila, South Harbor: station 145"
+    },
+    {
+     "fill": "cite-published",
+     "label": "Published",
+     "value": "2026-10-19"
+    },
+    {
+     "fill": "cite-url",
+     "label": "URL",
+     "value": "https://psmsl.org/data/obtaining/stations/145.php"
+    },
+    {
+     "fill": "cite-retrieved",
+     "label": "Accessed",
+     "value": "2026-11-09"
+    },
+    {
+     "click": "#cite-add",
+     "label": "Add citation"
+    },
+    {
+     "click": "#note-save",
+     "label": "Add note"
+    },
+    {
      "click": "[data-add-note=\"Results\"]",
      "view": "notes",
      "label": "note"
@@ -1147,7 +1383,7 @@
     {
      "fill": "note-text",
      "label": "The note",
-     "value": "All 194 facilities are nearest the Manila, South Harbor gauge, PSMSL 145, at 0.9 to 13.4 km; the median distance is 6.5 km, and 61 are within 5 km."
+     "value": "All 194 facilities are nearest the Manila, South Harbor gauge, PSMSL 145, at 1.1 to 13.3 km; the median distance is 6.8 km, and 50 are within 5 km. Each gauge is placed where PSMSL places it, to the nearest minute of latitude and longitude, about 1.8 km. Manila’s gauge moved about 1 km in 2002, and Surigao’s was moved for a time to the Port of Lipata in 2018."
     },
     {
      "choose": "note-function",
@@ -1185,7 +1421,45 @@
     {
      "fill": "note-text",
      "label": "The note",
-     "value": "At the Manila gauge, local mean sea level of 1995–2014 stands 0.94 m above EGM2008. On that reckoning 16 of the 194 facilities stand on ground below the mean sea level projected for 2100 (SSP2-4.5, median, with vertical land motion). None stands below today’s."
+     "value": "At the Manila gauge, local mean sea level of 1995–2014 stands 0.96 m above EGM2008. On that reckoning 16 of the 194 facilities stand on ground below the mean sea level projected for 2100 (SSP2-4.5, median, with vertical land motion). None stands below today’s."
+    },
+    {
+     "choose": "note-function",
+     "label": "Function",
+     "value": "finding"
+    },
+    {
+     "click": "#note-save",
+     "label": "Add note"
+    },
+    {
+     "click": "[data-add-note=\"Results\"]",
+     "view": "notes",
+     "label": "note"
+    },
+    {
+     "fill": "note-text",
+     "label": "The note",
+     "value": "Of the eight gauges, only Manila and Surigao have all four years the second part of the offset needs. Jolo’s record ends in 1994, and Cebu, Legaspi, Davao, Tacloban and San Jose each lack at least one of 1993, 1994, 2013 and 2014. At those six the offset, and so the sea projected for 2100 on the ground, is not established, and nothing is drawn there."
+    },
+    {
+     "choose": "note-function",
+     "label": "Function",
+     "value": "finding"
+    },
+    {
+     "click": "#note-save",
+     "label": "Add note"
+    },
+    {
+     "click": "[data-add-note=\"Results\"]",
+     "view": "notes",
+     "label": "note"
+    },
+    {
+     "fill": "note-text",
+     "label": "The note",
+     "value": "Added together, the sea projected for 2100 (SSP2-4.5, median, with the land’s own motion) stands 2.08 m above the geoid at Manila, an offset of 0.96 m and a rise of 1.12 m, and 1.74 m at Surigao, 1.15 m and 0.59 m. Ground lower than that is shown two ways: Contour lines draws the area below the level, and Clip raster keeps only the ground’s cells below it. In the study areas, 21,763 of DeltaDTM’s cells are below at Manila and 18,749 at Surigao."
     },
     {
      "choose": "note-function",
@@ -1258,6 +1532,25 @@
     {
      "click": "#cite-add",
      "label": "Add citation"
+    },
+    {
+     "click": "#note-save",
+     "label": "Add note"
+    },
+    {
+     "click": "[data-add-note=\"Discussion\"]",
+     "view": "notes",
+     "label": "note"
+    },
+    {
+     "fill": "note-text",
+     "label": "The note",
+     "value": "**Why a few centimetres are kept.** The second part of the offset is small beside the rise, 29 mm against 1.12 m at Manila, and it does not change the count of 16 facilities. It is kept because a sea level that mixes two periods is off by that much everywhere it is used. The larger doubt is the ground itself: DeltaDTM’s typical error, 0.45 m, is fifteen times the 29 mm. Where the gauge is placed matters more: placed half a kilometre off, at PSMSL’s position rounded to two decimals, the first part changes by 3 cm at Manila and 13 cm at Surigao."
+    },
+    {
+     "choose": "note-function",
+     "label": "Function",
+     "value": "limitation"
     },
     {
      "click": "#note-save",
@@ -1382,7 +1675,7 @@
     {
      "fill": "note-text",
      "label": "The note",
-     "value": "**One projection for all.** Every facility takes the Manila gauge’s projection, from 0.9 to 13.4 km away. A projection is for its gauge, and how much the change varies across the city is not known from these data. The facilities are what OpenStreetMap maps, and an absence among them is not an absence on the ground."
+     "value": "**One projection for all.** Every facility takes the Manila gauge’s projection, from 1.1 to 13.3 km away. A projection is for its gauge, and how much the change varies across the city is not known from these data. The facilities are what OpenStreetMap maps, and an absence among them is not an absence on the ground."
     },
     {
      "choose": "note-function",
@@ -1413,7 +1706,7 @@
      "label": "Add note"
     },
     {
-     "see": "eleven authored notes across the four parts, and References listing the five works cited",
+     "see": "twenty authored notes across the four parts, the diagram among them, and References listing the works cited",
      "within": ".notes-part[data-section=\"References\"]",
      "check": "Kopp"
     }
@@ -1865,7 +2158,7 @@
      "run": true
     },
     {
-     "note": "The arithmetic, written as rules. The sea surface above the geoid at the gauge is local sea level in the ground’s frame; the gauge’s own record puts 1995–2014, the AR6 baseline, 0.037 m above 1993–2012."
+     "note": "The arithmetic, written as rules. The sea surface above the geoid at the gauge is local sea level in the ground’s frame; the gauge’s own record puts 1995–2014, the AR6 baseline, 0.029 m above 1993–2012, as the fourth workflow works out from it."
     },
     {
      "add": "apply_ruleset",
@@ -2020,7 +2313,7 @@
     {
      "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"right-number\"]",
      "label": "Second number",
-     "value": "0.037"
+     "value": "0.02935"
     },
     {
      "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"unit\"]",
@@ -2055,7 +2348,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/0c800449a43832213af4eaab941457bccdb8a8e3/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/dec3db4cafc0433dc391e5394e734effe29afd74/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -2365,6 +2658,2775 @@
     {
      "see": "each facility with its ground above the AR6 baseline, the rise at its gauge, its margin and Reaches or StaysBelow",
      "check": "Reaches"
+    }
+   ]
+  },
+  {
+   "name": "What does each tide gauge’s record say about the AR6 baseline?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow",
+     "view": "workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "What does each tide gauge’s record say about the AR6 baseline?"
+    },
+    {
+     "note": "AR6 measures a rise from the 1995–2014 mean sea level. The sea surface the ground is set against, DTU25MSS, is the 1993–2012 mean. Each gauge’s own record says how far apart the two are: the two windows share 1995–2012, so the difference is its 2013 and 2014 less its 1993 and 1994, over 20 years. Where one of those years has no value, the difference is not established at that gauge."
+    },
+    {
+     "note": "The eight gauges’ annual means, from PSMSL. Its terms allow no copy in this repository, so download them from PSMSL."
+    },
+    {
+     "add": "table_input",
+     "as": "records"
+    },
+    {
+     "select": "records"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata or PSMSL file (up to 40 MB, 250,000 rows)",
+     "dialog": "Tabular data",
+     "download": {
+      "site": "PSMSL",
+      "from": "https://psmsl.org/data/obtaining/rlr.annual.data/",
+      "names": [
+       "145.rlrdata",
+       "260.rlrdata",
+       "394.rlrdata",
+       "522.rlrdata",
+       "537.rlrdata",
+       "664.rlrdata",
+       "1708.rlrdata",
+       "1711.rlrdata"
+      ]
+     }
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "long",
+     "shown": "Long",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-value",
+     "label": "Value column",
+     "value": "msl_mm",
+     "dialog": "Tabular data"
+    },
+    {
+     "tick": "table-keys",
+     "label": "Key columns",
+     "values": [
+      "psmsl_id",
+      "year"
+     ],
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-unit",
+     "label": "Unit of the value",
+     "value": "millimetre",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-save",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "The four years, each on its own."
+    },
+    {
+     "add": "select_rows",
+     "as": "y1993"
+    },
+    {
+     "connect": {
+      "from": "records",
+      "to": "y1993",
+      "port": "records"
+     }
+    },
+    {
+     "select": "y1993"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "year",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"1993\"])",
+     "label": "1993",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "select_rows",
+     "as": "y1994"
+    },
+    {
+     "connect": {
+      "from": "records",
+      "to": "y1994",
+      "port": "records"
+     }
+    },
+    {
+     "select": "y1994"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "year",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"1994\"])",
+     "label": "1994",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "select_rows",
+     "as": "y2013"
+    },
+    {
+     "connect": {
+      "from": "records",
+      "to": "y2013",
+      "port": "records"
+     }
+    },
+    {
+     "select": "y2013"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "year",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"2013\"])",
+     "label": "2013",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "select_rows",
+     "as": "y2014"
+    },
+    {
+     "connect": {
+      "from": "records",
+      "to": "y2014",
+      "port": "records"
+     }
+    },
+    {
+     "select": "y2014"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "year",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"2014\"])",
+     "label": "2014",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "note": "Side by side, one row per gauge: 1993’s value stays msl_mm, and the others are brought beside it, matched on the gauge."
+    },
+    {
+     "add": "relate_table",
+     "as": "with1994"
+    },
+    {
+     "connect": {
+      "from": "y1993",
+      "to": "with1994",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "y1994",
+      "to": "with1994",
+      "port": "related"
+     }
+    },
+    {
+     "select": "with1994"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-on",
+     "label": "Matched on, in the first table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-right-on",
+     "label": "The same, in the second table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-bring",
+     "label": "Bring across",
+     "value": "msl_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-bring-as",
+     "label": "Bring it in as",
+     "value": "msl_1994",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "add": "relate_table",
+     "as": "with2013"
+    },
+    {
+     "connect": {
+      "from": "with1994",
+      "to": "with2013",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "y2013",
+      "to": "with2013",
+      "port": "related"
+     }
+    },
+    {
+     "select": "with2013"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-on",
+     "label": "Matched on, in the first table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-right-on",
+     "label": "The same, in the second table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-bring",
+     "label": "Bring across",
+     "value": "msl_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-bring-as",
+     "label": "Bring it in as",
+     "value": "msl_2013",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "add": "relate_table",
+     "as": "with2014"
+    },
+    {
+     "connect": {
+      "from": "with2013",
+      "to": "with2014",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "y2014",
+      "to": "with2014",
+      "port": "related"
+     }
+    },
+    {
+     "select": "with2014"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-on",
+     "label": "Matched on, in the first table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-right-on",
+     "label": "The same, in the second table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-bring",
+     "label": "Bring across",
+     "value": "msl_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-bring-as",
+     "label": "Bring it in as",
+     "value": "msl_2014",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "note": "Show them in a table and run. Jolo’s record ends in 1994, so it has no row for 2013 or 2014, and the run stops to ask what happens to it. Keep it with the value left empty: the gap stays in the table, and the years stay numbers for the rules after."
+    },
+    {
+     "add": "table_output",
+     "as": "table"
+    },
+    {
+     "connect": {
+      "from": "with2014",
+      "to": "table",
+      "port": "table"
+     }
+    },
+    {
+     "run": true,
+     "stops": "no row in the second"
+    },
+    {
+     "select": "with2013"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "click": "label:has([name=\"relate-decision\"][value=\"empty\"])",
+     "label": "Keep them with the value left empty",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-join-reason",
+     "label": "Why (recorded in the evidence)",
+     "value": "The gauge’s PSMSL record has no row for that year: the gap is kept, not filled",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "run": true,
+     "stops": "no row in the second"
+    },
+    {
+     "select": "with2014"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "click": "label:has([name=\"relate-decision\"][value=\"empty\"])",
+     "label": "Keep them with the value left empty",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-join-reason",
+     "label": "Why (recorded in the evidence)",
+     "value": "The gauge’s PSMSL record has no row for that year: the gap is kept, not filled",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "The arithmetic, written as rules. A year with no value gives no shift, and the step says which gauges."
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "shift"
+    },
+    {
+     "select": "shift"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "with2014",
+      "to": "shift",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "shift"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "later_mm"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:msl2013",
+     "shown": "msl_2013"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "plus"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:msl2014",
+     "shown": "msl_2014"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "millimetres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "earlier_mm"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:mslMm",
+     "shown": "msl_mm"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "plus"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:msl1994",
+     "shown": "msl_1994"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "millimetres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "difference_mm"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:c_later_mm",
+     "shown": "later_mm"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "minus"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:c_earlier_mm",
+     "shown": "earlier_mm"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "millimetres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "shift_mm"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:c_difference_mm",
+     "shown": "difference_mm"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "dividedBy"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "",
+     "shown": "a number"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"right-number\"]",
+     "label": "Second number",
+     "value": "20"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "millimetres"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "shift",
+      "to": "table",
+      "port": "table"
+     }
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "one row per gauge: the shift at Manila, 145, is 29.35 mm and at Surigao, 1708, 8.05 mm; the other six have none, a year missing",
+     "check": "29.35"
+    }
+   ]
+  },
+  {
+   "name": "Where is the ground below the 2100 sea level, at Manila and Surigao?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow",
+     "view": "workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "Where is the ground below the 2100 sea level, at Manila and Surigao?"
+    },
+    {
+     "note": "Two ways to draw it: Contour lines gives the area below the level as polygons; Clip raster keeps only the ground’s cells below it. Both read the same level, worked out at each gauge in the ground’s frame. This is a comparison of heights, not a flood model."
+    },
+    {
+     "note": "The shift to the AR6 baseline at each gauge, as in the fourth workflow, from the gauges’ records already in this project."
+    },
+    {
+     "reuse": "table_input",
+     "from": "What does each tide gauge’s record say about the AR6 baseline?",
+     "as": "records"
+    },
+    {
+     "note": "The four years, each on its own."
+    },
+    {
+     "add": "select_rows",
+     "as": "y1993"
+    },
+    {
+     "connect": {
+      "from": "records",
+      "to": "y1993",
+      "port": "records"
+     }
+    },
+    {
+     "select": "y1993"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "year",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"1993\"])",
+     "label": "1993",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "select_rows",
+     "as": "y1994"
+    },
+    {
+     "connect": {
+      "from": "records",
+      "to": "y1994",
+      "port": "records"
+     }
+    },
+    {
+     "select": "y1994"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "year",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"1994\"])",
+     "label": "1994",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "select_rows",
+     "as": "y2013"
+    },
+    {
+     "connect": {
+      "from": "records",
+      "to": "y2013",
+      "port": "records"
+     }
+    },
+    {
+     "select": "y2013"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "year",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"2013\"])",
+     "label": "2013",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "select_rows",
+     "as": "y2014"
+    },
+    {
+     "connect": {
+      "from": "records",
+      "to": "y2014",
+      "port": "records"
+     }
+    },
+    {
+     "select": "y2014"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "year",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"2014\"])",
+     "label": "2014",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "note": "Side by side, one row per gauge: 1993’s value stays msl_mm, and the others are brought beside it, matched on the gauge."
+    },
+    {
+     "add": "relate_table",
+     "as": "with1994"
+    },
+    {
+     "connect": {
+      "from": "y1993",
+      "to": "with1994",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "y1994",
+      "to": "with1994",
+      "port": "related"
+     }
+    },
+    {
+     "select": "with1994"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-on",
+     "label": "Matched on, in the first table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-right-on",
+     "label": "The same, in the second table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-bring",
+     "label": "Bring across",
+     "value": "msl_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-bring-as",
+     "label": "Bring it in as",
+     "value": "msl_1994",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "add": "relate_table",
+     "as": "with2013"
+    },
+    {
+     "connect": {
+      "from": "with1994",
+      "to": "with2013",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "y2013",
+      "to": "with2013",
+      "port": "related"
+     }
+    },
+    {
+     "select": "with2013"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-on",
+     "label": "Matched on, in the first table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-right-on",
+     "label": "The same, in the second table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-bring",
+     "label": "Bring across",
+     "value": "msl_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-bring-as",
+     "label": "Bring it in as",
+     "value": "msl_2013",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "add": "relate_table",
+     "as": "with2014"
+    },
+    {
+     "connect": {
+      "from": "with2013",
+      "to": "with2014",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "y2014",
+      "to": "with2014",
+      "port": "related"
+     }
+    },
+    {
+     "select": "with2014"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-on",
+     "label": "Matched on, in the first table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-right-on",
+     "label": "The same, in the second table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-bring",
+     "label": "Bring across",
+     "value": "msl_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-bring-as",
+     "label": "Bring it in as",
+     "value": "msl_2014",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "note": "Show them in a table and run. Jolo’s record ends in 1994, so it has no row for 2013 or 2014, and the run stops to ask what happens to it. Keep it with the value left empty: the gap stays in the table, and the years stay numbers for the rules after."
+    },
+    {
+     "add": "table_output",
+     "as": "table"
+    },
+    {
+     "connect": {
+      "from": "with2014",
+      "to": "table",
+      "port": "table"
+     }
+    },
+    {
+     "run": true,
+     "stops": "no row in the second"
+    },
+    {
+     "select": "with2013"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "click": "label:has([name=\"relate-decision\"][value=\"empty\"])",
+     "label": "Keep them with the value left empty",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-join-reason",
+     "label": "Why (recorded in the evidence)",
+     "value": "The gauge’s PSMSL record has no row for that year: the gap is kept, not filled",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "run": true,
+     "stops": "no row in the second"
+    },
+    {
+     "select": "with2014"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "click": "label:has([name=\"relate-decision\"][value=\"empty\"])",
+     "label": "Keep them with the value left empty",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-join-reason",
+     "label": "Why (recorded in the evidence)",
+     "value": "The gauge’s PSMSL record has no row for that year: the gap is kept, not filled",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "The arithmetic, written as rules. A year with no value gives no shift, and the step says which gauges."
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "shift"
+    },
+    {
+     "select": "shift"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "with2014",
+      "to": "shift",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "shift"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "later_mm"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:msl2013",
+     "shown": "msl_2013"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "plus"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:msl2014",
+     "shown": "msl_2014"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "millimetres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "earlier_mm"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:mslMm",
+     "shown": "msl_mm"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "plus"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:msl1994",
+     "shown": "msl_1994"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "millimetres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "difference_mm"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:c_later_mm",
+     "shown": "later_mm"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "minus"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:c_earlier_mm",
+     "shown": "earlier_mm"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "millimetres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "shift_mm"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:c_difference_mm",
+     "shown": "difference_mm"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "dividedBy"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "",
+     "shown": "a number"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"right-number\"]",
+     "label": "Second number",
+     "value": "20"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "millimetres"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "shift",
+      "to": "table",
+      "port": "table"
+     }
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "point_input",
+     "as": "sites"
+    },
+    {
+     "select": "sites"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Input data"
+    },
+    {
+     "choose": "input-mode",
+     "label": "Input method",
+     "value": "geojson",
+     "shown": "Import GeoJSON"
+    },
+    {
+     "file": "input-file",
+     "label": "Local file · 40 MB maximum",
+     "path": "data/ar6-projection-sites.geojson"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply"
+    },
+    {
+     "fill": "source-label",
+     "label": "Label",
+     "value": "AR6 projection sites"
+    },
+    {
+     "click": "[data-label-form=\"source-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "note": "Manila: its study area, the geoid read around it, and the two subsets in this repository."
+    },
+    {
+     "add": "study_area",
+     "as": "manilaArea"
+    },
+    {
+     "select": "manilaArea"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Choose your study area"
+    },
+    {
+     "click": "#area-file-source summary",
+     "label": "Use a boundary file you already have",
+     "dialog": "Choose your study area"
+    },
+    {
+     "fill": "area-file-name-key",
+     "label": "Property holding each boundary’s name",
+     "value": "name",
+     "dialog": "Choose your study area"
+    },
+    {
+     "file": "area-file-input",
+     "label": "Choose a GeoJSON file…",
+     "path": "data/manila-study-area.geojson",
+     "dialog": "Choose your study area"
+    },
+    {
+     "pick": "area-boundary-pick",
+     "label": "Units",
+     "values": [
+      "Manila coastal study area"
+     ],
+     "dialog": "Choose your study area"
+    },
+    {
+     "click": "#area-boundary-use",
+     "label": "Use the selected units",
+     "dialog": "Choose your study area"
+    },
+    {
+     "click": "#area-apply",
+     "label": "Apply study area",
+     "dialog": "Choose your study area"
+    },
+    {
+     "add": "raster_input",
+     "as": "manilaEgm"
+    },
+    {
+     "connect": {
+      "from": "manilaArea",
+      "to": "manilaEgm",
+      "port": "area"
+     }
+    },
+    {
+     "select": "manilaEgm"
+    },
+    {
+     "click": "#prepare-raster",
+     "label": "Configure…"
+    },
+    {
+     "click": "#raster-url-source summary",
+     "label": "Or a GeoTIFF at a URL"
+    },
+    {
+     "fill": "raster-url",
+     "label": "URL of a GeoTIFF",
+     "value": "https://cdn.proj.org/us_nga_egm08_25.tif"
+    },
+    {
+     "click": "#raster-url-read",
+     "label": "Read"
+    },
+    {
+     "choose": "raster-padding",
+     "label": "Extra source coverage (when preparing a file)",
+     "value": "1"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Raster input"
+    },
+    {
+     "add": "raster_input",
+     "as": "manilaMss"
+    },
+    {
+     "connect": {
+      "from": "manilaArea",
+      "to": "manilaMss",
+      "port": "area"
+     }
+    },
+    {
+     "select": "manilaMss"
+    },
+    {
+     "click": "#prepare-raster",
+     "label": "Configure…"
+    },
+    {
+     "file": "raster-file",
+     "label": "GeoTIFF or NetCDF file",
+     "path": "data/dtu25mss-manila.tif"
+    },
+    {
+     "choose": "raster-padding",
+     "label": "Extra source coverage (when preparing a file)",
+     "value": "1"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Raster input"
+    },
+    {
+     "add": "raster_input",
+     "as": "manilaGround"
+    },
+    {
+     "connect": {
+      "from": "manilaArea",
+      "to": "manilaGround",
+      "port": "area"
+     }
+    },
+    {
+     "select": "manilaGround"
+    },
+    {
+     "click": "#prepare-raster",
+     "label": "Configure…"
+    },
+    {
+     "file": "raster-file",
+     "label": "GeoTIFF or NetCDF file",
+     "path": "data/deltadtm-manila.tif"
+    },
+    {
+     "choose": "raster-padding",
+     "label": "Extra source coverage (when preparing a file)",
+     "value": "1"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Raster input"
+    },
+    {
+     "note": "Surigao: its study area, the geoid read around it, and the two subsets in this repository."
+    },
+    {
+     "add": "study_area",
+     "as": "surigaoArea"
+    },
+    {
+     "select": "surigaoArea"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Choose your study area"
+    },
+    {
+     "click": "#area-file-source summary",
+     "label": "Use a boundary file you already have",
+     "dialog": "Choose your study area"
+    },
+    {
+     "fill": "area-file-name-key",
+     "label": "Property holding each boundary’s name",
+     "value": "name",
+     "dialog": "Choose your study area"
+    },
+    {
+     "file": "area-file-input",
+     "label": "Choose a GeoJSON file…",
+     "path": "data/surigao-study-area.geojson",
+     "dialog": "Choose your study area"
+    },
+    {
+     "pick": "area-boundary-pick",
+     "label": "Units",
+     "values": [
+      "Surigao coastal study area"
+     ],
+     "dialog": "Choose your study area"
+    },
+    {
+     "click": "#area-boundary-use",
+     "label": "Use the selected units",
+     "dialog": "Choose your study area"
+    },
+    {
+     "click": "#area-apply",
+     "label": "Apply study area",
+     "dialog": "Choose your study area"
+    },
+    {
+     "add": "raster_input",
+     "as": "surigaoEgm"
+    },
+    {
+     "connect": {
+      "from": "surigaoArea",
+      "to": "surigaoEgm",
+      "port": "area"
+     }
+    },
+    {
+     "select": "surigaoEgm"
+    },
+    {
+     "click": "#prepare-raster",
+     "label": "Configure…"
+    },
+    {
+     "click": "#raster-url-source summary",
+     "label": "Or a GeoTIFF at a URL"
+    },
+    {
+     "fill": "raster-url",
+     "label": "URL of a GeoTIFF",
+     "value": "https://cdn.proj.org/us_nga_egm08_25.tif"
+    },
+    {
+     "click": "#raster-url-read",
+     "label": "Read"
+    },
+    {
+     "choose": "raster-padding",
+     "label": "Extra source coverage (when preparing a file)",
+     "value": "1"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Raster input"
+    },
+    {
+     "add": "raster_input",
+     "as": "surigaoMss"
+    },
+    {
+     "connect": {
+      "from": "surigaoArea",
+      "to": "surigaoMss",
+      "port": "area"
+     }
+    },
+    {
+     "select": "surigaoMss"
+    },
+    {
+     "click": "#prepare-raster",
+     "label": "Configure…"
+    },
+    {
+     "file": "raster-file",
+     "label": "GeoTIFF or NetCDF file",
+     "path": "data/dtu25mss-surigao.tif"
+    },
+    {
+     "choose": "raster-padding",
+     "label": "Extra source coverage (when preparing a file)",
+     "value": "1"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Raster input"
+    },
+    {
+     "add": "raster_input",
+     "as": "surigaoGround"
+    },
+    {
+     "connect": {
+      "from": "surigaoArea",
+      "to": "surigaoGround",
+      "port": "area"
+     }
+    },
+    {
+     "select": "surigaoGround"
+    },
+    {
+     "click": "#prepare-raster",
+     "label": "Configure…"
+    },
+    {
+     "file": "raster-file",
+     "label": "GeoTIFF or NetCDF file",
+     "path": "data/deltadtm-surigao.tif"
+    },
+    {
+     "choose": "raster-padding",
+     "label": "Extra source coverage (when preparing a file)",
+     "value": "1"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Raster input"
+    },
+    {
+     "note": "At the gauges: the geoid and the sea surface, each read between the four nearest cells. Each step reads both cities’ grids; a gauge in neither has no value."
+    },
+    {
+     "add": "sample_raster",
+     "as": "gaugeGeoid"
+    },
+    {
+     "connect": {
+      "from": "sites",
+      "to": "gaugeGeoid",
+      "port": "points"
+     }
+    },
+    {
+     "connect": {
+      "from": "manilaEgm",
+      "to": "gaugeGeoid",
+      "port": "raster"
+     }
+    },
+    {
+     "select": "gaugeGeoid"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Sample a raster at points or over areas"
+    },
+    {
+     "fill": "sample-attribute",
+     "label": "Attribute to write",
+     "value": "egm2008_m",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "fill": "sample-unit",
+     "label": "What those values measure",
+     "value": "metres above the WGS84 ellipsoid",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "choose": "sample-method",
+     "label": "Read each value as",
+     "value": "bilinear",
+     "shown": "between the four nearest cells",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "connect": {
+      "from": "surigaoEgm",
+      "to": "gaugeGeoid",
+      "port": "raster_2"
+     }
+    },
+    {
+     "add": "sample_raster",
+     "as": "gaugeSea"
+    },
+    {
+     "connect": {
+      "from": "gaugeGeoid",
+      "to": "gaugeSea",
+      "port": "points"
+     }
+    },
+    {
+     "connect": {
+      "from": "manilaMss",
+      "to": "gaugeSea",
+      "port": "raster"
+     }
+    },
+    {
+     "select": "gaugeSea"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Sample a raster at points or over areas"
+    },
+    {
+     "fill": "sample-attribute",
+     "label": "Attribute to write",
+     "value": "mss_m",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "fill": "sample-unit",
+     "label": "What those values measure",
+     "value": "metres above the WGS84 ellipsoid, 1993–2012",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "choose": "sample-method",
+     "label": "Read each value as",
+     "value": "bilinear",
+     "shown": "between the four nearest cells",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "connect": {
+      "from": "surigaoMss",
+      "to": "gaugeSea",
+      "port": "raster_2"
+     }
+    },
+    {
+     "note": "The projected rise at each gauge, as in the second workflow."
+    },
+    {
+     "add": "table_input",
+     "as": "projections"
+    },
+    {
+     "select": "projections"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "click": "#table-tab-remote",
+     "label": "From an address",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-url",
+     "label": "URL of a CSV, Stata file or zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/dec3db4cafc0433dc391e5394e734effe29afd74/data/ar6-projections-philippine-gauges.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-fetch",
+     "label": "Fetch",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "long",
+     "shown": "Long",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-value",
+     "label": "Value column",
+     "value": "value_mm",
+     "dialog": "Tabular data"
+    },
+    {
+     "tick": "table-keys",
+     "label": "Key columns",
+     "values": [
+      "site_id",
+      "scenario",
+      "basis",
+      "family",
+      "year",
+      "quantile"
+     ],
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-unit",
+     "label": "Unit of the value",
+     "value": "millimetre",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-save",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "extract"
+    },
+    {
+     "select": "extract"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "urn:fieldwork:ruleset:extract-contract@1.0.0",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "projections",
+      "to": "extract",
+      "port": "projections"
+     }
+    },
+    {
+     "add": "select_rows",
+     "as": "scenario"
+    },
+    {
+     "connect": {
+      "from": "extract",
+      "to": "scenario",
+      "port": "records"
+     }
+    },
+    {
+     "select": "scenario"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "scenario",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"ssp245\"])",
+     "label": "ssp245",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "select_rows",
+     "as": "family"
+    },
+    {
+     "connect": {
+      "from": "scenario",
+      "to": "family",
+      "port": "records"
+     }
+    },
+    {
+     "select": "family"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "family",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"with_vlm\"])",
+     "label": "with_vlm",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "select_rows",
+     "as": "year"
+    },
+    {
+     "connect": {
+      "from": "family",
+      "to": "year",
+      "port": "records"
+     }
+    },
+    {
+     "select": "year"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "year",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"2100\"])",
+     "label": "2100",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "select_rows",
+     "as": "median"
+    },
+    {
+     "connect": {
+      "from": "year",
+      "to": "median",
+      "port": "records"
+     }
+    },
+    {
+     "select": "median"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "quantile",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"0.5\"])",
+     "label": "0.5",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "relate_table",
+     "as": "rise"
+    },
+    {
+     "connect": {
+      "from": "gaugeSea",
+      "to": "rise",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "median",
+      "to": "rise",
+      "port": "related"
+     }
+    },
+    {
+     "select": "rise"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-on",
+     "label": "Matched on, in the first table",
+     "value": "site_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-bring",
+     "label": "Bring across",
+     "value": "value_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-bring-as",
+     "label": "Bring it in as",
+     "value": "rise_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "add": "relate_table",
+     "as": "withShift"
+    },
+    {
+     "connect": {
+      "from": "rise",
+      "to": "withShift",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "shift",
+      "to": "withShift",
+      "port": "related"
+     }
+    },
+    {
+     "select": "withShift"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-on",
+     "label": "Matched on, in the first table",
+     "value": "site_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-right-on",
+     "label": "The same, in the second table",
+     "value": "psmsl_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-bring",
+     "label": "Bring across",
+     "value": "shift_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "add": "table_output",
+     "as": "levels"
+    },
+    {
+     "connect": {
+      "from": "withShift",
+      "to": "levels",
+      "port": "table"
+     }
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "The level, written as rules: the sea surface above the geoid, plus the shift, plus the rise, in metres. Where any of them has no value, the level has none."
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "level"
+    },
+    {
+     "select": "level"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "withShift",
+      "to": "level",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "level"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for egm2008_m\"]",
+     "label": "Unit for egm2008_m",
+     "value": "metres",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for mss_m\"]",
+     "label": "Unit for mss_m",
+     "value": "metres",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "sea_above_geoid_m"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:mssM",
+     "shown": "mss_m"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "minus"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:egm2008M",
+     "shown": "egm2008_m"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "metres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "shift_m"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:shiftMm",
+     "shown": "shift_mm"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "dividedBy"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "",
+     "shown": "a number"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"right-number\"]",
+     "label": "Second number",
+     "value": "1000"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "metres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "rise_m"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:riseMm",
+     "shown": "rise_mm"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "dividedBy"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "",
+     "shown": "a number"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"right-number\"]",
+     "label": "Second number",
+     "value": "1000"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "metres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "baseline_m"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:c_sea_above_geoid_m",
+     "shown": "sea_above_geoid_m"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "plus"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:c_shift_m",
+     "shown": "shift_m"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "metres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "level_m"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:c_baseline_m",
+     "shown": "baseline_m"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "plus"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:c_rise_m",
+     "shown": "rise_m"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "metres"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "level",
+      "to": "levels",
+      "port": "table"
+     }
+    },
+    {
+     "note": "The hospitals of the Department of Health’s registry, placed where the registry’s positions put them. A non-commercial file, kept apart in this repository."
+    },
+    {
+     "add": "point_input",
+     "as": "hospitals"
+    },
+    {
+     "select": "hospitals"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Input data"
+    },
+    {
+     "choose": "input-mode",
+     "label": "Input method",
+     "value": "csv",
+     "shown": "Import CSV"
+    },
+    {
+     "file": "input-file",
+     "label": "Local file · 40 MB maximum",
+     "path": "data/non-commercial/hospitals-doh-registry.csv"
+    },
+    {
+     "choose": "csv-longitude",
+     "label": "Longitude",
+     "value": "longitude"
+    },
+    {
+     "choose": "csv-latitude",
+     "label": "Latitude",
+     "value": "latitude"
+    },
+    {
+     "choose": "csv-id",
+     "label": "Record ID",
+     "value": "registry_id"
+    },
+    {
+     "choose": "csv-name",
+     "label": "Label",
+     "value": "name"
+    },
+    {
+     "click": "#csv-preview",
+     "label": "Preview mapped records"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply"
+    },
+    {
+     "note": "Manila’s level, its gauge’s row of the levels."
+    },
+    {
+     "add": "select_rows",
+     "as": "manilaLevel"
+    },
+    {
+     "connect": {
+      "from": "level",
+      "to": "manilaLevel",
+      "port": "records"
+     }
+    },
+    {
+     "select": "manilaLevel"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "site_id",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"145\"])",
+     "label": "145",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "note": "The first pathway, Contour lines: the area where Manila’s ground is below the level, as polygons, with its area."
+    },
+    {
+     "add": "contour_lines",
+     "as": "manilaBelow"
+    },
+    {
+     "connect": {
+      "from": "manilaGround",
+      "to": "manilaBelow",
+      "port": "raster"
+     }
+    },
+    {
+     "connect": {
+      "from": "manilaLevel",
+      "to": "manilaBelow",
+      "port": "levels"
+     }
+    },
+    {
+     "select": "manilaBelow"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Contour lines"
+    },
+    {
+     "choose": "contour-yields",
+     "label": "It gives",
+     "value": "below",
+     "shown": "The area below each level, as polygons",
+     "dialog": "Contour lines"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Contour lines"
+    },
+    {
+     "note": "The second pathway, Clip raster: only the cells of Manila’s ground below the level, inside the study area."
+    },
+    {
+     "add": "clip_raster",
+     "as": "manilaClip"
+    },
+    {
+     "connect": {
+      "from": "manilaArea",
+      "to": "manilaClip",
+      "port": "area"
+     }
+    },
+    {
+     "connect": {
+      "from": "manilaGround",
+      "to": "manilaClip",
+      "port": "raster"
+     }
+    },
+    {
+     "connect": {
+      "from": "manilaLevel",
+      "to": "manilaClip",
+      "port": "levels"
+     }
+    },
+    {
+     "add": "map_output",
+     "as": "manilaMap"
+    },
+    {
+     "connect": {
+      "from": "manilaArea",
+      "to": "manilaMap",
+      "port": "area"
+     }
+    },
+    {
+     "connect": {
+      "from": "hospitals",
+      "to": "manilaMap",
+      "port": "points"
+     }
+    },
+    {
+     "connect": {
+      "from": "manilaBelow",
+      "to": "manilaMap",
+      "port": "polygons"
+     }
+    },
+    {
+     "connect": {
+      "from": "manilaClip",
+      "to": "manilaMap",
+      "port": "raster"
+     }
+    },
+    {
+     "select": "manilaMap"
+    },
+    {
+     "fill": "map-label",
+     "label": "Label",
+     "value": "Manila: ground below the 2100 level"
+    },
+    {
+     "note": "Surigao’s level, its gauge’s row of the levels."
+    },
+    {
+     "add": "select_rows",
+     "as": "surigaoLevel"
+    },
+    {
+     "connect": {
+      "from": "level",
+      "to": "surigaoLevel",
+      "port": "records"
+     }
+    },
+    {
+     "select": "surigaoLevel"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "site_id",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"1708\"])",
+     "label": "1708",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "note": "The first pathway, Contour lines: the area where Surigao’s ground is below the level, as polygons, with its area."
+    },
+    {
+     "add": "contour_lines",
+     "as": "surigaoBelow"
+    },
+    {
+     "connect": {
+      "from": "surigaoGround",
+      "to": "surigaoBelow",
+      "port": "raster"
+     }
+    },
+    {
+     "connect": {
+      "from": "surigaoLevel",
+      "to": "surigaoBelow",
+      "port": "levels"
+     }
+    },
+    {
+     "select": "surigaoBelow"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Contour lines"
+    },
+    {
+     "choose": "contour-yields",
+     "label": "It gives",
+     "value": "below",
+     "shown": "The area below each level, as polygons",
+     "dialog": "Contour lines"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Contour lines"
+    },
+    {
+     "note": "The second pathway, Clip raster: only the cells of Surigao’s ground below the level, inside the study area."
+    },
+    {
+     "add": "clip_raster",
+     "as": "surigaoClip"
+    },
+    {
+     "connect": {
+      "from": "surigaoArea",
+      "to": "surigaoClip",
+      "port": "area"
+     }
+    },
+    {
+     "connect": {
+      "from": "surigaoGround",
+      "to": "surigaoClip",
+      "port": "raster"
+     }
+    },
+    {
+     "connect": {
+      "from": "surigaoLevel",
+      "to": "surigaoClip",
+      "port": "levels"
+     }
+    },
+    {
+     "add": "map_output",
+     "as": "surigaoMap"
+    },
+    {
+     "connect": {
+      "from": "surigaoArea",
+      "to": "surigaoMap",
+      "port": "area"
+     }
+    },
+    {
+     "connect": {
+      "from": "hospitals",
+      "to": "surigaoMap",
+      "port": "points"
+     }
+    },
+    {
+     "connect": {
+      "from": "surigaoBelow",
+      "to": "surigaoMap",
+      "port": "polygons"
+     }
+    },
+    {
+     "connect": {
+      "from": "surigaoClip",
+      "to": "surigaoMap",
+      "port": "raster"
+     }
+    },
+    {
+     "select": "surigaoMap"
+    },
+    {
+     "fill": "map-label",
+     "label": "Label",
+     "value": "Surigao: ground below the 2100 level"
+    },
+    {
+     "note": "Run. It stops at Contour lines and asks which column of the level’s table holds the level: the run has made the table, so its columns can now be chosen."
+    },
+    {
+     "run": true,
+     "stops": "choose its column of levels"
+    },
+    {
+     "select": "manilaBelow"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Contour lines"
+    },
+    {
+     "choose": "contour-level-column",
+     "label": "Levels from “Select rows by value”: its column",
+     "value": "level_m",
+     "dialog": "Contour lines"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Contour lines"
+    },
+    {
+     "select": "manilaClip"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Clip raster"
+    },
+    {
+     "choose": "clip-level-column",
+     "label": "Keep only the cells below the level in “Select rows by value”: its column",
+     "value": "level_m",
+     "dialog": "Clip raster"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Clip raster"
+    },
+    {
+     "note": "Run again. It stops at Surigao’s Contour lines, for the same reason."
+    },
+    {
+     "run": true,
+     "stops": "choose its column of levels"
+    },
+    {
+     "select": "surigaoBelow"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Contour lines"
+    },
+    {
+     "choose": "contour-level-column",
+     "label": "Levels from “Select rows by value”: its column",
+     "value": "level_m",
+     "dialog": "Contour lines"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Contour lines"
+    },
+    {
+     "select": "surigaoClip"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Clip raster"
+    },
+    {
+     "choose": "clip-level-column",
+     "label": "Keep only the cells below the level in “Select rows by value”: its column",
+     "value": "level_m",
+     "dialog": "Clip raster"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Clip raster"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "the level at each gauge in metres above EGM2008: 2.08 at Manila, 145",
+     "check": "2.0809"
+    },
+    {
+     "see": "and 1.74 at Surigao, 1708; the other six have none",
+     "check": "1.7389"
     }
    ]
   }

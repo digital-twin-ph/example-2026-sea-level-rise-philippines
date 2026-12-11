@@ -188,7 +188,9 @@ National Health Facility Registry. 79 positions come from the National Housing A
 OpenStreetMap, and 2 hospitals have none. The licence of the positions is not established, so the file is kept
 apart from the openly licensed files here. PhilFacilities states that its data rights vary by source.
 
-**Tide gauge records:** PSMSL, [psmsl.org](https://psmsl.org/data/obtaining/). PSMSL states no licence; it asks that
+**Tide gauge records:** PSMSL, [psmsl.org](https://psmsl.org/data/obtaining/). The records of all eight gauges were
+supplied to PSMSL by the National Mapping and Resource Information Authority (NAMRIA), Hydrography Department, the data
+authority on each station's PSMSL page (checked 2026-12-11). PSMSL states no licence; it asks that
 the data set and its last paper be cited (Permanent Service for Mean Sea Level (PSMSL), 2026, "Tide Gauge Data",
 retrieved from psmsl.org/data/obtaining/, with the date the files were extracted; Holgate et al. 2013, *Journal of
 Coastal Research* 29(3): 493–504, doi:10.2112/JCOASTRES-D-12-00175.1). With no licence that allows a copy, none is

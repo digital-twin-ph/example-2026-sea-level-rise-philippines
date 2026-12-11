@@ -383,7 +383,8 @@ workflows.push({name:'Which facilities stand on ground below the sea level proje
 // DTU25MSS, the sea surface the ground is set against, is the 1993–2012 mean. The two windows share 1995–2012, so the
 // shift between them is the gauge's 2013 and 2014 less its 1993 and 1994, over 20. Where one of the four years has no
 // value the shift is not established there: the practitioner, "No years in a tide gauge is itself a finding".
-// PSMSL's terms allow no copy here, so the records are downloaded from PSMSL, as a person would.
+// PSMSL states no licence that allows a copy here (checked 2026-12-11: it asks only to be cited), so the records are
+// downloaded from PSMSL, as a person would, and the project file keeps none of their rows.
 const GAUGE_FILES=['145','260','394','522','537','664','1708','1711'].map(id=>`${id}.rlrdata`);
 const TABLE='Tabular data';
 const bring=(as,{records,related,as:named})=>[
@@ -439,7 +440,7 @@ workflows.push({name:'What does each tide gauge’s record say about the AR6 bas
   ...steps.newWorkflow(),
   ...steps.name('What does each tide gauge’s record say about the AR6 baseline?'),
   {note:'AR6 measures a rise from the 1995–2014 mean sea level. The sea surface the ground is set against, DTU25MSS, is the 1993–2012 mean. Each gauge’s own record says how far apart the two are: the two windows share 1995–2012, so the difference is its 2013 and 2014 less its 1993 and 1994, over 20 years. Where one of those years has no value, the difference is not established at that gauge.'},
-  {note:'The eight gauges’ annual means, from PSMSL. Its terms allow no copy in this repository, so download them from PSMSL.'},
+  {note:'The eight gauges’ annual means, from PSMSL. PSMSL states no licence that allows a copy here, so download them from PSMSL.'},
   {add:'table_input',as:'records'},{select:'records'},
   {click:'#configure-step',label:'Configure…',opens:TABLE},
   {file:'table-file',label:'CSV, Excel, Stata or PSMSL file (up to 40 MB, 250,000 rows)',dialog:TABLE,
@@ -592,6 +593,73 @@ workflows.push({name:'Where is the ground below the 2100 sea level, at Manila an
   {run:true},
   {see:'the level at each gauge in metres above EGM2008: 2.08 at Manila, 145',check:'2.0809'},
   {see:'and 1.74 at Surigao, 1708; the other six have none',check:'1.7389'}]});
+
+// 6. HOW MUCH FASTER AT MANILA THAN AT SURIGAO, AND DOES AR6 SAY THE SAME? (2026-12-11). Query tables with SQL, the
+// worked example experiment 248 asked for: a question no other step answers. The practitioner: "For SQL, we can just add a
+// workflow to an existing worked example", then "It would be good to demo two table inputs to SQL widget", and the
+// records "Download by user". The first query joins the records with themselves, year by year; the second reads the
+// records and the projections together. Checked in Python on the source files: 15 years, 10.86 mm a year from the
+// gauges, 5.79 from AR6's land motion.
+const QUERY='Query tables with SQL',CHART='Chart';
+const APART_SQL="-- Each gauge's annual mean above its own mean, over the years both gauges recorded. PSMSL measures each gauge\n-- from its own zero, so two gauges' heights compare only as changes.\nWITH shared AS (\n  SELECT year FROM \"Annual means\"\n  WHERE psmsl_id IN ('145', '1708') AND msl_mm IS NOT NULL\n  GROUP BY year HAVING COUNT(*) = 2\n),\ngauge AS (\n  SELECT a.psmsl_id, a.year,\n         a.msl_mm - AVG(a.msl_mm) OVER (PARTITION BY a.psmsl_id) AS above_mean_mm\n  FROM \"Annual means\" a JOIN shared USING (year)\n  WHERE a.psmsl_id IN ('145', '1708')\n)\n-- Manila (145) and Surigao (1708) side by side, year by year: the table joined with itself.\nSELECT m.year,\n       ROUND(m.above_mean_mm, 1) AS manila_mm,\n       ROUND(s.above_mean_mm, 1) AS surigao_mm,\n       ROUND(m.above_mean_mm - s.above_mean_mm, 1) AS manila_less_surigao_mm\nFROM gauge m JOIN gauge s ON s.year = m.year AND s.psmsl_id = '1708'\nWHERE m.psmsl_id = '145'\nORDER BY m.year";
+const AGAINST_SQL="-- The years both gauges recorded.\nWITH shared AS (\n  SELECT year FROM \"Annual means\"\n  WHERE psmsl_id IN ('145', '1708') AND msl_mm IS NOT NULL\n  GROUP BY year HAVING COUNT(*) = 2\n),\n-- Manila (145) less Surigao (1708), each year. Each gauge has its own zero, so only the change in this matters.\napart AS (\n  SELECT CAST(m.year AS REAL) AS y, m.msl_mm - s.msl_mm AS d\n  FROM \"Annual means\" m\n  JOIN \"Annual means\" s ON s.year = m.year AND s.psmsl_id = '1708'\n  JOIN shared ON shared.year = m.year\n  WHERE m.psmsl_id = '145'\n),\n-- AR6's land motion at each gauge: the 2100 rise with it less the rise without it, SSP2-4.5, the median, over the\n-- 95 years from 2005, the middle of AR6's 1995–2014 baseline.\nland AS (\n  SELECT site_id,\n         (SUM(CASE WHEN family = 'with_vlm' THEN value_mm END)\n          - SUM(CASE WHEN family = 'without_vlm' THEN value_mm END)) / 95.0 AS rate\n  FROM \"Projections\"\n  WHERE scenario = 'ssp245' AND year = '2100' AND quantile = '0.5' AND site_id IN ('145', '1708')\n  GROUP BY site_id\n)\n-- How much faster the sea rises at Manila than at Surigao, in millimetres a year, by each source.\nSELECT 'Tide gauge records, ' || CAST(MIN(y) AS INTEGER) || '–' || CAST(MAX(y) AS INTEGER) || ', a straight line' AS source,\n       ROUND((COUNT(*) * SUM(y * d) - SUM(y) * SUM(d)) / (COUNT(*) * SUM(y * y) - SUM(y) * SUM(y)), 2) AS manila_less_surigao_mm_a_year\nFROM apart\nUNION ALL\nSELECT 'AR6 land motion, SSP2-4.5, the median, 2005–2100',\n       ROUND((SELECT rate FROM land WHERE site_id = '145') - (SELECT rate FROM land WHERE site_id = '1708'), 2)";
+// THE QUERY FIRST: an empty query stops a run. Its columns' units after a run, once the query has made them.
+const query=(as,{label,count,sql})=>[
+  {select:as},
+  {fill:'query-label',label:'Label',value:label},
+  {click:'[data-label-form="query-label"] button',label:'Apply label'},
+  {click:'#configure-step',label:'Configure…',opens:QUERY},
+  ...(count>1?[{fill:'query-count',label:'How many tables it reads',value:String(count),dialog:QUERY}]:[]),
+  {fill:'query-text',label:'The query',value:sql,dialog:QUERY},
+  {click:'#config-apply',label:'Apply',dialog:QUERY}];
+const units=(as,named)=>[
+  {select:as},
+  {click:'#configure-step',label:'Configure…',opens:QUERY},
+  ...Object.entries(named).map(([column,unit])=>({fill:`[data-query-unit="${column}"]`,label:`Unit of ${column}`,value:unit,dialog:QUERY})),
+  {click:'#config-apply',label:'Apply',dialog:QUERY}];
+workflows.push({name:'How much faster does the sea rise at Manila than at Surigao, and does AR6 say the same?',steps:[
+  ...steps.newWorkflow(),
+  ...steps.name('How much faster does the sea rise at Manila than at Surigao, and does AR6 say the same?'),
+  {note:'A tide gauge measures the sea against the land it stands on, so where the land sinks the sea rises faster there. Two queries ask how much faster at Manila than at Surigao: the first from the gauges’ records, year by year; the second sets the records beside what AR6 assumes about the land.'},
+  {note:'The eight gauges’ annual means, from PSMSL, as in the fourth workflow. PSMSL states no licence that allows a copy here, so download them from PSMSL.'},
+  {add:'table_input',as:'records'},{select:'records'},
+  {fill:'table-label',label:'Label',value:'Annual means'},
+  {click:'[data-label-form="table-label"] button',label:'Apply label'},
+  {click:'#configure-step',label:'Configure…',opens:TABLE},
+  {file:'table-file',label:'CSV, Excel, Stata or PSMSL file (up to 40 MB, 250,000 rows)',dialog:TABLE,
+    download:{site:'PSMSL',from:'https://psmsl.org/data/obtaining/rlr.annual.data/',names:GAUGE_FILES}},
+  {choose:'table-shape',label:'Shape of the file',value:'long',shown:'Long',dialog:TABLE},
+  {choose:'table-value',label:'Value column',value:'msl_mm',dialog:TABLE},
+  {tick:'table-keys',label:'Key columns',values:['psmsl_id','year'],dialog:TABLE},
+  {fill:'table-unit',label:'Unit of the value',value:'millimetre',dialog:TABLE},
+  {click:'#table-save',label:'Apply',dialog:TABLE},
+  {note:'The projections, as in the first three workflows. A query names each table by its step’s label, so this one is Projections.'},
+  ...steps.projections('projections'),
+  {select:'projections'},
+  {fill:'table-label',label:'Label',value:'Projections'},
+  {click:'[data-label-form="table-label"] button',label:'Apply label'},
+  {note:'The first query reads one table, the records, joined with itself: Manila’s and Surigao’s rows side by side for each year both recorded. PSMSL measures each gauge from its own zero, so each is taken from its own mean over those years, and only the difference’s change means anything.'},
+  {add:'query_tables',as:'apart'},
+  {connect:{from:'records',to:'apart',port:'records'}},
+  ...query('apart',{label:'Manila against Surigao',count:1,sql:APART_SQL}),
+  {add:'table_output',as:'table'},
+  {connect:{from:'apart',to:'table',port:'table'}},
+  {run:true},
+  {note:'The query made three columns of numbers. Give each its unit.'},
+  ...units('apart',{manila_mm:'millimetres',surigao_mm:'millimetres',manila_less_surigao_mm:'millimetres'}),
+  {run:true},
+  {see:'fifteen years, 1988 to 2014; in 1988 Manila stood 133.2 mm below Surigao against their means over those years, in 2013 100.2 mm above',check:'manila_less_surigao_mm'},
+  {note:'The second query reads two tables: the records and the projections. From the records, the straight-line rate of Manila less Surigao, in millimetres a year. From the projections, AR6’s land motion at each gauge: the 2100 rise with it less the rise without it, over the 95 years from 2005, the middle of AR6’s baseline.'},
+  {add:'query_tables',as:'against'},
+  {connect:{from:'records',to:'against',port:'records'}},
+  ...query('against',{label:'The gauges against AR6',count:2,sql:AGAINST_SQL}),
+  {connect:{from:'projections',to:'against',port:'records_2'}},
+  {connect:{from:'against',to:'table',port:'table'}},
+  {run:true},
+  {note:'Give the rate its unit.'},
+  ...units('against',{manila_less_surigao_mm_a_year:'millimetres a year'}),
+  {run:true},
+  {see:'two rows: 10.86 mm a year from the tide gauge records, 1988–2014, and 5.79 from AR6’s land motion',check:'10.86'}]});
 
 writeFileSync(new URL('../manual.json',import.meta.url),JSON.stringify({
   schema:'fieldwork/worked-example-manual/1',example:'urn:fieldwork:example:sea-level-rise-philippines',

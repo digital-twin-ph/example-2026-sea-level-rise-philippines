@@ -65,7 +65,7 @@ checks made. Eight works are cited.
    baseline, and the published ruleset *Compare a projected rise with an elevation* sets the rise against it:
    **16 of 194**. A check in Python on the source files gives the same.
 4. **What does each tide gauge's record say about the AR6 baseline?** The eight gauges' annual means, downloaded
-   from PSMSL (its terms allow no copy here), read by Tabular data. The shift from the 1993–2012 mean to the
+   from PSMSL (it states no licence that allows a copy here), read by Tabular data. The shift from the 1993–2012 mean to the
    1995–2014 mean is the gauge's 2013 and 2014 less its 1993 and 1994, over 20: **29.35 mm at Manila, 8.05 mm at
    Surigao**. The other six lack at least one of those years, so their shift is not established.
 5. **Where is the ground below the 2100 sea level, at Manila and Surigao?** The level at each gauge,
@@ -74,6 +74,16 @@ checks made. Eight works are cited.
    it. The Department of Health registry's hospitals are on each map. A third map shows each city's ground, its
    heights in colour with hillshade under them. Nothing is drawn at the other six gauges, where the level is not
    established.
+6. **How much faster does the sea rise at Manila than at Surigao, and does AR6 say the same?** Two **Query tables
+   with SQL** steps over the same annual means. The first joins the records with themselves, Manila's and Surigao's
+   years side by side, each gauge taken from its own mean over the 15 years both recorded (PSMSL measures each gauge
+   from its own zero, so only changes compare). The second reads two tables, the records and the projections: from
+   the records, the straight-line rate of Manila less Surigao, **10.86 mm a year over 1988–2014**; from the
+   projections, AR6's land motion at each gauge (the 2100 rise with it less without it, SSP2-4.5, the median, over the
+   95 years from 2005), Manila less Surigao, **5.79 mm a year**. A check in Python on the source files gives the
+   same. The gauges show Manila's land sinking against Surigao's about twice as fast as AR6 assumes over those years.
+   Not established: why, how well a straight line fits 15 scattered years, or that the rate holds after 2014, where
+   Surigao's shared years end.
 
 ## What this does not say
 
@@ -178,8 +188,14 @@ National Health Facility Registry. 79 positions come from the National Housing A
 OpenStreetMap, and 2 hospitals have none. The licence of the positions is not established, so the file is kept
 apart from the openly licensed files here. PhilFacilities states that its data rights vary by source.
 
-**Tide gauge records:** PSMSL, [psmsl.org](https://psmsl.org/data/obtaining/). Not copied here: the fourth workflow asks you
-to download the eight annual files from PSMSL, and the fifth reuses them.
+**Tide gauge records:** PSMSL, [psmsl.org](https://psmsl.org/data/obtaining/). PSMSL states no licence; it asks that
+the data set and its last paper be cited (Permanent Service for Mean Sea Level (PSMSL), 2026, "Tide Gauge Data",
+retrieved from psmsl.org/data/obtaining/, with the date the files were extracted; Holgate et al. 2013, *Journal of
+Coastal Research* 29(3): 493–504, doi:10.2112/JCOASTRES-D-12-00175.1). With no licence that allows a copy, none is
+kept here, in the data folder or in the project file: the fourth workflow asks you to download the eight annual files
+(`145.rlrdata`, `260.rlrdata`, `394.rlrdata`, `522.rlrdata`, `537.rlrdata`, `664.rlrdata`, `1708.rlrdata`,
+`1711.rlrdata`) from [PSMSL's annual data](https://psmsl.org/data/obtaining/rlr.annual.data/), and the fifth and sixth
+reuse them. Opened from the project file, those workflows name the files and ask for them before they run.
 
 **Surigao's study area:** a box inside Surigao City's bounds in geoBoundaries' PHL ADM3 (gbOpen, 2020, CC BY 3.0
 IGO).

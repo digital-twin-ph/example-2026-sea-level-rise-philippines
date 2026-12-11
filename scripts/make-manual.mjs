@@ -500,6 +500,8 @@ const configurePathways=(c,{name})=>[
   {select:`${c}Below`},
   {click:'#configure-step',label:'Configure…',opens:CONTOUR},
   {choose:'contour-level-column',label:'Levels from “Select rows by value”: its column',value:'level_m',dialog:CONTOUR},
+  {note:'Depth in bands: the area at least half a metre below the level, a metre, and so on, each shaded a darker blue.'},
+  {fill:'contour-band-step',label:'Bands below each level, every',value:'0.5',dialog:CONTOUR},
   {click:'#config-apply',label:'Apply',dialog:CONTOUR},
   {select:`${c}Clip`},
   {click:'#configure-step',label:'Configure…',opens:CLIP},

@@ -74,7 +74,7 @@ checks made. Eight works are cited.
    it. The Department of Health registry's hospitals are on each map. A third map shows each city's ground, its
    heights in colour with hillshade under them. Nothing is drawn at the other six gauges, where the level is not
    established.
-6. **How much faster does the sea rise at Manila than at Surigao, and does AR6 say the same?** Two **Query tables
+6. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?** Two **Query tables
    with SQL** steps over the same annual means. The first joins the records with themselves, Manila's and Surigao's
    years side by side, each gauge taken from its own mean over the 15 years both recorded (PSMSL measures each gauge
    from its own zero, so only changes compare). The second reads two tables, the records and the projections: from

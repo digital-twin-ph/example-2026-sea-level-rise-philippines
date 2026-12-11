@@ -617,9 +617,9 @@ const units=(as,named)=>[
   {click:'#configure-step',label:'Configure…',opens:QUERY},
   ...Object.entries(named).map(([column,unit])=>({fill:`[data-query-unit="${column}"]`,label:`Unit of ${column}`,value:unit,dialog:QUERY})),
   {click:'#config-apply',label:'Apply',dialog:QUERY}];
-workflows.push({name:'How much faster does the sea rise at Manila than at Surigao, and does AR6 say the same?',steps:[
+workflows.push({name:'How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?',steps:[
   ...steps.newWorkflow(),
-  ...steps.name('How much faster does the sea rise at Manila than at Surigao, and does AR6 say the same?'),
+  ...steps.name('How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?'),
   {note:'A tide gauge measures the sea against the land it stands on, so where the land sinks the sea rises faster there. Two queries ask how much faster at Manila than at Surigao: the first from the gauges’ records, year by year; the second sets the records beside what AR6 assumes about the land.'},
   {note:'The eight gauges’ annual means, from PSMSL, as in the fourth workflow. PSMSL states no licence that allows a copy here, so download them from PSMSL.'},
   {add:'table_input',as:'records'},{select:'records'},

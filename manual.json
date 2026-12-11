@@ -6063,7 +6063,7 @@
    ]
   },
   {
-   "name": "How much faster does the sea rise at Manila than at Surigao, and does AR6 say the same?",
+   "name": "How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?",
    "steps": [
     {
      "click": "#add-workflow",
@@ -6074,7 +6074,7 @@
      "fill": "workflow-name-edit",
      "view": "project",
      "label": "This workflow’s name — the question it answers",
-     "value": "How much faster does the sea rise at Manila than at Surigao, and does AR6 say the same?"
+     "value": "How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?"
     },
     {
      "note": "A tide gauge measures the sea against the land it stands on, so where the land sinks the sea rises faster there. Two queries ask how much faster at Manila than at Surigao: the first from the gauges’ records, year by year; the second sets the records beside what AR6 assumes about the land."

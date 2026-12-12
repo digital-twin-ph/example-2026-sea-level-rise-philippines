@@ -478,6 +478,15 @@
      "dialog": "Tabular data"
     },
     {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "AR6 projections at the gauges"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "note": "Declare what the projections are: the AR6 dataset, its baseline, its unit and the three citations its licence asks for. A published ruleset holds them."
     },
     {
@@ -549,6 +558,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where scenario is ssp245"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "family"
     },
@@ -582,6 +600,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where family is with_vlm"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "add": "select_rows",
@@ -619,6 +646,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 2100"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "median"
     },
@@ -652,6 +688,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where quantile is 0.5"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "note": "Bring each gauge’s rise beside each facility, matched on the gauge: Measure distance names it nearest_site_id, the projections site_id."
@@ -704,6 +749,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "Projected rise at each facility’s gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
     },
     {
      "add": "table_output",
@@ -1872,6 +1926,15 @@
      "select": "egm"
     },
     {
+     "fill": "raster-label",
+     "label": "Label",
+     "value": "Geoid heights, EGM2008"
+    },
+    {
+     "click": "[data-label-form=\"raster-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "click": "#prepare-raster",
      "label": "Configure…"
     },
@@ -1976,6 +2039,15 @@
      "select": "mss"
     },
     {
+     "fill": "raster-label",
+     "label": "Label",
+     "value": "Mean sea surface, DTU25MSS"
+    },
+    {
+     "click": "[data-label-form=\"raster-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "click": "#prepare-raster",
      "label": "Configure…"
     },
@@ -2070,6 +2142,15 @@
     },
     {
      "select": "ground"
+    },
+    {
+     "fill": "raster-label",
+     "label": "Label",
+     "value": "Ground heights, DeltaDTM"
+    },
+    {
+     "click": "[data-label-form=\"raster-label\"] button",
+     "label": "Apply label"
     },
     {
      "click": "#prepare-raster",
@@ -2198,6 +2279,11 @@
      "dialog": "Sample a raster at points or over areas"
     },
     {
+     "fill": "sample-label",
+     "label": "Label",
+     "value": "Geoid height at each gauge"
+    },
+    {
      "add": "sample_raster",
      "as": "gaugeSea"
     },
@@ -2248,6 +2334,11 @@
      "dialog": "Sample a raster at points or over areas"
     },
     {
+     "fill": "sample-label",
+     "label": "Label",
+     "value": "Sea surface at each gauge"
+    },
+    {
      "note": "At the facilities: the ground, the cell containing each."
     },
     {
@@ -2292,6 +2383,11 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "fill": "sample-label",
+     "label": "Label",
+     "value": "Ground height at each facility"
     },
     {
      "note": "Each facility’s nearest gauge, carrying the gauge’s geoid and sea surface, and the facility’s ground."
@@ -2568,6 +2664,15 @@
      "dialog": "Tabular data"
     },
     {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "AR6 projections at the gauges"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "apply_ruleset",
      "as": "extract"
     },
@@ -2633,6 +2738,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where scenario is ssp245"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "family"
     },
@@ -2666,6 +2780,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where family is with_vlm"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "add": "select_rows",
@@ -2703,6 +2826,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 2100"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "median"
     },
@@ -2736,6 +2868,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where quantile is 0.5"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "add": "relate_table",
@@ -2785,6 +2926,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "Projected rise at each facility’s gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
     },
     {
      "note": "The comparison, a published ruleset: the rise against the ground above the baseline. Equal counts as reaching; a missing value is Unknown."
@@ -2861,6 +3011,15 @@
     },
     {
      "select": "records"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Annual means"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
     },
     {
      "click": "#configure-step",
@@ -2958,6 +3117,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 1993"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "y1994"
     },
@@ -2991,6 +3159,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 1994"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "add": "select_rows",
@@ -3028,6 +3205,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 2013"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "y2014"
     },
@@ -3061,6 +3247,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 2014"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "note": "Side by side, one row per gauge: 1993’s value stays msl_mm, and the others are brought beside it, matched on the gauge."
@@ -3121,6 +3316,15 @@
      "dialog": "Relate a column from another table"
     },
     {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "msl_1994 beside each gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "relate_table",
      "as": "with2013"
     },
@@ -3176,6 +3380,15 @@
      "dialog": "Relate a column from another table"
     },
     {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "msl_2013 beside each gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "relate_table",
      "as": "with2014"
     },
@@ -3229,6 +3442,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "msl_2014 beside each gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
     },
     {
      "note": "Show them in a table and run. Jolo’s record ends in 1994, so it has no row for 2013 or 2014, and the run stops to ask what happens to it. Keep it with the value left empty: the gap stays in the table, and the years stay numbers for the rules after."
@@ -3564,6 +3786,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 1993"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "y1994"
     },
@@ -3597,6 +3828,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 1994"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "add": "select_rows",
@@ -3634,6 +3874,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 2013"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "y2014"
     },
@@ -3667,6 +3916,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 2014"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "note": "Side by side, one row per gauge: 1993’s value stays msl_mm, and the others are brought beside it, matched on the gauge."
@@ -3727,6 +3985,15 @@
      "dialog": "Relate a column from another table"
     },
     {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "msl_1994 beside each gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "relate_table",
      "as": "with2013"
     },
@@ -3782,6 +4049,15 @@
      "dialog": "Relate a column from another table"
     },
     {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "msl_2013 beside each gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "relate_table",
      "as": "with2014"
     },
@@ -3835,6 +4111,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "msl_2014 beside each gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
     },
     {
      "note": "Show them in a table and run. Jolo’s record ends in 1994, so it has no row for 2013 or 2014, and the run stops to ask what happens to it. Keep it with the value left empty: the gap stays in the table, and the years stay numbers for the rules after."
@@ -4201,6 +4486,15 @@
      "select": "manilaEgm"
     },
     {
+     "fill": "raster-label",
+     "label": "Label",
+     "value": "Geoid heights, EGM2008, Manila"
+    },
+    {
+     "click": "[data-label-form=\"raster-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "click": "#prepare-raster",
      "label": "Configure…"
     },
@@ -4302,6 +4596,15 @@
      "select": "manilaMss"
     },
     {
+     "fill": "raster-label",
+     "label": "Label",
+     "value": "Mean sea surface, DTU25MSS, Manila"
+    },
+    {
+     "click": "[data-label-form=\"raster-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "click": "#prepare-raster",
      "label": "Configure…"
     },
@@ -4393,6 +4696,15 @@
     },
     {
      "select": "manilaGround"
+    },
+    {
+     "fill": "raster-label",
+     "label": "Label",
+     "value": "Ground heights, DeltaDTM, Manila"
+    },
+    {
+     "click": "[data-label-form=\"raster-label\"] button",
+     "label": "Apply label"
     },
     {
      "click": "#prepare-raster",
@@ -4532,6 +4844,15 @@
      "select": "surigaoEgm"
     },
     {
+     "fill": "raster-label",
+     "label": "Label",
+     "value": "Geoid heights, EGM2008, Surigao"
+    },
+    {
+     "click": "[data-label-form=\"raster-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "click": "#prepare-raster",
      "label": "Configure…"
     },
@@ -4633,6 +4954,15 @@
      "select": "surigaoMss"
     },
     {
+     "fill": "raster-label",
+     "label": "Label",
+     "value": "Mean sea surface, DTU25MSS, Surigao"
+    },
+    {
+     "click": "[data-label-form=\"raster-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "click": "#prepare-raster",
      "label": "Configure…"
     },
@@ -4724,6 +5054,15 @@
     },
     {
      "select": "surigaoGround"
+    },
+    {
+     "fill": "raster-label",
+     "label": "Label",
+     "value": "Ground heights, DeltaDTM, Surigao"
+    },
+    {
+     "click": "[data-label-form=\"raster-label\"] button",
+     "label": "Apply label"
     },
     {
      "click": "#prepare-raster",
@@ -4852,6 +5191,11 @@
      "dialog": "Sample a raster at points or over areas"
     },
     {
+     "fill": "sample-label",
+     "label": "Label",
+     "value": "Geoid height at each gauge"
+    },
+    {
      "connect": {
       "from": "surigaoEgm",
       "to": "gaugeGeoid",
@@ -4907,6 +5251,11 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "fill": "sample-label",
+     "label": "Label",
+     "value": "Sea surface at each gauge"
     },
     {
      "connect": {
@@ -4984,6 +5333,15 @@
      "dialog": "Tabular data"
     },
     {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "AR6 projections at the gauges"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "apply_ruleset",
      "as": "extract"
     },
@@ -5049,6 +5407,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where scenario is ssp245"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "family"
     },
@@ -5082,6 +5449,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where family is with_vlm"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "add": "select_rows",
@@ -5119,6 +5495,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where year is 2100"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "select_rows",
      "as": "median"
     },
@@ -5152,6 +5537,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where quantile is 0.5"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
     },
     {
      "add": "relate_table",
@@ -5203,6 +5597,15 @@
      "dialog": "Relate a column from another table"
     },
     {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "Projected rise at each gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "add": "relate_table",
      "as": "withShift"
     },
@@ -5250,6 +5653,15 @@
      "click": "#config-apply",
      "label": "Apply",
      "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "Shift to the AR6 baseline at each gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
     },
     {
      "add": "table_output",
@@ -5594,6 +6006,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where site_id is 145"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "note": "The first pathway, Contour lines: the area where Manila’s ground is below the level, as polygons, with its area."
     },
     {
@@ -5787,6 +6208,15 @@
      "dialog": "Select rows by value"
     },
     {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Rows where site_id is 1708"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
      "note": "The first pathway, Contour lines: the area where Surigao’s ground is below the level, as polygons, with its area."
     },
     {
@@ -5958,7 +6388,7 @@
     },
     {
      "choose": "contour-level-column",
-     "label": "Levels from “Select rows by value”: its column",
+     "label": "Levels from “Rows where site_id is 145”: its column",
      "value": "level_m",
      "dialog": "Contour lines"
     },
@@ -5986,7 +6416,7 @@
     },
     {
      "choose": "clip-level-column",
-     "label": "Keep only the cells below the level in “Select rows by value”: its column",
+     "label": "Keep only the cells below the level in “Rows where site_id is 145”: its column",
      "value": "level_m",
      "dialog": "Clip raster"
     },
@@ -6012,7 +6442,7 @@
     },
     {
      "choose": "contour-level-column",
-     "label": "Levels from “Select rows by value”: its column",
+     "label": "Levels from “Rows where site_id is 1708”: its column",
      "value": "level_m",
      "dialog": "Contour lines"
     },
@@ -6040,7 +6470,7 @@
     },
     {
      "choose": "clip-level-column",
-     "label": "Keep only the cells below the level in “Select rows by value”: its column",
+     "label": "Keep only the cells below the level in “Rows where site_id is 1708”: its column",
      "value": "level_m",
      "dialog": "Clip raster"
     },
@@ -6222,6 +6652,15 @@
      "click": "#table-save",
      "label": "Apply",
      "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "AR6 projections at the gauges"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
     },
     {
      "select": "projections"

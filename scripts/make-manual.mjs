@@ -8,6 +8,10 @@ const RAW=`https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-le
 const KEYS=['site_id','scenario','basis','family','year','quantile'];
 const SELECT='Select rows by value',RELATE='Relate a column from another table';
 
+// EACH STEP NAMED FOR WHAT IT HOLDS OR DOES (the practitioner, 2026-12-12): a default label, three Raster inputs each called
+// Raster input, does not say which is the geoid, the sea surface or the ground, so whoever changes an input cannot tell
+// which one feeds what. `id` is the step's label field in the Inspector; the step must be the one selected.
+const labelled=(id,value)=>[{fill:id,label:'Label',value},{click:`[data-label-form="${id}"] button`,label:'Apply label'}];
 const steps={
   newProject:()=>[
     {click:'#new-project',label:'New project',opens:'New project'},
@@ -66,7 +70,8 @@ const steps={
     {choose:'table-value',label:'Value column',value:'value_mm',dialog:'Tabular data'},
     {tick:'table-keys',label:'Key columns',values:KEYS,dialog:'Tabular data'},
     {fill:'table-unit',label:'Unit of the value',value:'millimetre',dialog:'Tabular data'},
-    {click:'#table-save',label:'Apply',dialog:'Tabular data'}],
+    {click:'#table-save',label:'Apply',dialog:'Tabular data'},
+    ...labelled('table-label','AR6 projections at the gauges')],
   // THE AR6 CONTRACT, a published ruleset: the dataset, its baseline, its unit and its three citations.
   contract:(as,from)=>[
     {add:'apply_ruleset',as},{select:as},
@@ -84,7 +89,8 @@ const steps={
     {click:'#configure-step',label:'Configure…',opens:SELECT},
     {choose:'select-key',label:'Key column to choose by',value:column,dialog:SELECT},
     {click:`label:has([data-select-value="${value}"])`,label:value,dialog:SELECT},
-    {click:'#config-apply',label:'Apply',dialog:SELECT}],
+    {click:'#config-apply',label:'Apply',dialog:SELECT},
+    ...labelled('select-label',`Rows where ${column} is ${value}`)],
 };
 
 
@@ -161,6 +167,9 @@ const SOURCES={
 const describe=about=>Object.entries(about).map(([key,value])=>({fill:`raster-source-${key}`,label:SOURCE_LABELS[key],value,dialog:'Raster input'}));
 const rasterFrom=(as,area,source)=>[
   {add:'raster_input',as},{connect:{from:area,to:as,port:'area'}},{select:as},
+  // NAMED FIRST: the window is saved after Apply, and the Inspector drawn again then, so a name typed straight after
+  // Apply could be lost (found 2026-12-12; three of nine came back unnamed).
+  ...labelled('raster-label',source.label),
   {click:'#prepare-raster',label:'Configure…'},
   ...(source.url?[
     {click:'#raster-url-source summary',label:'Or a GeoTIFF at a URL'},
@@ -170,13 +179,15 @@ const rasterFrom=(as,area,source)=>[
   {choose:'raster-padding',label:'Extra source coverage (when preparing a file)',value:'1'},
   ...describe(source.about),
   {click:'#config-apply',label:'Apply',dialog:'Raster input'}];
-const sampleAt=(as,{points,raster,attribute,unit,bilinear})=>[
+const sampleAt=(as,{points,raster,attribute,unit,bilinear,label})=>[
   {add:'sample_raster',as},{connect:{from:points,to:as,port:'points'}},{connect:{from:raster,to:as,port:'raster'}},{select:as},
   {click:'#configure-step',label:'Configure…',opens:SAMPLE},
   {fill:'sample-attribute',label:'Attribute to write',value:attribute,dialog:SAMPLE},
   {fill:'sample-unit',label:'What those values measure',value:unit,dialog:SAMPLE},
   ...(bilinear?[{choose:'sample-method',label:'Read each value as',value:'bilinear',shown:'between the four nearest cells',dialog:SAMPLE}]:[]),
-  {click:'#config-apply',label:'Apply',dialog:SAMPLE}];
+  {click:'#config-apply',label:'Apply',dialog:SAMPLE},
+  // ITS LABEL IS SAVED ON LEAVING THE FIELD: Sample a raster over a raster has no Apply label button.
+  {fill:'sample-label',label:'Label',value:label}];
 const operand=(r,side,o)=>typeof o==='number'
   ?[{choose:at(r,`${side}-source`,'[data-then="0"]'),label:side==='left'?'First value':'Second value',value:'',shown:'a number'},
     {fill:at(r,`${side}-number`,'[data-then="0"]'),label:side==='left'?'First number':'Second number',value:String(o)}]
@@ -289,6 +300,7 @@ workflows.push({name:'How much is sea level projected to rise at each facility�
   {choose:'relate-right-on',label:'The same, in the second table',value:'site_id',dialog:RELATE},
   {choose:'relate-bring',label:'Bring across',value:'value_mm',dialog:RELATE},
   {click:'#config-apply',label:'Apply',dialog:RELATE},
+  ...labelled('relate-label','Projected rise at each facility’s gauge'),
   {add:'table_output',as:'table'},
   {connect:{from:'rise',to:'table',port:'table'}},
   {run:true},
@@ -319,16 +331,16 @@ workflows.push({name:'Which facilities stand on ground below the sea level proje
   ...steps.findFacilities('facilities','area'),
   ...steps.points('sites','data/ar6-projection-sites.geojson','AR6 projection sites'),
   {note:'The geoid, EGM2008, read where PROJ publishes it: only the window around the study area is fetched. Its values sit at grid nodes, and it says so.'},
-  ...rasterFrom('egm','area',{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm}),
+  ...rasterFrom('egm','area',{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm,label:'Geoid heights, EGM2008'}),
   {note:'The mean sea surface of 1993–2012, DTU25MSS, from the subset in this repository: DTU’s server lets no browser read the whole file in parts. Download the whole file from DTU instead and choose it here, if you prefer.'},
-  ...rasterFrom('mss','area',{path:'data/dtu25mss-manila.tif',about:SOURCES.mss('data/dtu25mss-manila.tif')}),
+  ...rasterFrom('mss','area',{path:'data/dtu25mss-manila.tif',about:SOURCES.mss('data/dtu25mss-manila.tif'),label:'Mean sea surface, DTU25MSS'}),
   {note:'The ground, DeltaDTM, from the subset in this repository: bare ground above EGM2008, about 30 m cells, a mean absolute error of 0.45 m. A value of 30 is its ceiling, above its range.'},
-  ...rasterFrom('ground','area',{path:'data/deltadtm-manila.tif',about:SOURCES.ground('data/deltadtm-manila.tif',['N14E120','N14E121'])}),
+  ...rasterFrom('ground','area',{path:'data/deltadtm-manila.tif',about:SOURCES.ground('data/deltadtm-manila.tif',['N14E120','N14E121']),label:'Ground heights, DeltaDTM'}),
   {note:'At the gauges: the geoid and the sea surface, each read between the four nearest cells, as PROJ reads a geoid.'},
-  ...sampleAt('gaugeGeoid',{points:'sites',raster:'egm',attribute:'egm2008_m',unit:'metres above the WGS84 ellipsoid',bilinear:true}),
-  ...sampleAt('gaugeSea',{points:'gaugeGeoid',raster:'mss',attribute:'mss_m',unit:'metres above the WGS84 ellipsoid, 1993–2012',bilinear:true}),
+  ...sampleAt('gaugeGeoid',{points:'sites',raster:'egm',attribute:'egm2008_m',unit:'metres above the WGS84 ellipsoid',bilinear:true,label:'Geoid height at each gauge'}),
+  ...sampleAt('gaugeSea',{points:'gaugeGeoid',raster:'mss',attribute:'mss_m',unit:'metres above the WGS84 ellipsoid, 1993–2012',bilinear:true,label:'Sea surface at each gauge'}),
   {note:'At the facilities: the ground, the cell containing each.'},
-  ...sampleAt('facilityGround',{points:'facilities',raster:'ground',attribute:'ground_m',unit:'metres above EGM2008'}),
+  ...sampleAt('facilityGround',{points:'facilities',raster:'ground',attribute:'ground_m',unit:'metres above EGM2008',label:'Ground height at each facility'}),
   {note:'Each facility’s nearest gauge, carrying the gauge’s geoid and sea surface, and the facility’s ground.'},
   {add:'measure_distance',as:'nearest'},
   {connect:{from:'facilityGround',to:'nearest',port:'points'}},
@@ -369,6 +381,7 @@ workflows.push({name:'Which facilities stand on ground below the sea level proje
   {choose:'relate-right-on',label:'The same, in the second table',value:'site_id',dialog:RELATE},
   {choose:'relate-bring',label:'Bring across',value:'value_mm',dialog:RELATE},
   {click:'#config-apply',label:'Apply',dialog:RELATE},
+  ...labelled('relate-label','Projected rise at each facility’s gauge'),
   {note:'The comparison, a published ruleset: the rise against the ground above the baseline. Equal counts as reaching; a missing value is Unknown.'},
   {add:'apply_ruleset',as:'compare'},{select:'compare'},
   {click:'#configure-step',label:'Configure…',opens:RULES},
@@ -397,7 +410,8 @@ const bring=(as,{records,related,as:named})=>[
   {choose:'relate-right-on',label:'The same, in the second table',value:'psmsl_id',dialog:RELATE},
   {choose:'relate-bring',label:'Bring across',value:'msl_mm',dialog:RELATE},
   {fill:'relate-bring-as',label:'Bring it in as',value:named,dialog:RELATE},
-  {click:'#config-apply',label:'Apply',dialog:RELATE}];
+  {click:'#config-apply',label:'Apply',dialog:RELATE},
+  ...labelled('relate-label',`${named} beside each gauge`)];
 // THE SHIFT AT EACH GAUGE, from the records: written once, done in the fourth workflow and again in the fifth.
 const shiftSteps=()=>[
   {note:'The four years, each on its own.'},
@@ -442,6 +456,7 @@ workflows.push({name:'What does each tide gauge’s record say about the AR6 bas
   {note:'AR6 measures a rise from the 1995–2014 mean sea level. The sea surface the ground is set against, DTU25MSS, is the 1993–2012 mean. Each gauge’s own record says how far apart the two are: the two windows share 1995–2012, so the difference is its 2013 and 2014 less its 1993 and 1994, over 20 years. Where one of those years has no value, the difference is not established at that gauge.'},
   {note:'The eight gauges’ annual means, from PSMSL. PSMSL states no licence that allows a copy here, so download them from PSMSL.'},
   {add:'table_input',as:'records'},{select:'records'},
+  ...labelled('table-label','Annual means'),
   {click:'#configure-step',label:'Configure…',opens:TABLE},
   {file:'table-file',label:'CSV, Excel, Stata or PSMSL file (up to 40 MB, 250,000 rows)',dialog:TABLE,
     download:{site:'PSMSL',from:'https://psmsl.org/data/obtaining/rlr.annual.data/',names:GAUGE_FILES}},
@@ -462,9 +477,9 @@ const CONTOUR='Contour lines',CLIP='Clip raster';
 const city=(c,{name,gauge,area,unit,mss,ground,tiles})=>[
   {note:`${name}: its study area, the geoid read around it, and the two subsets in this repository.`},
   ...steps.area(`${c}Area`,area,unit),
-  ...rasterFrom(`${c}Egm`,`${c}Area`,{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm}),
-  ...rasterFrom(`${c}Mss`,`${c}Area`,{path:mss,about:SOURCES.mss(mss)}),
-  ...rasterFrom(`${c}Ground`,`${c}Area`,{path:ground,about:SOURCES.ground(ground,tiles)})];
+  ...rasterFrom(`${c}Egm`,`${c}Area`,{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm,label:`Geoid heights, EGM2008, ${name}`}),
+  ...rasterFrom(`${c}Mss`,`${c}Area`,{path:mss,about:SOURCES.mss(mss),label:`Mean sea surface, DTU25MSS, ${name}`}),
+  ...rasterFrom(`${c}Ground`,`${c}Area`,{path:ground,about:SOURCES.ground(ground,tiles),label:`Ground heights, DeltaDTM, ${name}`})];
 const pathways=(c,{name,gauge})=>[
   {note:`${name}’s level, its gauge’s row of the levels.`},
   ...steps.keep(`${c}Level`,'level','site_id',gauge),
@@ -497,16 +512,16 @@ const pathways=(c,{name,gauge})=>[
   {click:'#configure-step',label:'Configure\u2026',opens:'Map'},
   {choose:'raster-relief',label:'Relief',value:'under',shown:'Hillshade under the colours',dialog:'Map'},
   {click:'#map-config #config-apply',label:'Apply',dialog:'Map'}];
-const configurePathways=(c,{name})=>[
+const configurePathways=(c,{name,gauge})=>[
   {select:`${c}Below`},
   {click:'#configure-step',label:'Configure…',opens:CONTOUR},
-  {choose:'contour-level-column',label:'Levels from “Select rows by value”: its column',value:'level_m',dialog:CONTOUR},
+  {choose:'contour-level-column',label:`Levels from “Rows where site_id is ${gauge}”: its column`,value:'level_m',dialog:CONTOUR},
   {note:'Depth in bands: the area at least half a metre below the level, a metre, and so on, each shaded a darker blue.'},
   {fill:'contour-band-step',label:'Bands below each level, every',value:'0.5',dialog:CONTOUR},
   {click:'#config-apply',label:'Apply',dialog:CONTOUR},
   {select:`${c}Clip`},
   {click:'#configure-step',label:'Configure…',opens:CLIP},
-  {choose:'clip-level-column',label:'Keep only the cells below the level in “Select rows by value”: its column',value:'level_m',dialog:CLIP},
+  {choose:'clip-level-column',label:`Keep only the cells below the level in “Rows where site_id is ${gauge}”: its column`,value:'level_m',dialog:CLIP},
   {click:'#config-apply',label:'Apply',dialog:CLIP}];
 const MANILA={name:'Manila',gauge:'145',area:'data/manila-study-area.geojson',unit:'Manila coastal study area',mss:'data/dtu25mss-manila.tif',ground:'data/deltadtm-manila.tif',tiles:['N14E120','N14E121']};
 const SURIGAO={name:'Surigao',gauge:'1708',area:'data/surigao-study-area.geojson',unit:'Surigao coastal study area',mss:'data/dtu25mss-surigao.tif',ground:'data/deltadtm-surigao.tif',tiles:['N09E125']};
@@ -521,9 +536,9 @@ workflows.push({name:'Where is the ground below the 2100 sea level, at Manila an
   ...city('manila',MANILA),
   ...city('surigao',SURIGAO),
   {note:'At the gauges: the geoid and the sea surface, each read between the four nearest cells. Each step reads both cities’ grids; a gauge in neither has no value.'},
-  ...sampleAt('gaugeGeoid',{points:'sites',raster:'manilaEgm',attribute:'egm2008_m',unit:'metres above the WGS84 ellipsoid',bilinear:true}),
+  ...sampleAt('gaugeGeoid',{points:'sites',raster:'manilaEgm',attribute:'egm2008_m',unit:'metres above the WGS84 ellipsoid',bilinear:true,label:'Geoid height at each gauge'}),
   {connect:{from:'surigaoEgm',to:'gaugeGeoid',port:'raster_2'}},
-  ...sampleAt('gaugeSea',{points:'gaugeGeoid',raster:'manilaMss',attribute:'mss_m',unit:'metres above the WGS84 ellipsoid, 1993–2012',bilinear:true}),
+  ...sampleAt('gaugeSea',{points:'gaugeGeoid',raster:'manilaMss',attribute:'mss_m',unit:'metres above the WGS84 ellipsoid, 1993–2012',bilinear:true,label:'Sea surface at each gauge'}),
   {connect:{from:'surigaoMss',to:'gaugeSea',port:'raster_2'}},
   {note:'The projected rise at each gauge, as in the second workflow.'},
   ...steps.projections('projections'),
@@ -541,6 +556,7 @@ workflows.push({name:'Where is the ground below the 2100 sea level, at Manila an
   {choose:'relate-bring',label:'Bring across',value:'value_mm',dialog:RELATE},
   {fill:'relate-bring-as',label:'Bring it in as',value:'rise_mm',dialog:RELATE},
   {click:'#config-apply',label:'Apply',dialog:RELATE},
+  ...labelled('relate-label','Projected rise at each gauge'),
   {add:'relate_table',as:'withShift'},
   {connect:{from:'rise',to:'withShift',port:'records'}},
   {connect:{from:'shift',to:'withShift',port:'related'}},
@@ -550,6 +566,7 @@ workflows.push({name:'Where is the ground below the 2100 sea level, at Manila an
   {choose:'relate-right-on',label:'The same, in the second table',value:'psmsl_id',dialog:RELATE},
   {choose:'relate-bring',label:'Bring across',value:'shift_mm',dialog:RELATE},
   {click:'#config-apply',label:'Apply',dialog:RELATE},
+  ...labelled('relate-label','Shift to the AR6 baseline at each gauge'),
   {add:'table_output',as:'levels'},
   {connect:{from:'withShift',to:'levels',port:'table'}},
   {run:true},

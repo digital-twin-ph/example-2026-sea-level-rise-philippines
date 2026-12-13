@@ -432,7 +432,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/dec3db4cafc0433dc391e5394e734effe29afd74/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -2618,7 +2618,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/dec3db4cafc0433dc391e5394e734effe29afd74/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -3003,7 +3003,7 @@
      "note": "AR6 measures a rise from the 1995–2014 mean sea level. The sea surface the ground is set against, DTU25MSS, is the 1993–2012 mean. Each gauge’s own record says how far apart the two are: the two windows share 1995–2012, so the difference is its 2013 and 2014 less its 1993 and 1994, over 20 years. Where one of those years has no value, the difference is not established at that gauge."
     },
     {
-     "note": "The eight gauges’ annual means, from PSMSL. PSMSL states no licence that allows a copy here, so download them from PSMSL."
+     "note": "The eight gauges’ annual means from PSMSL, fetched from this repository’s copy. Cite PSMSL when you use them."
     },
     {
      "add": "table_input",
@@ -3027,23 +3027,20 @@
      "opens": "Tabular data"
     },
     {
-     "file": "table-file",
-     "label": "CSV, Excel, Stata or PSMSL file (up to 40 MB, 250,000 rows)",
-     "dialog": "Tabular data",
-     "download": {
-      "site": "PSMSL",
-      "from": "https://psmsl.org/data/obtaining/rlr.annual.data/",
-      "names": [
-       "145.rlrdata",
-       "260.rlrdata",
-       "394.rlrdata",
-       "522.rlrdata",
-       "537.rlrdata",
-       "664.rlrdata",
-       "1708.rlrdata",
-       "1711.rlrdata"
-      ]
-     }
+     "click": "#table-tab-remote",
+     "label": "From an address",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-url",
+     "label": "URL of a CSV, Stata file or zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/psmsl-annual-philippine-gauges.zip",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-fetch",
+     "label": "Fetch",
+     "dialog": "Tabular data"
     },
     {
      "choose": "table-shape",
@@ -5287,7 +5284,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/dec3db4cafc0433dc391e5394e734effe29afd74/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -6510,7 +6507,7 @@
      "note": "A tide gauge measures the sea against the land it stands on, so where the land sinks the sea rises faster there. Two queries ask how much faster at Manila than at Surigao: the first from the gauges’ records, year by year; the second sets the records beside what AR6 assumes about the land."
     },
     {
-     "note": "The eight gauges’ annual means, from PSMSL, as in the fourth workflow. PSMSL states no licence that allows a copy here, so download them from PSMSL."
+     "note": "The eight gauges’ annual means from PSMSL, fetched as in the fourth workflow."
     },
     {
      "add": "table_input",
@@ -6534,23 +6531,20 @@
      "opens": "Tabular data"
     },
     {
-     "file": "table-file",
-     "label": "CSV, Excel, Stata or PSMSL file (up to 40 MB, 250,000 rows)",
-     "dialog": "Tabular data",
-     "download": {
-      "site": "PSMSL",
-      "from": "https://psmsl.org/data/obtaining/rlr.annual.data/",
-      "names": [
-       "145.rlrdata",
-       "260.rlrdata",
-       "394.rlrdata",
-       "522.rlrdata",
-       "537.rlrdata",
-       "664.rlrdata",
-       "1708.rlrdata",
-       "1711.rlrdata"
-      ]
-     }
+     "click": "#table-tab-remote",
+     "label": "From an address",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-url",
+     "label": "URL of a CSV, Stata file or zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/psmsl-annual-philippine-gauges.zip",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-fetch",
+     "label": "Fetch",
+     "dialog": "Tabular data"
     },
     {
      "choose": "table-shape",
@@ -6608,7 +6602,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/dec3db4cafc0433dc391e5394e734effe29afd74/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {

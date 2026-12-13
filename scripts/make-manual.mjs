@@ -396,10 +396,23 @@ workflows.push({name:'Which facilities stand on ground below the sea level proje
 // DTU25MSS, the sea surface the ground is set against, is the 1993–2012 mean. The two windows share 1995–2012, so the
 // shift between them is the gauge's 2013 and 2014 less its 1993 and 1994, over 20. Where one of the four years has no
 // value the shift is not established there: the practitioner, "No years in a tide gauge is itself a finding".
-// PSMSL states no licence that allows a copy here (checked 2026-12-11: it asks only to be cited), so the records are
-// downloaded from PSMSL, as a person would, and the project file keeps none of their rows.
-const GAUGE_FILES=['145','260','394','522','537','664','1708','1711'].map(id=>`${id}.rlrdata`);
+// PSMSL'S RECORDS, FETCHED FROM THIS REPOSITORY'S COPY (the practitioner, 2026-12-12: "Lets keep a copy in of PSMSL in
+// the repo for fetching and cite"): the eight annual files as PSMSL publishes them, in one zip, which Tabular data reads
+// as PSMSL's bundle. PSMSL asks to be cited; the README does. The project file keeps none of the rows, as for any
+// fetched table, so a worked example opened on a new device fetches them and runs.
 const TABLE='Tabular data';
+const gaugeRecords=as=>[
+  {add:'table_input',as},{select:as},
+  ...labelled('table-label','Annual means'),
+  {click:'#configure-step',label:'Configure…',opens:TABLE},
+  {click:'#table-tab-remote',label:'From an address',dialog:TABLE},
+  {fill:'table-url',label:'URL of a CSV, Stata file or zip',value:RAW+'psmsl-annual-philippine-gauges.zip',dialog:TABLE},
+  {click:'#table-fetch',label:'Fetch',dialog:TABLE},
+  {choose:'table-shape',label:'Shape of the file',value:'long',shown:'Long',dialog:TABLE},
+  {choose:'table-value',label:'Value column',value:'msl_mm',dialog:TABLE},
+  {tick:'table-keys',label:'Key columns',values:['psmsl_id','year'],dialog:TABLE},
+  {fill:'table-unit',label:'Unit of the value',value:'millimetre',dialog:TABLE},
+  {click:'#table-save',label:'Apply',dialog:TABLE}];
 const bring=(as,{records,related,as:named})=>[
   {add:'relate_table',as},
   {connect:{from:records,to:as,port:'records'}},
@@ -454,17 +467,8 @@ workflows.push({name:'What does each tide gauge’s record say about the AR6 bas
   ...steps.newWorkflow(),
   ...steps.name('What does each tide gauge’s record say about the AR6 baseline?'),
   {note:'AR6 measures a rise from the 1995–2014 mean sea level. The sea surface the ground is set against, DTU25MSS, is the 1993–2012 mean. Each gauge’s own record says how far apart the two are: the two windows share 1995–2012, so the difference is its 2013 and 2014 less its 1993 and 1994, over 20 years. Where one of those years has no value, the difference is not established at that gauge.'},
-  {note:'The eight gauges’ annual means, from PSMSL. PSMSL states no licence that allows a copy here, so download them from PSMSL.'},
-  {add:'table_input',as:'records'},{select:'records'},
-  ...labelled('table-label','Annual means'),
-  {click:'#configure-step',label:'Configure…',opens:TABLE},
-  {file:'table-file',label:'CSV, Excel, Stata or PSMSL file (up to 40 MB, 250,000 rows)',dialog:TABLE,
-    download:{site:'PSMSL',from:'https://psmsl.org/data/obtaining/rlr.annual.data/',names:GAUGE_FILES}},
-  {choose:'table-shape',label:'Shape of the file',value:'long',shown:'Long',dialog:TABLE},
-  {choose:'table-value',label:'Value column',value:'msl_mm',dialog:TABLE},
-  {tick:'table-keys',label:'Key columns',values:['psmsl_id','year'],dialog:TABLE},
-  {fill:'table-unit',label:'Unit of the value',value:'millimetre',dialog:TABLE},
-  {click:'#table-save',label:'Apply',dialog:TABLE},
+  {note:'The eight gauges’ annual means from PSMSL, fetched from this repository’s copy. Cite PSMSL when you use them.'},
+  ...gaugeRecords('records'),
   ...shiftSteps(),
   {see:'one row per gauge: the shift at Manila, 145, is 29.35 mm and at Surigao, 1708, 8.05 mm; the other six have none, a year missing',check:'29.35'}]});
 
@@ -638,18 +642,8 @@ workflows.push({name:'How much faster does the sea rise at Manila than at Suriga
   ...steps.newWorkflow(),
   ...steps.name('How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?'),
   {note:'A tide gauge measures the sea against the land it stands on, so where the land sinks the sea rises faster there. Two queries ask how much faster at Manila than at Surigao: the first from the gauges’ records, year by year; the second sets the records beside what AR6 assumes about the land.'},
-  {note:'The eight gauges’ annual means, from PSMSL, as in the fourth workflow. PSMSL states no licence that allows a copy here, so download them from PSMSL.'},
-  {add:'table_input',as:'records'},{select:'records'},
-  {fill:'table-label',label:'Label',value:'Annual means'},
-  {click:'[data-label-form="table-label"] button',label:'Apply label'},
-  {click:'#configure-step',label:'Configure…',opens:TABLE},
-  {file:'table-file',label:'CSV, Excel, Stata or PSMSL file (up to 40 MB, 250,000 rows)',dialog:TABLE,
-    download:{site:'PSMSL',from:'https://psmsl.org/data/obtaining/rlr.annual.data/',names:GAUGE_FILES}},
-  {choose:'table-shape',label:'Shape of the file',value:'long',shown:'Long',dialog:TABLE},
-  {choose:'table-value',label:'Value column',value:'msl_mm',dialog:TABLE},
-  {tick:'table-keys',label:'Key columns',values:['psmsl_id','year'],dialog:TABLE},
-  {fill:'table-unit',label:'Unit of the value',value:'millimetre',dialog:TABLE},
-  {click:'#table-save',label:'Apply',dialog:TABLE},
+  {note:'The eight gauges’ annual means from PSMSL, fetched as in the fourth workflow.'},
+  ...gaugeRecords('records'),
   {note:'The projections, as in the first three workflows. A query names each table by its step’s label, so this one is Projections.'},
   ...steps.projections('projections'),
   {select:'projections'},

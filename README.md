@@ -14,6 +14,7 @@ the projected rise, measured from one surface. No seawall, drain, pump or connec
 | --- | --- |
 | `data/ar6-projections-philippine-gauges.csv` | 288 projections: 8 gauges × 3 scenarios × with and without vertical land motion × 2050 and 2100 × 3 quantiles, in millimetres |
 | `data/ar6-projection-sites.geojson` | The 8 tide gauges, with `site_id` and `name` |
+| `data/psmsl-annual-philippine-gauges.zip` | The 8 gauges' annual mean sea level from PSMSL, the files as PSMSL publishes them (`145.rlrdata` to `1711.rlrdata`), retrieved 2026-12-10. Cite PSMSL as below |
 | `data/manila-study-area.geojson` | The study area: a box over coastal Manila, 120.93° to 121.05° E, 14.52° to 14.68° N |
 | `data/deltadtm-manila.tif` | DeltaDTM v1.1 around the study area: bare ground above EGM2008, 1 arcsecond, cut on the source's own cells. 30 is its ceiling, not a height |
 | `data/dtu25mss-manila.tif` | DTU25MSS around the study area: the 1993–2012 mean sea surface above the WGS84 ellipsoid, 0.01°, values at grid nodes as published |
@@ -64,8 +65,8 @@ checks made. Eight works are cited.
    each facility and the sea surface and geoid at each gauge. Rules written on the canvas put the ground above the AR6
    baseline, and the published ruleset *Compare a projected rise with an elevation* sets the rise against it:
    **16 of 194**. A check in Python on the source files gives the same.
-4. **What does each tide gauge's record say about the AR6 baseline?** The eight gauges' annual means, downloaded
-   from PSMSL (it states no licence that allows a copy here), read by Tabular data. The shift from the 1993–2012 mean to the
+4. **What does each tide gauge's record say about the AR6 baseline?** The eight gauges' annual means from PSMSL,
+   fetched from this repository's copy and read by Tabular data. The shift from the 1993–2012 mean to the
    1995–2014 mean is the gauge's 2013 and 2014 less its 1993 and 1994, over 20: **29.35 mm at Manila, 8.05 mm at
    Surigao**. The other six lack at least one of those years, so their shift is not established.
 5. **Where is the ground below the 2100 sea level, at Manila and Surigao?** The level at each gauge,
@@ -193,11 +194,11 @@ supplied to PSMSL by the National Mapping and Resource Information Authority (NA
 authority on each station's PSMSL page (checked 2026-12-11). PSMSL states no licence; it asks that
 the data set and its last paper be cited (Permanent Service for Mean Sea Level (PSMSL), 2026, "Tide Gauge Data",
 retrieved from psmsl.org/data/obtaining/, with the date the files were extracted; Holgate et al. 2013, *Journal of
-Coastal Research* 29(3): 493–504, doi:10.2112/JCOASTRES-D-12-00175.1). With no licence that allows a copy, none is
-kept here, in the data folder or in the project file: the fourth workflow asks you to download the eight annual files
+Coastal Research* 29(3): 493–504, doi:10.2112/JCOASTRES-D-12-00175.1). A copy of the eight annual files
 (`145.rlrdata`, `260.rlrdata`, `394.rlrdata`, `522.rlrdata`, `537.rlrdata`, `664.rlrdata`, `1708.rlrdata`,
-`1711.rlrdata`) from [PSMSL's annual data](https://psmsl.org/data/obtaining/rlr.annual.data/), and the fifth and sixth
-reuse them. Opened from the project file, those workflows name the files and ask for them before they run.
+`1711.rlrdata`), as published at [PSMSL's annual data](https://psmsl.org/data/obtaining/rlr.annual.data/) and
+retrieved 2026-12-10, is kept in `data/psmsl-annual-philippine-gauges.zip`, cited as PSMSL asks, so the fourth, fifth
+and sixth workflows fetch it and run (the practitioner, 2026-12-12). The project file keeps none of its rows.
 
 **Surigao's study area:** a box inside Surigao City's bounds in geoBoundaries' PHL ADM3 (gbOpen, 2020, CC BY 3.0
 IGO).

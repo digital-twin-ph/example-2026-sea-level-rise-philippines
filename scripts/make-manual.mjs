@@ -66,6 +66,7 @@ const steps={
     {click:'#table-tab-remote',label:'From an address',dialog:'Tabular data'},
     {fill:'table-url',label:'URL of a CSV, Stata file or zip',value:RAW+'ar6-projections-philippine-gauges.csv',dialog:'Tabular data'},
     {click:'#table-fetch',label:'Fetch',dialog:'Tabular data'},
+    {source:GET_IT.projections},
     {choose:'table-shape',label:'Shape of the file',value:'long',shown:'Long',dialog:'Tabular data'},
     {choose:'table-value',label:'Value column',value:'value_mm',dialog:'Tabular data'},
     {tick:'table-keys',label:'Key columns',values:KEYS,dialog:'Tabular data'},
@@ -164,6 +165,20 @@ const SOURCES={
     identifier:'doi:10.4121/21997565',citation:'Pronk, M., et al. 2024. DeltaDTM: A global coastal digital terrain model. Scientific Data 11, 273. doi:10.1038/s41597-024-03091-9',
     license:'CC BY 4.0',version:'v1.1',units:'m',
     notes:`Bare ground above EGM2008, 1 arcsecond. 30 is its ceiling, not a height. ${file} is cut from tile${tiles.length>1?'s':''} ${tiles.join(' and ')} by scripts/make_grid_subsets.py, values unchanged.`})};
+// WHERE EACH INPUT COMES FROM, TO GET IT YOURSELF (the practitioner, 2026-12-12: "It's worth keeping a copy but also
+// helping the user download files because that's really the hard work in problem solving in mapping is knowing how to
+// get your inputs to your workflow"). Shown beside the steps and in a walkthrough; the manual's run uses the copy.
+const GET_IT={
+  egm:{site:'PROJ, on cdn.proj.org',from:'https://cdn.proj.org/',names:['us_nga_egm08_25.tif'],
+    how:'Here the grid is read in parts by its address, so only the window around the study area is fetched. To keep it on your computer, download the whole grid and choose it under GeoTIFF or NetCDF file instead.'},
+  mss:{site:'DTU Space’s data record',from:'https://doi.org/10.11583/DTU.29412275',
+    how:'Download DTU25MSS_WGS84.nc and choose it under GeoTIFF or NetCDF file: Fieldwork keeps only the window around the study area. The file in this example is cut from it, values unchanged.'},
+  ground:tiles=>({site:'4TU.ResearchData',from:'https://data.4tu.nl/datasets/1da2e70f-6c4d-4b03-86bd-b53e789cc629',
+    how:`Download DeltaDTM tile${tiles.length>1?'s':''} ${tiles.join(' and ')} and choose ${tiles.length>1?'them together':'it'} under GeoTIFF or NetCDF file${tiles.length>1?': Fieldwork joins tiles that lie side by side':''}. The file in this example is cut from ${tiles.length>1?'them':'it'}, values unchanged.`}),
+  projections:{site:'Zenodo, IPCC AR6 Sea Level Projections',from:'https://doi.org/10.5281/zenodo.5914709',
+    how:'The published files hold every tide gauge and grid point and are large. The eight gauges here were taken from them, values unchanged, by validation-lab’s scripts/extract_ar6_philippines.py; an extract of your own is chosen under Your file in Tabular data.'},
+  psmsl:{site:'PSMSL’s annual data',from:'https://psmsl.org/data/obtaining/rlr.annual.data/',names:['145','260','394','522','537','664','1708','1711'].map(id=>`${id}.rlrdata`),
+    how:'Download each file, then choose all eight together under Your file in Tabular data: Fieldwork reads PSMSL’s format, and the table is the same as the copy fetched here.'}};
 const describe=about=>Object.entries(about).map(([key,value])=>({fill:`raster-source-${key}`,label:SOURCE_LABELS[key],value,dialog:'Raster input'}));
 const rasterFrom=(as,area,source)=>[
   {add:'raster_input',as},{connect:{from:area,to:as,port:'area'}},{select:as},
@@ -171,6 +186,7 @@ const rasterFrom=(as,area,source)=>[
   // Apply could be lost (found 2026-12-12; three of nine came back unnamed).
   ...labelled('raster-label',source.label),
   {click:'#prepare-raster',label:'Configure…'},
+  ...(source.getIt?[{source:source.getIt}]:[]),
   ...(source.url?[
     {click:'#raster-url-source summary',label:'Or a GeoTIFF at a URL'},
     {fill:'raster-url',label:'URL of a GeoTIFF',value:source.url},
@@ -331,11 +347,11 @@ workflows.push({name:'Which facilities stand on ground below the sea level proje
   ...steps.findFacilities('facilities','area'),
   ...steps.points('sites','data/ar6-projection-sites.geojson','AR6 projection sites'),
   {note:'The geoid, EGM2008, read where PROJ publishes it: only the window around the study area is fetched. Its values sit at grid nodes, and it says so.'},
-  ...rasterFrom('egm','area',{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm,label:'Geoid heights, EGM2008'}),
+  ...rasterFrom('egm','area',{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm,getIt:GET_IT.egm,label:'Geoid heights, EGM2008'}),
   {note:'The mean sea surface of 1993–2012, DTU25MSS, from the subset in this repository: DTU’s server lets no browser read the whole file in parts. Download the whole file from DTU instead and choose it here, if you prefer.'},
-  ...rasterFrom('mss','area',{path:'data/dtu25mss-manila.tif',about:SOURCES.mss('data/dtu25mss-manila.tif'),label:'Mean sea surface, DTU25MSS'}),
+  ...rasterFrom('mss','area',{path:'data/dtu25mss-manila.tif',about:SOURCES.mss('data/dtu25mss-manila.tif'),getIt:GET_IT.mss,label:'Mean sea surface, DTU25MSS'}),
   {note:'The ground, DeltaDTM, from the subset in this repository: bare ground above EGM2008, about 30 m cells, a mean absolute error of 0.45 m. A value of 30 is its ceiling, above its range.'},
-  ...rasterFrom('ground','area',{path:'data/deltadtm-manila.tif',about:SOURCES.ground('data/deltadtm-manila.tif',['N14E120','N14E121']),label:'Ground heights, DeltaDTM'}),
+  ...rasterFrom('ground','area',{path:'data/deltadtm-manila.tif',about:SOURCES.ground('data/deltadtm-manila.tif',['N14E120','N14E121']),getIt:GET_IT.ground(['N14E120','N14E121']),label:'Ground heights, DeltaDTM'}),
   {note:'At the gauges: the geoid and the sea surface, each read between the four nearest cells, as PROJ reads a geoid.'},
   ...sampleAt('gaugeGeoid',{points:'sites',raster:'egm',attribute:'egm2008_m',unit:'metres above the WGS84 ellipsoid',bilinear:true,label:'Geoid height at each gauge'}),
   ...sampleAt('gaugeSea',{points:'gaugeGeoid',raster:'mss',attribute:'mss_m',unit:'metres above the WGS84 ellipsoid, 1993–2012',bilinear:true,label:'Sea surface at each gauge'}),
@@ -408,6 +424,7 @@ const gaugeRecords=as=>[
   {click:'#table-tab-remote',label:'From an address',dialog:TABLE},
   {fill:'table-url',label:'URL of a CSV, Stata file or zip',value:RAW+'psmsl-annual-philippine-gauges.zip',dialog:TABLE},
   {click:'#table-fetch',label:'Fetch',dialog:TABLE},
+  {source:GET_IT.psmsl},
   {choose:'table-shape',label:'Shape of the file',value:'long',shown:'Long',dialog:TABLE},
   {choose:'table-value',label:'Value column',value:'msl_mm',dialog:TABLE},
   {tick:'table-keys',label:'Key columns',values:['psmsl_id','year'],dialog:TABLE},
@@ -481,9 +498,9 @@ const CONTOUR='Contour lines',CLIP='Clip raster';
 const city=(c,{name,gauge,area,unit,mss,ground,tiles})=>[
   {note:`${name}: its study area, the geoid read around it, and the two subsets in this repository.`},
   ...steps.area(`${c}Area`,area,unit),
-  ...rasterFrom(`${c}Egm`,`${c}Area`,{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm,label:`Geoid heights, EGM2008, ${name}`}),
-  ...rasterFrom(`${c}Mss`,`${c}Area`,{path:mss,about:SOURCES.mss(mss),label:`Mean sea surface, DTU25MSS, ${name}`}),
-  ...rasterFrom(`${c}Ground`,`${c}Area`,{path:ground,about:SOURCES.ground(ground,tiles),label:`Ground heights, DeltaDTM, ${name}`})];
+  ...rasterFrom(`${c}Egm`,`${c}Area`,{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm,getIt:GET_IT.egm,label:`Geoid heights, EGM2008, ${name}`}),
+  ...rasterFrom(`${c}Mss`,`${c}Area`,{path:mss,about:SOURCES.mss(mss),getIt:GET_IT.mss,label:`Mean sea surface, DTU25MSS, ${name}`}),
+  ...rasterFrom(`${c}Ground`,`${c}Area`,{path:ground,about:SOURCES.ground(ground,tiles),getIt:GET_IT.ground(tiles),label:`Ground heights, DeltaDTM, ${name}`})];
 const pathways=(c,{name,gauge})=>[
   {note:`${name}’s level, its gauge’s row of the levels.`},
   ...steps.keep(`${c}Level`,'level','site_id',gauge),

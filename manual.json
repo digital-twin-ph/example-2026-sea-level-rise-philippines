@@ -441,6 +441,13 @@
      "dialog": "Tabular data"
     },
     {
+     "source": {
+      "site": "Zenodo, IPCC AR6 Sea Level Projections",
+      "from": "https://doi.org/10.5281/zenodo.5914709",
+      "how": "The published files hold every tide gauge and grid point and are large. The eight gauges here were taken from them, values unchanged, by validation-lab’s scripts/extract_ar6_philippines.py; an extract of your own is chosen under Your file in Tabular data."
+     }
+    },
+    {
      "choose": "table-shape",
      "label": "Shape of the file",
      "value": "long",
@@ -1939,6 +1946,16 @@
      "label": "Configure…"
     },
     {
+     "source": {
+      "site": "PROJ, on cdn.proj.org",
+      "from": "https://cdn.proj.org/",
+      "names": [
+       "us_nga_egm08_25.tif"
+      ],
+      "how": "Here the grid is read in parts by its address, so only the window around the study area is fetched. To keep it on your computer, download the whole grid and choose it under GeoTIFF or NetCDF file instead."
+     }
+    },
+    {
      "click": "#raster-url-source summary",
      "label": "Or a GeoTIFF at a URL"
     },
@@ -2052,6 +2069,13 @@
      "label": "Configure…"
     },
     {
+     "source": {
+      "site": "DTU Space’s data record",
+      "from": "https://doi.org/10.11583/DTU.29412275",
+      "how": "Download DTU25MSS_WGS84.nc and choose it under GeoTIFF or NetCDF file: Fieldwork keeps only the window around the study area. The file in this example is cut from it, values unchanged."
+     }
+    },
+    {
      "file": "raster-file",
      "label": "GeoTIFF or NetCDF file",
      "path": "data/dtu25mss-manila.tif"
@@ -2155,6 +2179,13 @@
     {
      "click": "#prepare-raster",
      "label": "Configure…"
+    },
+    {
+     "source": {
+      "site": "4TU.ResearchData",
+      "from": "https://data.4tu.nl/datasets/1da2e70f-6c4d-4b03-86bd-b53e789cc629",
+      "how": "Download DeltaDTM tiles N14E120 and N14E121 and choose them together under GeoTIFF or NetCDF file: Fieldwork joins tiles that lie side by side. The file in this example is cut from them, values unchanged."
+     }
     },
     {
      "file": "raster-file",
@@ -2627,6 +2658,13 @@
      "dialog": "Tabular data"
     },
     {
+     "source": {
+      "site": "Zenodo, IPCC AR6 Sea Level Projections",
+      "from": "https://doi.org/10.5281/zenodo.5914709",
+      "how": "The published files hold every tide gauge and grid point and are large. The eight gauges here were taken from them, values unchanged, by validation-lab’s scripts/extract_ar6_philippines.py; an extract of your own is chosen under Your file in Tabular data."
+     }
+    },
+    {
      "choose": "table-shape",
      "label": "Shape of the file",
      "value": "long",
@@ -3041,6 +3079,23 @@
      "click": "#table-fetch",
      "label": "Fetch",
      "dialog": "Tabular data"
+    },
+    {
+     "source": {
+      "site": "PSMSL’s annual data",
+      "from": "https://psmsl.org/data/obtaining/rlr.annual.data/",
+      "names": [
+       "145.rlrdata",
+       "260.rlrdata",
+       "394.rlrdata",
+       "522.rlrdata",
+       "537.rlrdata",
+       "664.rlrdata",
+       "1708.rlrdata",
+       "1711.rlrdata"
+      ],
+      "how": "Download each file, then choose all eight together under Your file in Tabular data: Fieldwork reads PSMSL’s format, and the table is the same as the copy fetched here."
+     }
     },
     {
      "choose": "table-shape",
@@ -4496,6 +4551,16 @@
      "label": "Configure…"
     },
     {
+     "source": {
+      "site": "PROJ, on cdn.proj.org",
+      "from": "https://cdn.proj.org/",
+      "names": [
+       "us_nga_egm08_25.tif"
+      ],
+      "how": "Here the grid is read in parts by its address, so only the window around the study area is fetched. To keep it on your computer, download the whole grid and choose it under GeoTIFF or NetCDF file instead."
+     }
+    },
+    {
      "click": "#raster-url-source summary",
      "label": "Or a GeoTIFF at a URL"
     },
@@ -4606,6 +4671,13 @@
      "label": "Configure…"
     },
     {
+     "source": {
+      "site": "DTU Space’s data record",
+      "from": "https://doi.org/10.11583/DTU.29412275",
+      "how": "Download DTU25MSS_WGS84.nc and choose it under GeoTIFF or NetCDF file: Fieldwork keeps only the window around the study area. The file in this example is cut from it, values unchanged."
+     }
+    },
+    {
      "file": "raster-file",
      "label": "GeoTIFF or NetCDF file",
      "path": "data/dtu25mss-manila.tif"
@@ -4706,6 +4778,13 @@
     {
      "click": "#prepare-raster",
      "label": "Configure…"
+    },
+    {
+     "source": {
+      "site": "4TU.ResearchData",
+      "from": "https://data.4tu.nl/datasets/1da2e70f-6c4d-4b03-86bd-b53e789cc629",
+      "how": "Download DeltaDTM tiles N14E120 and N14E121 and choose them together under GeoTIFF or NetCDF file: Fieldwork joins tiles that lie side by side. The file in this example is cut from them, values unchanged."
+     }
     },
     {
      "file": "raster-file",
@@ -4854,6 +4933,16 @@
      "label": "Configure…"
     },
     {
+     "source": {
+      "site": "PROJ, on cdn.proj.org",
+      "from": "https://cdn.proj.org/",
+      "names": [
+       "us_nga_egm08_25.tif"
+      ],
+      "how": "Here the grid is read in parts by its address, so only the window around the study area is fetched. To keep it on your computer, download the whole grid and choose it under GeoTIFF or NetCDF file instead."
+     }
+    },
+    {
      "click": "#raster-url-source summary",
      "label": "Or a GeoTIFF at a URL"
     },
@@ -4964,6 +5053,13 @@
      "label": "Configure…"
     },
     {
+     "source": {
+      "site": "DTU Space’s data record",
+      "from": "https://doi.org/10.11583/DTU.29412275",
+      "how": "Download DTU25MSS_WGS84.nc and choose it under GeoTIFF or NetCDF file: Fieldwork keeps only the window around the study area. The file in this example is cut from it, values unchanged."
+     }
+    },
+    {
      "file": "raster-file",
      "label": "GeoTIFF or NetCDF file",
      "path": "data/dtu25mss-surigao.tif"
@@ -5064,6 +5160,13 @@
     {
      "click": "#prepare-raster",
      "label": "Configure…"
+    },
+    {
+     "source": {
+      "site": "4TU.ResearchData",
+      "from": "https://data.4tu.nl/datasets/1da2e70f-6c4d-4b03-86bd-b53e789cc629",
+      "how": "Download DeltaDTM tile N09E125 and choose it under GeoTIFF or NetCDF file. The file in this example is cut from it, values unchanged."
+     }
     },
     {
      "file": "raster-file",
@@ -5291,6 +5394,13 @@
      "click": "#table-fetch",
      "label": "Fetch",
      "dialog": "Tabular data"
+    },
+    {
+     "source": {
+      "site": "Zenodo, IPCC AR6 Sea Level Projections",
+      "from": "https://doi.org/10.5281/zenodo.5914709",
+      "how": "The published files hold every tide gauge and grid point and are large. The eight gauges here were taken from them, values unchanged, by validation-lab’s scripts/extract_ar6_philippines.py; an extract of your own is chosen under Your file in Tabular data."
+     }
     },
     {
      "choose": "table-shape",
@@ -6547,6 +6657,23 @@
      "dialog": "Tabular data"
     },
     {
+     "source": {
+      "site": "PSMSL’s annual data",
+      "from": "https://psmsl.org/data/obtaining/rlr.annual.data/",
+      "names": [
+       "145.rlrdata",
+       "260.rlrdata",
+       "394.rlrdata",
+       "522.rlrdata",
+       "537.rlrdata",
+       "664.rlrdata",
+       "1708.rlrdata",
+       "1711.rlrdata"
+      ],
+      "how": "Download each file, then choose all eight together under Your file in Tabular data: Fieldwork reads PSMSL’s format, and the table is the same as the copy fetched here."
+     }
+    },
+    {
      "choose": "table-shape",
      "label": "Shape of the file",
      "value": "long",
@@ -6609,6 +6736,13 @@
      "click": "#table-fetch",
      "label": "Fetch",
      "dialog": "Tabular data"
+    },
+    {
+     "source": {
+      "site": "Zenodo, IPCC AR6 Sea Level Projections",
+      "from": "https://doi.org/10.5281/zenodo.5914709",
+      "how": "The published files hold every tide gauge and grid point and are large. The eight gauges here were taken from them, values unchanged, by validation-lab’s scripts/extract_ar6_philippines.py; an extract of your own is chosen under Your file in Tabular data."
+     }
     },
     {
      "choose": "table-shape",

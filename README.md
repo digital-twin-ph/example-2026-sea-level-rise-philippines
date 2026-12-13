@@ -48,11 +48,11 @@ time, so a later retrieval may find a different number; the project records when
 
 ## Workflows
 
-The project file `fieldwork-project.json.gz` holds the workflows and a write-up of twenty notes, the diagram among them, as it would be
+The project file `fieldwork-project.json.gz` holds the workflows and a write-up of twenty-eight notes, the diagram among them, as it would be
 submitted: the question and the datum diagram in the Introduction; sources and methods, with how to read the diagram
 and the two parts of the offset; the findings, from the gauges to the sea level projected at Manila and Surigao; and in
 the Discussion what the land's motion means, why a few centimetres are kept, why this is not a flood map, and the
-checks made. Eight works are cited.
+checks made. Eight notes, each opening "In plain words", say what each height and source is for a reader new to them (drafted 2026-12-12, for review). Fourteen works are cited.
 `manual.json` builds all of it from an empty canvas.
 
 1. **Which tide gauge's projection applies to each facility, and how far is it?** **Measure distance** finds each

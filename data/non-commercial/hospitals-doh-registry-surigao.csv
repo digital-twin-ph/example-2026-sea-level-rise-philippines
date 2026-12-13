@@ -1,0 +1,5 @@
+registry_id,name,official_name,facility_subtype,ownership,municipality_name,province_name,latitude,longitude,location_method,gauge_city,site_id,philfacilities_id
+DOH000000000001918,Caraga Regional Hospital,CARAGA REGIONAL HOSPITAL,HOSPITAL,government,City of Surigao,Surigao del Norte,9.784281,125.489826,nha_geoserver_wfs,surigao,1708,e56acdcd-826f-479b-9184-8d1edfe108cb
+DOH000000000001933,Miranda Family Hospital,"MIRANDA FAMILY HOSPITAL, INC.",HOSPITAL,private,City of Surigao,Surigao del Norte,9.781869,125.48602,nha_geoserver_wfs,surigao,1708,8184e8dd-a7d0-46a4-8153-39332e08b24f
+DOH000000000034296,"St. Paul Surigao University Hospital, Inc.","ST. PAUL SURIGAO UNIVERSITY HOSPITAL, INC.",HOSPITAL,private,City of Surigao,Surigao del Norte,9.766629,125.483852,nha_geoserver_wfs,surigao,1708,0e1653a4-4980-43e7-8a33-5cdebad8004e
+DOH000000000000787,"Surigao Medical Center, Inc.","SURIGAO MEDICAL CENTER, INC.",HOSPITAL,private,City of Surigao,Surigao del Norte,9.781631,125.486296,nha_geoserver_wfs,surigao,1708,f4d9e214-1e38-40cf-a5a8-8f4d393a3ff0

@@ -1,8 +1,9 @@
 # Sea-level rise at Manila's health facilities
 
-Published sea-level projections for eight Philippine tide gauges, and 194 health facilities in a box over coastal
-Manila. Three questions: which gauge's projection applies to each facility, and how far is it; how much is sea level
-projected to rise there; and which facilities stand on ground below the sea level projected for 2100.
+Published sea-level projections for eight Philippine tide gauges, and the hospitals of the Department of Health's
+National Health Facility Registry in a box over coastal Manila (75) and one over Surigao (4). Three questions: which
+gauge's projection applies to each hospital, and how far is it; how much is sea level projected to rise there; and which
+hospitals stand on ground below the sea level projected for 2100.
 
 **This is not a flood model.** The third question compares three numbers: the ground's height, the local sea's, and
 the projected rise, measured from one surface. No seawall, drain, pump or connection to the sea is in it. See
@@ -18,6 +19,8 @@ the projected rise, measured from one surface. No seawall, drain, pump or connec
 | `data/manila-study-area.geojson` | The study area: a box over coastal Manila, 120.93° to 121.05° E, 14.52° to 14.68° N |
 | `data/deltadtm-manila.tif` | DeltaDTM v1.1 around the study area: bare ground above EGM2008, 1 arcsecond, cut on the source's own cells. 30 is its ceiling, not a height |
 | `data/dtu25mss-manila.tif` | DTU25MSS around the study area: the 1993–2012 mean sea surface above the WGS84 ellipsoid, 0.01°, values at grid nodes as published |
+| `data/non-commercial/hospitals-doh-registry-manila.csv`, `…-surigao.csv` | The registry's hospitals in each study area, with their registry code and position. Kept apart: see [Sources](#sources) |
+| `scripts/registry_hospitals.py` | Makes both from PhilFacilities' API |
 | `scripts/make_grid_subsets.py` | Makes both from where they are published, reading only what is needed. Neither publisher lets a browser read its file in parts; both whole files can be downloaded instead and chosen in Fieldwork |
 | `docs/vertical-datums.svg` | The heights a flood question would need, and how they relate. Not to scale |
 
@@ -38,13 +41,16 @@ Columns as the file spells them:
 At Manila's gauge (145), by 2100 under SSP2-4.5, the middle projection is 1,124 mm with vertical land motion and
 602 mm without it. The land sinking there roughly doubles the rise.
 
-### The facilities
+### The hospitals
 
-Not a file here: each workflow finds them with Fieldwork's **Find health facilities**, from the Humanitarian
-OpenStreetMap Team's Philippines export (`hotosm_phl_health_facilities_points_geojson.zip`, 452,007 bytes, rebuilt
-2026-05-05), keeping named hospitals and clinics inside the study area: 194. What OpenStreetMap records, not a facility
-register, and not complete: an absence is not evidence of absence on the ground. The export is rebuilt from time to
-time, so a later retrieval may find a different number; the project records when it retrieved and what it kept.
+Columns as the files spell them: `registry_id` (the registry's code), `name`, `official_name`, `facility_subtype`,
+`ownership`, `municipality_name`, `province_name`, `latitude`, `longitude`, `location_method`, `gauge_city`, `site_id`
+(the gauge of that city) and `philfacilities_id`. Read on 2026-12-12 from [PhilFacilities](https://philapi.tech/facilities/data),
+which joins the registry (September 2026 snapshot) with the National Housing Authority's positions for it and with
+OpenStreetMap: every hospital inside each box that it links to a registry record, 75 of the 199 it lists in Manila's
+box and 4 of 9 in Surigao's. Hospitals it knows only from OpenStreetMap are left out. All 79 positions come from the
+National Housing Authority. Rerun `python3 scripts/registry_hospitals.py` to read them again; a later reading may find
+a different number.
 
 ## Workflows
 
@@ -56,7 +62,7 @@ checks made. Eight notes, each opening "In plain words", say what each height an
 `manual.json` builds all of it from an empty canvas.
 
 1. **Which tide gauge's projection applies to each facility, and how far is it?** **Measure distance** finds each
-   facility's nearest gauge; all eight have projections. All 194 are nearest Manila's.
+   Manila hospital's nearest gauge; all eight have projections. All 75 are nearest Manila's, at 1.3 to 12.0 km.
 2. **How much is sea level projected to rise at each facility's gauge by 2100?** The projections are narrowed to one
    scenario, one family, one year and the middle quantile, and **Relate** brings the rise beside each facility,
    matching its nearest gauge (`nearest_site_id`) to the projections' `site_id`.
@@ -64,18 +70,20 @@ checks made. Eight notes, each opening "In plain words", say what each height an
    the study area: EGM2008 read where PROJ publishes it, and the two subsets here. Sample a raster reads the ground at
    each facility and the sea surface and geoid at each gauge. Rules written on the canvas put the ground above the AR6
    baseline, and the published ruleset *Compare a projected rise with an elevation* sets the rise against it:
-   **16 of 194**. A check in Python on the source files gives the same.
+   **6 of 75**. A check in Python on the source files gives the same.
 4. **What does each tide gauge's record say about the AR6 baseline?** The eight gauges' annual means from PSMSL,
    fetched from this repository's copy and read by Tabular data. The shift from the 1993–2012 mean to the
    1995–2014 mean is the gauge's 2013 and 2014 less its 1993 and 1994, over 20: **29.35 mm at Manila, 8.05 mm at
    Surigao**. The other six lack at least one of those years, so their shift is not established.
-5. **Where is the ground below the 2100 sea level, at Manila and Surigao?** The level at each gauge,
-   above EGM2008: the sea surface above the geoid, plus the shift, plus the rise. Two ways to draw where the ground
-   is below it: **Contour lines** gives the area as polygons, **Clip raster** keeps only the ground's cells below
-   it. The Department of Health registry's hospitals are on each map. A third map shows each city's ground, its
-   heights in colour with hillshade under them. Nothing is drawn at the other six gauges, where the level is not
-   established.
-6. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?** Two **Query tables
+5. **Where is the ground below the 2100 sea level at Manila?** The level at Manila's gauge, above EGM2008: the sea
+   surface above the geoid, plus the shift from the fourth workflow (29.35 mm, entered as a number), plus the rise:
+   **2.08 m**. Two ways to draw where the ground is below it: **Contour lines** gives the area as polygons, **Clip
+   raster** keeps only the ground's cells below it. The registry's 75 hospitals are on the map, and a second map shows
+   the ground's heights in colour with hillshade under them.
+6. **Where is the ground below the 2100 sea level at Surigao?** The same for Surigao's gauge, with its shift of
+   8.05 mm: **1.74 m**. Its 4 hospitals stand 6.4 to 9.7 m above EGM2008. Manila and Surigao were one workflow of
+   42 steps until 2026-12-12; split, each has 22 (the practitioner: *"Too many widgets can be cognitive overload."*).
+7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?** Two **Query tables
    with SQL** steps over the same annual means. The first joins the records with themselves, Manila's and Surigao's
    years side by side, each gauge taken from its own mean over the 15 years both recorded (PSMSL measures each gauge
    from its own zero, so only changes compare). The second reads two tables, the records and the projections: from
@@ -90,12 +98,14 @@ checks made. Eight notes, each opening "In plain words", say what each height an
 
 - **Which places would flood.** The third workflow compares numbers: no seawall, drain, pump or connection to the sea
   is in it, so it is an upper estimate of exposure. DeltaDTM's mean absolute error, 0.45 m, is a third of the rise, so
-  facilities near the line could fall either side. [What a flood question would need](#what-a-flood-question-would-need)
+  hospitals near the line could fall either side: 17 of the 75 stand within 0.45 m of it. [What a flood question would need](#what-a-flood-question-would-need)
   says how the heights were put in one frame.
-- **Anywhere but at Manila's gauge.** The sea's height is the gauge's, applied to facilities up to 13 km away; the
+- **Anywhere but at Manila's gauge.** The sea's height is the gauge's, applied to hospitals up to 12 km away; the
   gauge is read at the sites file's position, 14.58° N 120.97° E, rounded from PSMSL's.
 - **That a facility's rise is its gauge's.** A projection is for a gauge. The distance to it is part of the result.
 - **Anything about health.** No outcome is here.
+- **Every hospital.** The registry's hospitals with a position; a clinic, a health centre, or a hospital the registry
+  does not list is not among them.
 
 ## What a flood question would need
 
@@ -163,11 +173,6 @@ gauges by `validation-lab/scripts/extract_ar6_philippines.py`; values unchanged.
 - Garner, G. G., et al. 2021. IPCC AR6 Sea Level Projections. Version 20210809.
   [doi:10.5281/zenodo.5914709](https://doi.org/10.5281/zenodo.5914709)
 
-**Health facilities:** © OpenStreetMap contributors, prepared by the Humanitarian OpenStreetMap Team. Open Database
-License (ODbL) 1.0, [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).
-The project file holds the facilities its workflows retrieved, a database derived from it and offered under the ODbL:
-kinds other than hospital and clinic, unnamed facilities and those outside the study area left out.
-
 **Ground:** DeltaDTM v1.1, Pronk, M., et al. 2024. DeltaDTM: A global coastal digital terrain model. *Scientific Data*
 11, 273. [doi:10.1038/s41597-024-03091-9](https://doi.org/10.1038/s41597-024-03091-9); data
 [doi:10.4121/21997565](https://doi.org/10.4121/21997565). CC BY 4.0. `data/deltadtm-manila.tif` is cut from its two
@@ -183,11 +188,13 @@ tiles N14E120 and N14E121, values unchanged; `data/deltadtm-surigao.tif` from N0
 Journal of Geophysical Research: Solid Earth 117, B04406, [doi:10.1029/2011JB008916](https://doi.org/10.1029/2011JB008916).
 Free to read at the journal.
 
-**Hospitals of the Department of Health registry:** `data/non-commercial/hospitals-doh-registry.csv`, 83
-hospitals near the eight gauges, from the PhilFacilities API, each linked to its record in the Department of Health's
-National Health Facility Registry. 79 positions come from the National Housing Authority's geoserver, 2 from
-OpenStreetMap, and 2 hospitals have none. The licence of the positions is not established, so the file is kept
-apart from the openly licensed files here. PhilFacilities states that its data rights vary by source.
+**Hospitals of the Department of Health registry:** `data/non-commercial/hospitals-doh-registry-manila.csv` and
+`hospitals-doh-registry-surigao.csv`, from the [PhilFacilities API](https://philapi.tech/facilities/api), read
+2026-12-12. Each hospital is linked to its record in the Department of Health's National Health Facility Registry
+(September 2026 snapshot, which PhilFacilities marks as approved with attribution: "Department of Health — National
+Health Facility Registry, September 2026 snapshot"); each position comes from the National Housing Authority's
+GeoServer layer of the registry. The licence of the positions is not established, so the files are kept apart from the
+openly licensed files here. PhilFacilities states that its data rights vary by source.
 
 **Tide gauge records:** PSMSL, [psmsl.org](https://psmsl.org/data/obtaining/). The records of all eight gauges were
 supplied to PSMSL by the National Mapping and Resource Information Authority (NAMRIA), Hydrography Department, the data
@@ -197,8 +204,8 @@ retrieved from psmsl.org/data/obtaining/, with the date the files were extracted
 Coastal Research* 29(3): 493–504, doi:10.2112/JCOASTRES-D-12-00175.1). A copy of the eight annual files
 (`145.rlrdata`, `260.rlrdata`, `394.rlrdata`, `522.rlrdata`, `537.rlrdata`, `664.rlrdata`, `1708.rlrdata`,
 `1711.rlrdata`), as published at [PSMSL's annual data](https://psmsl.org/data/obtaining/rlr.annual.data/) and
-retrieved 2026-12-10, is kept in `data/psmsl-annual-philippine-gauges.zip`, cited as PSMSL asks, so the fourth, fifth
-and sixth workflows fetch it and run (the practitioner, 2026-12-12). The project file keeps none of its rows.
+retrieved 2026-12-10, is kept in `data/psmsl-annual-philippine-gauges.zip`, cited as PSMSL asks, so the fourth and seventh
+workflows fetch it and run (the practitioner, 2026-12-12). The project file keeps none of its rows.
 
 **Surigao's study area:** a box inside Surigao City's bounds in geoBoundaries' PHL ADM3 (gbOpen, 2020, CC BY 3.0
 IGO).

@@ -513,6 +513,34 @@
      "label": "Apply label"
     },
     {
+     "click": "#describe-source",
+     "label": "Describe source…",
+     "opens": "Describe source"
+    },
+    {
+     "fill": "source-source",
+     "label": "Who published it",
+     "value": "IPCC AR6 Sea Level Projections",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-address",
+     "label": "DOI or web address",
+     "value": "10.5281/zenodo.5914709",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-licence",
+     "label": "Licence",
+     "value": "CC-BY-4.0",
+     "dialog": "Describe source"
+    },
+    {
+     "click": "#source-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Describe source"
+    },
+    {
      "note": "Declare what the projections are: the AR6 dataset, its baseline, its unit and the three citations its licence asks for. A published ruleset holds them."
     },
     {
@@ -530,7 +558,7 @@
     {
      "choose": "ruleset-choice",
      "label": "Ruleset",
-     "value": "urn:fieldwork:ruleset:extract-contract@1.0.0",
+     "value": "urn:fieldwork:ruleset:extract-contract@1.1.0",
      "dialog": "Apply ruleset"
     },
     {
@@ -3549,6 +3577,34 @@
      "label": "Apply label"
     },
     {
+     "click": "#describe-source",
+     "label": "Describe source…",
+     "opens": "Describe source"
+    },
+    {
+     "fill": "source-source",
+     "label": "Who published it",
+     "value": "IPCC AR6 Sea Level Projections",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-address",
+     "label": "DOI or web address",
+     "value": "10.5281/zenodo.5914709",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-licence",
+     "label": "Licence",
+     "value": "CC-BY-4.0",
+     "dialog": "Describe source"
+    },
+    {
+     "click": "#source-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Describe source"
+    },
+    {
      "add": "apply_ruleset",
      "as": "extract"
     },
@@ -3563,7 +3619,7 @@
     {
      "choose": "ruleset-choice",
      "label": "Ruleset",
-     "value": "urn:fieldwork:ruleset:extract-contract@1.0.0",
+     "value": "urn:fieldwork:ruleset:extract-contract@1.1.0",
      "dialog": "Apply ruleset"
     },
     {
@@ -5275,6 +5331,34 @@
      "label": "Apply label"
     },
     {
+     "click": "#describe-source",
+     "label": "Describe source…",
+     "opens": "Describe source"
+    },
+    {
+     "fill": "source-source",
+     "label": "Who published it",
+     "value": "IPCC AR6 Sea Level Projections",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-address",
+     "label": "DOI or web address",
+     "value": "10.5281/zenodo.5914709",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-licence",
+     "label": "Licence",
+     "value": "CC-BY-4.0",
+     "dialog": "Describe source"
+    },
+    {
+     "click": "#source-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Describe source"
+    },
+    {
      "add": "apply_ruleset",
      "as": "extract"
     },
@@ -5289,7 +5373,7 @@
     {
      "choose": "ruleset-choice",
      "label": "Ruleset",
-     "value": "urn:fieldwork:ruleset:extract-contract@1.0.0",
+     "value": "urn:fieldwork:ruleset:extract-contract@1.1.0",
      "dialog": "Apply ruleset"
     },
     {
@@ -6767,6 +6851,34 @@
      "label": "Apply label"
     },
     {
+     "click": "#describe-source",
+     "label": "Describe source…",
+     "opens": "Describe source"
+    },
+    {
+     "fill": "source-source",
+     "label": "Who published it",
+     "value": "IPCC AR6 Sea Level Projections",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-address",
+     "label": "DOI or web address",
+     "value": "10.5281/zenodo.5914709",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-licence",
+     "label": "Licence",
+     "value": "CC-BY-4.0",
+     "dialog": "Describe source"
+    },
+    {
+     "click": "#source-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Describe source"
+    },
+    {
      "add": "apply_ruleset",
      "as": "extract"
     },
@@ -6781,7 +6893,7 @@
     {
      "choose": "ruleset-choice",
      "label": "Ruleset",
-     "value": "urn:fieldwork:ruleset:extract-contract@1.0.0",
+     "value": "urn:fieldwork:ruleset:extract-contract@1.1.0",
      "dialog": "Apply ruleset"
     },
     {

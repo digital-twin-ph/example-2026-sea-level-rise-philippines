@@ -61,8 +61,13 @@ the Discussion what the land's motion means, why a few centimetres are kept, why
 checks made. Eight notes, each opening "In plain words", say what each height and source is for a reader new to them (drafted 2026-12-12, for review). Fourteen works are cited.
 `manual.json` builds all of it from an empty canvas.
 
+A **story map** (Notes, *Draft as* Story map) walks through five of the figures: Manila and its gauges; how much the
+sea will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is
+rising. Its notes were drafted on 2026-12-14 for review.
+
 1. **Which tide gauge's projection applies to each facility, and how far is it?** **Measure distance** finds each
    Manila hospital's nearest gauge; all eight have projections. All 75 are nearest Manila's, at 1.3 to 12.0 km.
+   The map spans the eight gauges, so Manila is enlarged in a focus inset beside them.
 2. **How much is sea level projected to rise at each facility's gauge by 2100?** The projections are narrowed to one
    scenario, one family, one year and the middle quantile, and **Relate** brings the rise beside each facility,
    matching its nearest gauge (`nearest_site_id`) to the projections' `site_id`.
@@ -70,7 +75,8 @@ checks made. Eight notes, each opening "In plain words", say what each height an
    the study area: EGM2008 read where PROJ publishes it, and the two subsets here. Sample a raster reads the ground at
    each facility and the sea surface and geoid at each gauge. Rules written on the canvas put the ground above the AR6
    baseline, and the published ruleset *Compare a projected rise with an elevation* sets the rise against it:
-   **6 of 75**. A check in Python on the source files gives the same.
+   **6 of 75**. A check in Python on the source files gives the same. Total within groups counts the hospitals by
+   what the ruleset concluded, drawn as bars (Reaches 6, StaysBelow 69), and a map shows each hospital coloured by it.
 4. **What does each tide gauge's record say about the AR6 baseline?** The eight gauges' annual means from PSMSL,
    fetched from this repository's copy and read by Tabular data. The shift from the 1993–2012 mean to the
    1995–2014 mean is the gauge's 2013 and 2014 less its 1993 and 1994, over 20: **29.35 mm at Manila, 8.05 mm at
@@ -78,8 +84,10 @@ checks made. Eight notes, each opening "In plain words", say what each height an
 5. **Where is the ground below the 2100 sea level at Manila?** The level at Manila's gauge, above EGM2008: the sea
    surface above the geoid, plus the shift from the fourth workflow (29.35 mm, entered as a number), plus the rise:
    **2.08 m**. Two ways to draw where the ground is below it: **Contour lines** gives the area as polygons, **Clip
-   raster** keeps only the ground's cells below it. The registry's 75 hospitals are on the map, and a second map shows
-   the ground's heights in colour with hillshade under them.
+   raster** keeps only the ground's cells below it. The registry's 75 hospitals are on the map, over the ground's
+   contours every 5 m (thicker every 10 m), and a second map shows the ground's heights in colour with hillshade under
+   them. Each hospital is then judged as in the third workflow, by the same ruleset, and counted beside the map: the
+   same 6 and 69.
 6. **Where is the ground below the 2100 sea level at Surigao?** The same for Surigao's gauge, with its shift of
    8.05 mm: **1.74 m**. Its 4 hospitals stand 6.4 to 9.7 m above EGM2008. Manila and Surigao were one workflow of
    42 steps until 2026-12-12; split, each has 22 (the practitioner: *"Too many widgets can be cognitive overload."*).

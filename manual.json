@@ -24,6 +24,15 @@
      "dialog": "New project"
     },
     {
+     "tick": "project-targets-new",
+     "label": "Writing towards",
+     "values": [
+      "publication",
+      "story-map"
+     ],
+     "dialog": "New project"
+    },
+    {
      "click": "#project-create",
      "label": "Create project",
      "dialog": "New project"
@@ -279,6 +288,54 @@
     {
      "see": "every facility’s nearest gauge, Manila’s, 145, with its distance in kilometres",
      "check": "145"
+    },
+    {
+     "note": "The map spans the eight gauges, so Manila’s hospitals crowd together. Enlarge Manila in an inset beside the whole."
+    },
+    {
+     "select": "map"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Map"
+    },
+    {
+     "click": "[data-inset-from-area]",
+     "label": "Centre the inset on the study area",
+     "dialog": "Map"
+    },
+    {
+     "choose": "map-inset-size",
+     "label": "Its size",
+     "value": "half",
+     "shown": "Half the figure’s width",
+     "dialog": "Map"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Map"
+    },
+    {
+     "run": true
+    },
+    {
+     "select": "map"
+    },
+    {
+     "click": "label.story-take",
+     "label": "In the story map"
+    },
+    {
+     "fill": "[data-story-title]",
+     "label": "Title",
+     "value": "Manila and its tide gauges"
+    },
+    {
+     "fill": "[data-story-note]",
+     "label": "Story note",
+     "value": "Manila’s 75 hospitals in the Department of Health’s registry, and the eight Philippine tide gauges that IPCC AR6 projects sea level for. Every hospital is nearest Manila’s gauge, 145, at 1.3 to 12.0 km. The inset enlarges Manila."
     }
    ]
   },
@@ -844,10 +901,27 @@
      "check": "1124"
     },
     {
+     "select": "table"
+    },
+    {
+     "click": "label.story-take",
+     "label": "In the story map"
+    },
+    {
+     "fill": "[data-story-title]",
+     "label": "Title",
+     "value": "How much the sea will rise"
+    },
+    {
+     "fill": "[data-story-note]",
+     "label": "Story note",
+     "value": "At Manila’s gauge, by 2100 under SSP2-4.5, the middle projection is 1,124 mm above the 1995–2014 mean with the land’s own motion, and 602 mm without it. The land sinking there roughly doubles the rise."
+    },
+    {
      "note": "In Notes, add a note to the Introduction saying why a rise at a gauge does not say which ground would flood, with the vertical-datum diagram from this repository."
     },
     {
-     "click": "[data-add-note=\"Introduction\"]",
+     "click": ".notes-part [data-add-note=\"Introduction\"]",
      "view": "notes",
      "label": "note"
     },
@@ -888,7 +962,7 @@
      "note": "Then the write-up as it would be submitted: what was asked, the sources and methods, what was found, and what it does not say. Each work is cited through the note’s citation builder and numbered in References."
     },
     {
-     "click": "[data-add-note=\"Introduction\"]",
+     "click": ".notes-part [data-add-note=\"Introduction\"]",
      "view": "notes",
      "label": "note"
     },
@@ -969,7 +1043,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Introduction\"]",
+     "click": ".notes-part [data-add-note=\"Introduction\"]",
      "view": "notes",
      "label": "note"
     },
@@ -988,7 +1062,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Introduction\"]",
+     "click": ".notes-part [data-add-note=\"Introduction\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1099,7 +1173,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1218,7 +1292,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1237,7 +1311,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1256,7 +1330,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1275,7 +1349,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1390,7 +1464,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1506,7 +1580,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1656,7 +1730,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1767,7 +1841,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1848,7 +1922,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -1967,7 +2041,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2068,7 +2142,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2087,7 +2161,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Methods\"]",
+     "click": ".notes-part [data-add-note=\"Methods\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2188,7 +2262,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Results\"]",
+     "click": ".notes-part [data-add-note=\"Results\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2207,7 +2281,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Results\"]",
+     "click": ".notes-part [data-add-note=\"Results\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2226,7 +2300,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Results\"]",
+     "click": ".notes-part [data-add-note=\"Results\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2245,7 +2319,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Results\"]",
+     "click": ".notes-part [data-add-note=\"Results\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2264,7 +2338,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Results\"]",
+     "click": ".notes-part [data-add-note=\"Results\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2283,7 +2357,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Discussion\"]",
+     "click": ".notes-part [data-add-note=\"Discussion\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2364,7 +2438,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Discussion\"]",
+     "click": ".notes-part [data-add-note=\"Discussion\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2431,7 +2505,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Discussion\"]",
+     "click": ".notes-part [data-add-note=\"Discussion\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2450,7 +2524,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Discussion\"]",
+     "click": ".notes-part [data-add-note=\"Discussion\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2561,7 +2635,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Discussion\"]",
+     "click": ".notes-part [data-add-note=\"Discussion\"]",
      "view": "notes",
      "label": "note"
     },
@@ -2580,7 +2654,7 @@
      "label": "Add note"
     },
     {
-     "click": "[data-add-note=\"Discussion\"]",
+     "click": ".notes-part [data-add-note=\"Discussion\"]",
      "view": "notes",
      "label": "note"
     },
@@ -3935,6 +4009,239 @@
     {
      "see": "each facility with its ground above the AR6 baseline, the rise at its gauge, its margin and Reaches or StaysBelow",
      "check": "Reaches"
+    },
+    {
+     "note": "Count the facilities by what the comparison concluded: the 2100 rise reaches the ground, stays below it, or cannot be told."
+    },
+    {
+     "add": "group_table",
+     "as": "counted"
+    },
+    {
+     "connect": {
+      "from": "compare",
+      "to": "counted",
+      "port": "records"
+     }
+    },
+    {
+     "select": "counted"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Total within groups"
+    },
+    {
+     "tick": "group-keep",
+     "label": "Key columns to keep",
+     "values": [
+      "level"
+     ],
+     "dialog": "Total within groups"
+    },
+    {
+     "choose": "group-aggregate",
+     "label": "Aggregate",
+     "value": "count",
+     "shown": "Count rows",
+     "dialog": "Total within groups"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Total within groups"
+    },
+    {
+     "fill": "group-label",
+     "label": "Label",
+     "value": "Facilities by whether the 2100 rise reaches them"
+    },
+    {
+     "click": "[data-label-form=\"group-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "chart_output",
+     "as": "bars"
+    },
+    {
+     "connect": {
+      "from": "counted",
+      "to": "bars",
+      "port": "records"
+     }
+    },
+    {
+     "select": "bars"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "How many facilities the 2100 rise reaches"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Registry hospitals, Manila, by whether the 2100 sea level reaches their ground",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "The projected 2100 rise, SSP2-4.5 median, with the land’s own motion",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Ground: DeltaDTM v1.1 at each hospital. Sea: DTU25MSS above EGM2008 at the nearest gauge, shifted to 1995–2014. Rise: IPCC AR6, nearest gauge. A comparison of numbers, not a flood model.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "note": "Put each hospital back on the map, from the longitude and latitude its row carries, with what the comparison concluded for it."
+    },
+    {
+     "add": "point_input",
+     "as": "judged"
+    },
+    {
+     "connect": {
+      "from": "compare",
+      "to": "judged",
+      "port": "records"
+     }
+    },
+    {
+     "fill": "source-label",
+     "label": "Label",
+     "value": "Hospitals, by whether the 2100 rise reaches them"
+    },
+    {
+     "click": "[data-label-form=\"source-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "run": true
+    },
+    {
+     "select": "judged"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Point data"
+    },
+    {
+     "choose": "from-table-x",
+     "label": "x (longitude)",
+     "value": "point_longitude",
+     "dialog": "Point data"
+    },
+    {
+     "choose": "from-table-y",
+     "label": "y (latitude)",
+     "value": "point_latitude",
+     "dialog": "Point data"
+    },
+    {
+     "choose": "from-table-id",
+     "label": "Record ID",
+     "value": "point_id",
+     "dialog": "Point data"
+    },
+    {
+     "choose": "from-table-name",
+     "label": "Label",
+     "value": "point_name",
+     "dialog": "Point data"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Point data"
+    },
+    {
+     "add": "map_output",
+     "as": "where"
+    },
+    {
+     "connect": {
+      "from": "area",
+      "to": "where",
+      "port": "area"
+     }
+    },
+    {
+     "connect": {
+      "from": "judged",
+      "to": "where",
+      "port": "points"
+     }
+    },
+    {
+     "select": "where"
+    },
+    {
+     "fill": "map-label",
+     "label": "Label",
+     "value": "Where the 2100 rise reaches the ground"
+    },
+    {
+     "run": true
+    },
+    {
+     "select": "where"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Map"
+    },
+    {
+     "choose": "[data-pin-class]",
+     "label": "Pin class for Hospitals, by whether the 2100 rise reaches them",
+     "value": "level",
+     "dialog": "Map"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Map"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "a bar for each conclusion, its height the number of hospitals, and on the map each hospital coloured by it",
+     "check": "Reaches"
+    },
+    {
+     "select": "where"
+    },
+    {
+     "click": "label.story-take",
+     "label": "In the story map"
+    },
+    {
+     "fill": "[data-story-title]",
+     "label": "Title",
+     "value": "Which hospitals the rise reaches"
+    },
+    {
+     "fill": "[data-story-note]",
+     "label": "Story note",
+     "value": "The 2100 rise reaches the ground of 6 of the 75 hospitals and stays below 69. It compares two numbers at each hospital and is not a flood model: no tide, surge, drainage or defence is counted. The ground’s heights are within 0.45 m on average, so the 17 hospitals within 0.45 m of the line could fall either side."
     }
    ]
   },
@@ -6110,6 +6417,62 @@
      "value": "Manila: ground below the 2100 level"
     },
     {
+     "note": "Contours of Manila’s ground, a line every 5 m, every 10 m heavier, so the area below the level reads against the heights around it and the streets under it."
+    },
+    {
+     "add": "contour_lines",
+     "as": "manilaHeights"
+    },
+    {
+     "connect": {
+      "from": "manilaGround",
+      "to": "manilaHeights",
+      "port": "raster"
+     }
+    },
+    {
+     "select": "manilaHeights"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Contour lines"
+    },
+    {
+     "fill": "contour-interval",
+     "label": "Interval, in the raster's unit",
+     "value": "5",
+     "dialog": "Contour lines"
+    },
+    {
+     "choose": "contour-major",
+     "label": "Major lines, thicker and labelled",
+     "value": "2",
+     "shown": "Every 2nd level",
+     "dialog": "Contour lines"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Contour lines"
+    },
+    {
+     "fill": "contour-label",
+     "label": "Label",
+     "value": "Manila: the ground’s contours"
+    },
+    {
+     "click": "[data-label-form=\"contour-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "connect": {
+      "from": "manilaHeights",
+      "to": "manilaMap",
+      "port": "lines"
+     }
+    },
+    {
      "note": "Manila’s ground itself: DeltaDTM’s heights, with relief, to read the level’s polygons against."
     },
     {
@@ -6215,6 +6578,500 @@
     {
      "see": "the level at Manila’s gauge, 145, in metres above EGM2008; the other seven have none. On the map, the 75 registry hospitals over the ground below the level",
      "check": "2.0809"
+    },
+    {
+     "note": "Each of Manila’s hospitals judged as in the third workflow: its ground, the sea surface above the geoid at its nearest gauge shifted to the AR6 baseline, and the 2100 rise there."
+    },
+    {
+     "add": "sample_raster",
+     "as": "hospitalGround"
+    },
+    {
+     "connect": {
+      "from": "hospitals",
+      "to": "hospitalGround",
+      "port": "points"
+     }
+    },
+    {
+     "connect": {
+      "from": "manilaGround",
+      "to": "hospitalGround",
+      "port": "raster"
+     }
+    },
+    {
+     "select": "hospitalGround"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Sample a raster at points or over areas"
+    },
+    {
+     "fill": "sample-attribute",
+     "label": "Attribute to write",
+     "value": "ground_m",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "fill": "sample-unit",
+     "label": "What those values measure",
+     "value": "metres above EGM2008",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Sample a raster at points or over areas"
+    },
+    {
+     "fill": "sample-label",
+     "label": "Label",
+     "value": "Ground height at each hospital"
+    },
+    {
+     "add": "measure_distance",
+     "as": "hospitalGauge"
+    },
+    {
+     "connect": {
+      "from": "hospitalGround",
+      "to": "hospitalGauge",
+      "port": "points"
+     }
+    },
+    {
+     "connect": {
+      "from": "gaugeSea",
+      "to": "hospitalGauge",
+      "port": "candidates"
+     }
+    },
+    {
+     "select": "hospitalGauge"
+    },
+    {
+     "fill": "distance-label",
+     "label": "Label",
+     "value": "Each hospital’s nearest gauge"
+    },
+    {
+     "add": "table_output",
+     "as": "hospitalTable"
+    },
+    {
+     "connect": {
+      "from": "hospitalGauge",
+      "to": "hospitalTable",
+      "port": "table"
+     }
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "hospitalHeight"
+    },
+    {
+     "select": "hospitalHeight"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "hospitalGauge",
+      "to": "hospitalHeight",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "hospitalHeight"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for point_ground_m\"]",
+     "label": "Unit for point_ground_m",
+     "value": "metres",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for nearest_egm2008_m\"]",
+     "label": "Unit for nearest_egm2008_m",
+     "value": "metres",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[aria-label=\"Unit for nearest_mss_m\"]",
+     "label": "Unit for nearest_mss_m",
+     "value": "metres",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "sea_above_geoid_m"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:nearestMssM",
+     "shown": "nearest_mss_m"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "minus"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:nearestEgm2008M",
+     "shown": "nearest_egm2008_m"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "metres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "above_1993_2012_m"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:pointGroundM",
+     "shown": "point_ground_m"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "minus"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "fwa:c_sea_above_geoid_m",
+     "shown": "sea_above_geoid_m"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "metres"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "elevation_m"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"left-source\"]",
+     "label": "First value",
+     "value": "fwa:c_above_1993_2012_m",
+     "shown": "above_1993_2012_m"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"operator\"]",
+     "label": "Operation",
+     "value": "minus"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"right-source\"]",
+     "label": "Second value",
+     "value": "",
+     "shown": "a number"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"right-number\"]",
+     "label": "Second number",
+     "value": "0.02935"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"unit\"]",
+     "label": "Unit of the new column",
+     "value": "metres"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "ruleset-label",
+     "label": "Label",
+     "value": "Ground above the AR6 baseline"
+    },
+    {
+     "click": "[data-label-form=\"ruleset-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "relate_table",
+     "as": "hospitalRise"
+    },
+    {
+     "connect": {
+      "from": "hospitalHeight",
+      "to": "hospitalRise",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "median",
+      "to": "hospitalRise",
+      "port": "related"
+     }
+    },
+    {
+     "select": "hospitalRise"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-on",
+     "label": "Matched on, in the first table",
+     "value": "nearest_site_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-right-on",
+     "label": "The same, in the second table",
+     "value": "site_id",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "choose": "relate-bring",
+     "label": "Bring across",
+     "value": "value_mm",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Relate a column from another table"
+    },
+    {
+     "fill": "relate-label",
+     "label": "Label",
+     "value": "Projected rise at each hospital’s gauge"
+    },
+    {
+     "click": "[data-label-form=\"relate-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "hospitalCompare"
+    },
+    {
+     "select": "hospitalCompare"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "urn:fieldwork:ruleset:compare-level-to-elevation@1.0.0",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "ruleset-label",
+     "label": "Label",
+     "value": "Does the 2100 rise reach the ground?"
+    },
+    {
+     "click": "[data-label-form=\"ruleset-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "connect": {
+      "from": "hospitalRise",
+      "to": "hospitalCompare",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "hospitalCompare",
+      "to": "hospitalTable",
+      "port": "table"
+     }
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "Count them by what the comparison concluded, beside the map."
+    },
+    {
+     "add": "group_table",
+     "as": "hospitalCount"
+    },
+    {
+     "connect": {
+      "from": "hospitalCompare",
+      "to": "hospitalCount",
+      "port": "records"
+     }
+    },
+    {
+     "select": "hospitalCount"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Total within groups"
+    },
+    {
+     "tick": "group-keep",
+     "label": "Key columns to keep",
+     "values": [
+      "level"
+     ],
+     "dialog": "Total within groups"
+    },
+    {
+     "choose": "group-aggregate",
+     "label": "Aggregate",
+     "value": "count",
+     "shown": "Count rows",
+     "dialog": "Total within groups"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Total within groups"
+    },
+    {
+     "fill": "group-label",
+     "label": "Label",
+     "value": "Manila’s hospitals by whether the 2100 rise reaches them"
+    },
+    {
+     "click": "[data-label-form=\"group-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "chart_output",
+     "as": "hospitalBars"
+    },
+    {
+     "connect": {
+      "from": "hospitalCount",
+      "to": "hospitalBars",
+      "port": "records"
+     }
+    },
+    {
+     "select": "hospitalBars"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "How many of Manila’s hospitals the 2100 rise reaches"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Registry hospitals, Manila, by whether the 2100 sea level reaches their ground",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "The projected 2100 rise, SSP2-4.5 median, with the land’s own motion",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Ground: DeltaDTM v1.1 at each hospital. Sea: DTU25MSS above EGM2008 at the nearest gauge, shifted to 1995–2014. Rise: IPCC AR6, nearest gauge. A comparison of numbers, not a flood model.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "a bar for each conclusion, as in the third workflow: 6 hospitals the rise reaches, 69 it stays below",
+     "check": "Reaches"
+    },
+    {
+     "select": "manilaMap"
+    },
+    {
+     "click": "label.story-take",
+     "label": "In the story map"
+    },
+    {
+     "fill": "[data-story-title]",
+     "label": "Title",
+     "value": "Where Manila’s ground is below the 2100 level"
+    },
+    {
+     "fill": "[data-story-note]",
+     "label": "Story note",
+     "value": "The 2100 level at Manila’s gauge is 2.08 m above EGM2008. Shaded: the ground below it, from DeltaDTM, deeper in darker blue every half metre. Lines: the ground’s contours, every 5 m. The level is the gauge’s, applied to ground up to 12 km away."
     }
    ]
   },
@@ -7930,6 +8787,34 @@
      "label": "Apply label"
     },
     {
+     "click": "#describe-source",
+     "label": "Describe source…",
+     "opens": "Describe source"
+    },
+    {
+     "fill": "source-source",
+     "label": "Who published it",
+     "value": "IPCC AR6 Sea Level Projections",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-address",
+     "label": "DOI or web address",
+     "value": "10.5281/zenodo.5914709",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-licence",
+     "label": "Licence",
+     "value": "CC-BY-4.0",
+     "dialog": "Describe source"
+    },
+    {
+     "click": "#source-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Describe source"
+    },
+    {
      "select": "projections"
     },
     {
@@ -8131,6 +9016,23 @@
     {
      "see": "two rows: 10.86 mm a year from the tide gauge records, 1988–2014, and 5.79 from AR6’s land motion",
      "check": "10.86"
+    },
+    {
+     "select": "table"
+    },
+    {
+     "click": "label.story-take",
+     "label": "In the story map"
+    },
+    {
+     "fill": "[data-story-title]",
+     "label": "Title",
+     "value": "How fast the sea is rising"
+    },
+    {
+     "fill": "[data-story-note]",
+     "label": "Story note",
+     "value": "Over 1988–2014 the gauges’ records rise 10.86 mm a year faster at Manila than at Surigao. AR6’s land motion puts the difference at 5.79 mm a year. The gauges show Manila’s land sinking against Surigao’s about twice as fast as AR6 assumes over those years; why, and whether it holds after 2014, is not established here."
     }
    ]
   }

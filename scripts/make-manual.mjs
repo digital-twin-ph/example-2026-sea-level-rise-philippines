@@ -17,6 +17,7 @@ const steps={
     {click:'#new-project',label:'New project',opens:'New project'},
     {fill:'project-name-input',label:'Name',value:'Sea-level rise at Manila’s health facilities',dialog:'New project'},
     {fill:'project-subject-input',label:'Subject',value:'Published sea-level projections, and which applies to each facility',dialog:'New project'},
+    {tick:'project-targets-new',label:'Writing towards',values:['publication','story-map'],dialog:'New project'},
     {click:'#project-create',label:'Create project',dialog:'New project'}],
   newWorkflow:()=>[{click:'#add-workflow',label:'Add workflow',view:'workflow'}],
   name:question=>[{fill:'workflow-name-edit',view:'project',label:'This workflow’s name — the question it answers',value:question}],
@@ -73,12 +74,18 @@ const steps={
     {tick:'table-keys',label:'Key columns',values:KEYS,dialog:'Tabular data'},
     {fill:'table-unit',label:'Unit of the value',value:'millimetre',dialog:'Tabular data'},
     {click:'#table-save',label:'Apply',dialog:'Tabular data'},
-    ...labelled('table-label','AR6 projections at the gauges')],
+    ...labelled('table-label','AR6 projections at the gauges'),
+    // ITS SOURCE, AS PUBLISHED EXTRACT 1.1.0 REQUIRES IT (2026-12-13): the dataset's DOI and its licence.
+    {click:'#describe-source',label:'Describe source…',opens:'Describe source'},
+    {fill:'source-source',label:'Who published it',value:'IPCC AR6 Sea Level Projections',dialog:'Describe source'},
+    {fill:'source-address',label:'DOI or web address',value:'10.5281/zenodo.5914709',dialog:'Describe source'},
+    {fill:'source-licence',label:'Licence',value:'CC-BY-4.0',dialog:'Describe source'},
+    {click:'#source-dialog #config-apply',label:'Apply',dialog:'Describe source'}],
   // THE AR6 CONTRACT, a published ruleset: the dataset, its baseline, its unit and its three citations.
   contract:(as,from)=>[
     {add:'apply_ruleset',as},{select:as},
     {click:'#configure-step',label:'Configure…',opens:'Apply ruleset'},
-    {choose:'ruleset-choice',label:'Ruleset',value:'urn:fieldwork:ruleset:extract-contract@1.0.0',dialog:'Apply ruleset'},
+    {choose:'ruleset-choice',label:'Ruleset',value:'urn:fieldwork:ruleset:extract-contract@1.1.0',dialog:'Apply ruleset'},
     {click:'#ruleset-config #config-apply',label:'Apply',dialog:'Apply ruleset'},
     {connect:{from,to:as,port:'projections'}},
     {select:as},...labelled('ruleset-label','What the projections are')],
@@ -103,7 +110,7 @@ const steps={
 // A NOTE OF THE WRITE-UP: its words, its function, whose words and argument where it draws on works, and each work it
 // cites, entered through the note's citation builder so every one is checked as it is added.
 const writeNote=({section,text,fn,words,argument,works=[]})=>[
-  {click:`[data-add-note="${section}"]`,view:'notes',label:'note'},
+  {click:`.notes-part [data-add-note="${section}"]`,view:'notes',label:'note'},
   {fill:'note-text',label:'The note',value:text},
   {choose:'note-function',label:'Function',value:fn},
   ...(words?[{choose:'note-words',label:'Whose words?',value:words}]:[]),
@@ -295,6 +302,14 @@ const WRITE_UP=[
     text:'**Checks.** The eight AR6 site numbers were compared with PSMSL’s station pages: number, name and position agree for all eight, although AR6’s own pages do not state the numbering. Both workflows were built by performing this repository’s manual from an empty canvas, and the published project is the result of that run.'},
 ];
 
+// A CHAPTER OF THE STORY MAP (the practitioner, 2026-12-14: "for sea level rise, let's also make a story map", then "Yes
+// to 5 sections and draft notes"): a step marked from its Inspector, its title and note drafted for the practitioner's
+// review, as the DRC story map's were ("I draft, you review", 2026-12-10).
+const chapter=(node,title,note)=>[
+  {select:node},
+  {click:'label.story-take',label:'In the story map'},
+  {fill:'[data-story-title]',label:'Title',value:title},
+  {fill:'[data-story-note]',label:'Story note',value:note}];
 const workflows=[];
 
 // 1. WHICH GAUGE, AND HOW FAR: each facility's nearest gauge, by Measure distance, and the distance.
@@ -320,7 +335,17 @@ workflows.push({name:'Which tide gauge’s projection applies to each facility, 
   {add:'table_output',as:'table'},
   {connect:{from:'nearest',to:'table',port:'table'}},
   {run:true},
-  {see:'every facility’s nearest gauge, Manila’s, 145, with its distance in kilometres',check:'145'}]});
+  {see:'every facility’s nearest gauge, Manila’s, 145, with its distance in kilometres',check:'145'},
+  // MANILA ENLARGED (the practitioner, 2026-12-14: "Manila and faciltities need to be in a zoom in inset"): the map spans
+  // the eight gauges, so the 75 hospitals crowd one corner; a focus inset holds the study area beside the whole.
+  {note:'The map spans the eight gauges, so Manila’s hospitals crowd together. Enlarge Manila in an inset beside the whole.'},
+  {select:'map'},
+  {click:'#configure-step',label:'Configure…',opens:'Map'},
+  {click:'[data-inset-from-area]',label:'Centre the inset on the study area',dialog:'Map'},
+  {choose:'map-inset-size',label:'Its size',value:'half',shown:'Half the figure’s width',dialog:'Map'},
+  {click:'#config-apply',label:'Apply',dialog:'Map'},
+  {run:true},
+  ...chapter('map','Manila and its tide gauges','Manila’s 75 hospitals in the Department of Health’s registry, and the eight Philippine tide gauges that IPCC AR6 projects sea level for. Every hospital is nearest Manila’s gauge, 145, at 1.3 to 12.0 km. The inset enlarges Manila.')]});
 
 // 2. HOW MUCH: the projections narrowed to one scenario, family, year and quantile, and the rise brought beside each
 // facility, matched on its nearest gauge.
@@ -355,9 +380,10 @@ workflows.push({name:'How much is sea level projected to rise at each facility�
   {connect:{from:'rise',to:'table',port:'table'}},
   {run:true},
   {see:'each facility, its gauge, its distance, and the rise there: 1,124 mm by 2100 under SSP2-4.5, the middle projection, with vertical land motion',check:'1124'},
+  ...chapter('table','How much the sea will rise','At Manila’s gauge, by 2100 under SSP2-4.5, the middle projection is 1,124 mm above the 1995–2014 mean with the land’s own motion, and 602 mm without it. The land sinking there roughly doubles the rise.'),
   // THE DIAGRAM, AS A NOTE OF THE PROJECT: why a rise at a gauge is not a flood map, in the Introduction of the write-up.
   {note:'In Notes, add a note to the Introduction saying why a rise at a gauge does not say which ground would flood, with the vertical-datum diagram from this repository.'},
-  {click:'[data-add-note="Introduction"]',view:'notes',label:'note'},
+  {click:'.notes-part [data-add-note="Introduction"]',view:'notes',label:'note'},
   {fill:'note-text',label:'The note',value:'A projected rise is a change in the sea’s level at a tide gauge. Saying which ground it would reach needs the height of the ground and the height of the local sea measured from the same surface, and open terrain models measure from a geoid, not from the local sea.'},
   {click:'[data-note-tab="image"]',label:'Image'},
   {file:'note-image-file',label:'Picture: PNG, JPEG, WebP or SVG',path:'docs/vertical-datums.svg'},
@@ -442,7 +468,52 @@ workflows.push({name:'Which facilities stand on ground below the sea level proje
   {connect:{from:'rise',to:'compare',port:'records'}},
   {connect:{from:'compare',to:'table',port:'table'}},
   {run:true},
-  {see:'each facility with its ground above the AR6 baseline, the rise at its gauge, its margin and Reaches or StaysBelow',check:'Reaches'}]});
+  {see:'each facility with its ground above the AR6 baseline, the rise at its gauge, its margin and Reaches or StaysBelow',check:'Reaches'},
+  // HOW MANY, BESIDE WHICH (the practitioner, 2026-12-14: "we need a bar chart that shows how many facilities will be
+  // under 2100 level in addition to the map. The map is hard to interpret without context cues."): the facilities
+  // counted by what the comparison concluded, each one row, and drawn as bars.
+  {note:'Count the facilities by what the comparison concluded: the 2100 rise reaches the ground, stays below it, or cannot be told.'},
+  {add:'group_table',as:'counted'},
+  {connect:{from:'compare',to:'counted',port:'records'}},
+  {select:'counted'},
+  {click:'#configure-step',label:'Configure…',opens:'Total within groups'},
+  {tick:'group-keep',label:'Key columns to keep',values:['level'],dialog:'Total within groups'},
+  {choose:'group-aggregate',label:'Aggregate',value:'count',shown:'Count rows',dialog:'Total within groups'},
+  {click:'#config-apply',label:'Apply',dialog:'Total within groups'},
+  ...labelled('group-label','Facilities by whether the 2100 rise reaches them'),
+  {add:'chart_output',as:'bars'},{connect:{from:'counted',to:'bars',port:'records'}},{select:'bars'},
+  {fill:'chart-label',label:'Label',value:'How many facilities the 2100 rise reaches'},
+  {click:'#configure-step',label:'Configure…',opens:'Chart'},
+  {fill:'chart-title',label:'Chart title',value:'Registry hospitals, Manila, by whether the 2100 sea level reaches their ground',dialog:'Chart'},
+  {fill:'chart-x-axis',label:'Horizontal axis label',value:'The projected 2100 rise, SSP2-4.5 median, with the land’s own motion',dialog:'Chart'},
+  {fill:'chart-source-note',label:'Source / method note',value:'Ground: DeltaDTM v1.1 at each hospital. Sea: DTU25MSS above EGM2008 at the nearest gauge, shifted to 1995–2014. Rise: IPCC AR6, nearest gauge. A comparison of numbers, not a flood model.',dialog:'Chart'},
+  {click:'#config-apply',label:'Apply',dialog:'Chart'},
+  {note:'Put each hospital back on the map, from the longitude and latitude its row carries, with what the comparison concluded for it.'},
+  {add:'point_input',as:'judged'},
+  {connect:{from:'compare',to:'judged',port:'records'}},
+  {fill:'source-label',label:'Label',value:'Hospitals, by whether the 2100 rise reaches them'},
+  {click:'[data-label-form="source-label"] button',label:'Apply label'},
+  {run:true},
+  {select:'judged'},
+  {click:'#configure-step',label:'Configure…',opens:'Point data'},
+  {choose:'from-table-x',label:'x (longitude)',value:'point_longitude',dialog:'Point data'},
+  {choose:'from-table-y',label:'y (latitude)',value:'point_latitude',dialog:'Point data'},
+  {choose:'from-table-id',label:'Record ID',value:'point_id',dialog:'Point data'},
+  {choose:'from-table-name',label:'Label',value:'point_name',dialog:'Point data'},
+  {click:'#config-apply',label:'Apply',dialog:'Point data'},
+  {add:'map_output',as:'where'},
+  {connect:{from:'area',to:'where',port:'area'}},
+  {connect:{from:'judged',to:'where',port:'points'}},
+  {select:'where'},
+  {fill:'map-label',label:'Label',value:'Where the 2100 rise reaches the ground'},
+  {run:true},
+  {select:'where'},
+  {click:'#configure-step',label:'Configure…',opens:'Map'},
+  {choose:'[data-pin-class]',label:'Pin class for Hospitals, by whether the 2100 rise reaches them',value:'level',dialog:'Map'},
+  {click:'#config-apply',label:'Apply',dialog:'Map'},
+  {run:true},
+  {see:'a bar for each conclusion, its height the number of hospitals, and on the map each hospital coloured by it',check:'Reaches'},
+  ...chapter('where','Which hospitals the rise reaches','The 2100 rise reaches the ground of 6 of the 75 hospitals and stays below 69. It compares two numbers at each hospital and is not a flood model: no tide, surge, drainage or defence is counted. The ground’s heights are within 0.45 m on average, so the 17 hospitals within 0.45 m of the line could fall either side.')]});
 
 // 4. WHAT EACH GAUGE'S RECORD SAYS ABOUT THE AR6 BASELINE (2026-12-10). AR6 measures a rise from the 1995–2014 mean;
 // DTU25MSS, the sea surface the ground is set against, is the 1993–2012 mean. The two windows share 1995–2012, so the
@@ -538,7 +609,24 @@ const city=(c,{name,gauge,area,unit,mss,ground,tiles})=>[
   ...rasterFrom(`${c}Egm`,`${c}Area`,{url:'https://cdn.proj.org/us_nga_egm08_25.tif',about:SOURCES.egm,getIt:GET_IT.egm,label:`Geoid heights, EGM2008, ${name}`}),
   ...rasterFrom(`${c}Mss`,`${c}Area`,{path:mss,about:SOURCES.mss(mss),getIt:GET_IT.mss,label:`Mean sea surface, DTU25MSS, ${name}`}),
   ...rasterFrom(`${c}Ground`,`${c}Area`,{path:ground,about:SOURCES.ground(ground,tiles),getIt:GET_IT.ground(tiles),label:`Ground heights, DeltaDTM, ${name}`})];
-const pathways=(c,{name,gauge})=>[
+// MANILA ONLY, FOR NOW (the practitioner, 2026-12-14: "let's focus on Manila, drop Surigao (we can pick it up later)").
+const contours=(c,name)=>[
+  // HEIGHTS TO READ IT BY (the practitioner, 2026-12-14: "The map is hard to interpret without context cues. Perhaps it
+  // would be good to do contour lines also without hill shade but over basemap?"): the ground's own contours, a line
+  // every 5 m and a heavier one every 10 m, drawn over the streets with the area below the level. A line each metre was
+  // tried first (2026-12-14): DeltaDTM's 30 m cells drew 14,886 pieces over Manila, a solid mass.
+  {note:`Contours of ${name}’s ground, a line every 5 m, every 10 m heavier, so the area below the level reads against the heights around it and the streets under it.`},
+  {add:'contour_lines',as:`${c}Heights`},
+  {connect:{from:`${c}Ground`,to:`${c}Heights`,port:'raster'}},
+  {select:`${c}Heights`},
+  {click:'#configure-step',label:'Configure…',opens:CONTOUR},
+  {fill:'contour-interval',label:'Interval, in the raster\'s unit',value:'5',dialog:CONTOUR},
+  {choose:'contour-major',label:'Major lines, thicker and labelled',value:'2',shown:'Every 2nd level',dialog:CONTOUR},
+  {click:'#config-apply',label:'Apply',dialog:CONTOUR},
+  ...labelled('contour-label',`${name}: the ground’s contours`),
+  {connect:{from:`${c}Heights`,to:`${c}Map`,port:'lines'}},
+];
+const pathways=(c,{name,gauge},heights=false)=>[
   {note:`${name}’s level, its gauge’s row of the levels.`},
   ...steps.keep(`${c}Level`,'level','site_id',gauge,`${name}’s level`),
   {note:`The first pathway, Contour lines: the area where ${name}’s ground is below the level, as polygons, with its area.`},
@@ -563,6 +651,7 @@ const pathways=(c,{name,gauge})=>[
   {connect:{from:`${c}Clip`,to:`${c}Map`,port:'raster'}},
   {select:`${c}Map`},
   {fill:'map-label',label:'Label',value:`${name}: ground below the 2100 level`},
+  ...(heights?contours(c,name):[]),
   {note:`${name}’s ground itself: DeltaDTM’s heights, with relief, to read the level’s polygons against.`},
   {add:'map_output',as:`${c}Relief`},
   {connect:{from:`${c}Area`,to:`${c}Relief`,port:'area'}},
@@ -589,7 +678,72 @@ const SURIGAO={name:'Surigao',gauge:'1708',area:'data/surigao-study-area.geojson
 // workflow as two workflows. Too many widgets can be cognitive overload."). Together they held 42 steps. Each city's
 // shift to the AR6 baseline is the fourth workflow's result, entered as a stated number, as the third workflow does; a
 // computed result cannot be taken from another workflow, only an input.
-const cityWorkflow=(c,place,{shiftMm,level,count})=>({name:`Where is the ground below the 2100 sea level at ${place.name}?`,steps:[
+// HOW MANY HOSPITALS, BESIDE THE MAP (the practitioner, 2026-12-14: the chart "Both" in the third workflow and beside
+// the city's map, then "let's focus on Manila"): each hospital judged as the third workflow judges it, by the same
+// published ruleset, so the two counts are one computation and must agree.
+const hospitalsJudged=(c,{name},shiftMm)=>[
+  {note:`Each of ${name}’s hospitals judged as in the third workflow: its ground, the sea surface above the geoid at its nearest gauge shifted to the AR6 baseline, and the 2100 rise there.`},
+  ...sampleAt('hospitalGround',{points:'hospitals',raster:`${c}Ground`,attribute:'ground_m',unit:'metres above EGM2008',label:'Ground height at each hospital'}),
+  {add:'measure_distance',as:'hospitalGauge'},
+  {connect:{from:'hospitalGround',to:'hospitalGauge',port:'points'}},
+  {connect:{from:'gaugeSea',to:'hospitalGauge',port:'candidates'}},
+  {select:'hospitalGauge'},{fill:'distance-label',label:'Label',value:'Each hospital’s nearest gauge'},
+  {add:'table_output',as:'hospitalTable'},
+  {connect:{from:'hospitalGauge',to:'hospitalTable',port:'table'}},
+  {run:true},
+  {add:'apply_ruleset',as:'hospitalHeight'},{select:'hospitalHeight'},
+  {click:'#configure-step',label:'Configure…',opens:RULES},
+  {choose:'ruleset-choice',label:'Ruleset',value:'authored',shown:'Write rules for this step',dialog:RULES},
+  {click:'#ruleset-config #config-apply',label:'Apply',dialog:RULES},
+  {click:'#rule-editor #config-apply',label:'Apply',dialog:RULES},
+  {connect:{from:'hospitalGauge',to:'hospitalHeight',port:'subjects'}},
+  {select:'hospitalHeight'},
+  {click:'#configure-step',label:'Configure…',opens:RULES},
+  {fill:'[aria-label="Unit for point_ground_m"]',label:'Unit for point_ground_m',value:'metres',dialog:RULES},
+  {fill:'[aria-label="Unit for nearest_egm2008_m"]',label:'Unit for nearest_egm2008_m',value:'metres',dialog:RULES},
+  {fill:'[aria-label="Unit for nearest_mss_m"]',label:'Unit for nearest_mss_m',value:'metres',dialog:RULES},
+  ...computedEvery(0,'sea_above_geoid_m',{column:'nearest_mss_m'},'minus',{column:'nearest_egm2008_m'},'metres'),
+  ...computedEvery(1,'above_1993_2012_m',{column:'point_ground_m'},'minus',{computed:'sea_above_geoid_m'},'metres'),
+  ...computedEvery(2,'elevation_m',{computed:'above_1993_2012_m'},'minus',shiftMm/1000,'metres'),
+  {click:'#rule-editor #config-apply',label:'Apply',dialog:RULES},
+  ...labelled('ruleset-label','Ground above the AR6 baseline'),
+  {add:'relate_table',as:'hospitalRise'},
+  {connect:{from:'hospitalHeight',to:'hospitalRise',port:'records'}},
+  {connect:{from:'median',to:'hospitalRise',port:'related'}},
+  {select:'hospitalRise'},
+  {click:'#configure-step',label:'Configure…',opens:RELATE},
+  {choose:'relate-on',label:'Matched on, in the first table',value:'nearest_site_id',dialog:RELATE},
+  {choose:'relate-right-on',label:'The same, in the second table',value:'site_id',dialog:RELATE},
+  {choose:'relate-bring',label:'Bring across',value:'value_mm',dialog:RELATE},
+  {click:'#config-apply',label:'Apply',dialog:RELATE},
+  ...labelled('relate-label','Projected rise at each hospital’s gauge'),
+  {add:'apply_ruleset',as:'hospitalCompare'},{select:'hospitalCompare'},
+  {click:'#configure-step',label:'Configure…',opens:RULES},
+  {choose:'ruleset-choice',label:'Ruleset',value:'urn:fieldwork:ruleset:compare-level-to-elevation@1.0.0',dialog:RULES},
+  {click:'#ruleset-config #config-apply',label:'Apply',dialog:RULES},
+  ...labelled('ruleset-label','Does the 2100 rise reach the ground?'),
+  {connect:{from:'hospitalRise',to:'hospitalCompare',port:'records'}},
+  {connect:{from:'hospitalCompare',to:'hospitalTable',port:'table'}},
+  {run:true},
+  {note:'Count them by what the comparison concluded, beside the map.'},
+  {add:'group_table',as:'hospitalCount'},
+  {connect:{from:'hospitalCompare',to:'hospitalCount',port:'records'}},
+  {select:'hospitalCount'},
+  {click:'#configure-step',label:'Configure…',opens:'Total within groups'},
+  {tick:'group-keep',label:'Key columns to keep',values:['level'],dialog:'Total within groups'},
+  {choose:'group-aggregate',label:'Aggregate',value:'count',shown:'Count rows',dialog:'Total within groups'},
+  {click:'#config-apply',label:'Apply',dialog:'Total within groups'},
+  ...labelled('group-label',`${name}’s hospitals by whether the 2100 rise reaches them`),
+  {add:'chart_output',as:'hospitalBars'},{connect:{from:'hospitalCount',to:'hospitalBars',port:'records'}},{select:'hospitalBars'},
+  {fill:'chart-label',label:'Label',value:`How many of ${name}’s hospitals the 2100 rise reaches`},
+  {click:'#configure-step',label:'Configure…',opens:'Chart'},
+  {fill:'chart-title',label:'Chart title',value:`Registry hospitals, ${name}, by whether the 2100 sea level reaches their ground`,dialog:'Chart'},
+  {fill:'chart-x-axis',label:'Horizontal axis label',value:'The projected 2100 rise, SSP2-4.5 median, with the land’s own motion',dialog:'Chart'},
+  {fill:'chart-source-note',label:'Source / method note',value:'Ground: DeltaDTM v1.1 at each hospital. Sea: DTU25MSS above EGM2008 at the nearest gauge, shifted to 1995–2014. Rise: IPCC AR6, nearest gauge. A comparison of numbers, not a flood model.',dialog:'Chart'},
+  {click:'#config-apply',label:'Apply',dialog:'Chart'},
+  {run:true},
+  {see:'a bar for each conclusion, as in the third workflow: 6 hospitals the rise reaches, 69 it stays below',check:'Reaches'}];
+const cityWorkflow=(c,place,{shiftMm,level,count,judged=false})=>({name:`Where is the ground below the 2100 sea level at ${place.name}?`,steps:[
   ...steps.newWorkflow(),
   ...steps.name(`Where is the ground below the 2100 sea level at ${place.name}?`),
   {note:'Two ways to draw it: Contour lines gives the area below the level as polygons; Clip raster keeps only the ground’s cells below it. Both read the same level, worked out at the gauge in the ground’s frame. This is a comparison of heights, not a flood model.'},
@@ -638,13 +792,15 @@ const cityWorkflow=(c,place,{shiftMm,level,count})=>({name:`Where is the ground 
   {connect:{from:'level',to:'levels',port:'table'}},
   {note:`The hospitals in ${place.name}’s box that the Department of Health’s registry lists, as in the first workflow.`},
   ...steps.hospitals('hospitals',c,`Registry hospitals, ${place.name}`),
-  ...pathways(c,place),
+  ...pathways(c,place,judged),
   {note:'Run. It stops at Contour lines and asks which column of the level’s table holds the level: the run has made the table, so its columns can now be chosen.'},
   {run:true,stops:'choose its column of levels'},
   ...configurePathways(c,place),
   {run:true},
-  {see:`the level at ${place.name}’s gauge, ${place.gauge}, in metres above EGM2008; the other seven have none. On the map, ${count}`,check:level}]});
-workflows.push(cityWorkflow('manila',MANILA,{shiftMm:29.35,level:'2.0809',count:'the 75 registry hospitals over the ground below the level'}));
+  {see:`the level at ${place.name}’s gauge, ${place.gauge}, in metres above EGM2008; the other seven have none. On the map, ${count}`,check:level},
+  ...(judged?hospitalsJudged(c,place,shiftMm):[]),
+  ...(judged?chapter(`${c}Map`,`Where ${place.name}’s ground is below the 2100 level`,`The 2100 level at ${place.name}’s gauge is 2.08 m above EGM2008. Shaded: the ground below it, from DeltaDTM, deeper in darker blue every half metre. Lines: the ground’s contours, every 5 m. The level is the gauge’s, applied to ground up to 12 km away.`):[])]});
+workflows.push(cityWorkflow('manila',MANILA,{shiftMm:29.35,level:'2.0809',count:'the 75 registry hospitals over the ground below the level',judged:true}));
 workflows.push(cityWorkflow('surigao',SURIGAO,{shiftMm:8.05,level:'1.7389',count:'the 4 registry hospitals, all on ground above the level'}));
 
 // 6. HOW MUCH FASTER AT MANILA THAN AT SURIGAO, AND DOES AR6 SAY THE SAME? (2026-12-11). Query tables with SQL, the
@@ -702,7 +858,8 @@ workflows.push({name:'How much faster does the sea rise at Manila than at Suriga
   {note:'Give the rate its unit.'},
   ...units('against',{manila_less_surigao_mm_a_year:'millimetres a year'}),
   {run:true},
-  {see:'two rows: 10.86 mm a year from the tide gauge records, 1988–2014, and 5.79 from AR6’s land motion',check:'10.86'}]});
+  {see:'two rows: 10.86 mm a year from the tide gauge records, 1988–2014, and 5.79 from AR6’s land motion',check:'10.86'},
+  ...chapter('table','How fast the sea is rising','Over 1988–2014 the gauges’ records rise 10.86 mm a year faster at Manila than at Surigao. AR6’s land motion puts the difference at 5.79 mm a year. The gauges show Manila’s land sinking against Surigao’s about twice as fast as AR6 assumes over those years; why, and whether it holds after 2014, is not established here.')]});
 
 writeFileSync(new URL('../manual.json',import.meta.url),JSON.stringify({
   schema:'fieldwork/worked-example-manual/1',example:'urn:fieldwork:example:sea-level-rise-philippines',

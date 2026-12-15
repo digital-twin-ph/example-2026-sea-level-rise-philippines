@@ -321,6 +321,9 @@
      "run": true
     },
     {
+     "note": "This project writes towards a story map as well as a publication. Its story map is assembled as you build: five chapters, each a step marked In the story map in its Inspector as soon as the step has run, in workflows 1, 2, 3, 5 and 7. After the last chapter, you add the six notes a reader explores, then write the story's parts. This map is chapter 1 of 5: “Manila and its tide gauges”."
+    },
+    {
      "select": "map"
     },
     {
@@ -899,6 +902,9 @@
     {
      "see": "each facility, its gauge, its distance, and the rise there: 1,124 mm by 2100 under SSP2-4.5, the middle projection, with vertical land motion",
      "check": "1124"
+    },
+    {
+     "note": "Chapter 2 of 5: mark this step In the story map. Its chapter is “How much the sea will rise”."
     },
     {
      "select": "table"
@@ -4227,6 +4233,9 @@
      "check": "Reaches"
     },
     {
+     "note": "Chapter 3 of 5: mark this step In the story map. Its chapter is “Which hospitals the rise reaches”."
+    },
+    {
      "select": "where"
     },
     {
@@ -7057,6 +7066,9 @@
      "check": "Reaches"
     },
     {
+     "note": "Chapter 4 of 5: mark this step In the story map. Its chapter is “Where Manila’s ground is below the 2100 level”."
+    },
+    {
      "select": "manilaMap"
     },
     {
@@ -9018,6 +9030,9 @@
      "check": "10.86"
     },
     {
+     "note": "Chapter 5 of 5: mark this step In the story map. Its chapter is “How fast the sea is rising”."
+    },
+    {
      "select": "table"
     },
     {
@@ -9303,7 +9318,7 @@
     {
      "fill": "pub-text",
      "label": "Introduction · one paragraph",
-     "value": "Manila’s shore on Manila Bay is low, built over, and sinking. In a box over coastal Manila, the Department of Health’s registry lists 75 hospitals, all within 12 km of the Manila tide gauge. IPCC AR6 projects how much higher the sea will stand at that gauge by 2100. The question a planner asks next is plain: **which of those hospitals stand on ground lower than that?**\n\nIt cannot be answered in one step. A projection is a rise at a gauge, measured from the average sea of 1995–2014. A terrain model gives the ground’s height above the geoid, a surface of equal gravity. Neither says the other’s height. Before a rise can be set against the ground, four heights have to be put on one ruler: the ground, the geoid it is measured from, the average sea, and the rise.\n\n**Breaking the question into seven.** Each is one workflow, built from the same files:\n\n1. **Which gauge’s projection applies to each hospital, and how far away is it?**\n2. **How much is the sea projected to rise at that gauge by 2100?**\n3. **Which hospitals stand on ground below the sea level projected for 2100?**\n4. **What does each gauge’s own record say about the baseline AR6 measures from?**\n5. **Where is Manila’s ground below the 2100 level?**\n6. **Where is Surigao’s, at a second gauge, for comparison?**\n7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?**\n\nRead through the seven chapters, then go on to Explore for what lies behind them: the heights a coast is measured from, the ruler, the hospitals near the line, how the level is built, and what this does not say."
+     "value": "Manila’s shore on Manila Bay is low, built over, and sinking. In a box over coastal Manila, the Department of Health’s registry lists 75 hospitals, all within 12 km of the Manila tide gauge. IPCC AR6 projects how much higher the sea will stand at that gauge by 2100. The question a planner asks next is plain: **which of those hospitals stand on ground lower than that?**\n\nIt cannot be answered in one step. A projection is a rise at a gauge, measured from the average sea of 1995–2014. A terrain model gives the ground’s height above the geoid, a surface of equal gravity. Neither says the other’s height. Before a rise can be set against the ground, four heights have to be put on one ruler: the ground, the geoid it is measured from, the average sea, and the rise.\n\n**Breaking the question into seven.** Each is one workflow, built from the same files:\n\n1. **Which gauge’s projection applies to each hospital, and how far away is it?**\n2. **How much is the sea projected to rise at that gauge by 2100?**\n3. **Which hospitals stand on ground below the sea level projected for 2100?**\n4. **What does each gauge’s own record say about the baseline AR6 measures from?**\n5. **Where is Manila’s ground below the 2100 level?**\n6. **Where is Surigao’s, at a second gauge, for comparison?**\n7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?**\n\nRead through the five chapters, then go on to Explore for what lies behind them: the heights a coast is measured from, the ruler, the hospitals near the line, how the level is built, and what this does not say."
     },
     {
      "click": "[data-pub-save]",
@@ -9382,7 +9397,7 @@
      "option": "**6. What this does not say.**"
     },
     {
-     "see": "the story map whole: its subtitle, introduction, seven chapters, Explore with six notes and their diagrams, the conclusion and the sources",
+     "see": "the story map whole: its subtitle, introduction, five chapters, Explore with six notes and their diagrams, the conclusion and the sources",
      "within": "#publication-view",
      "check": "What this does not say"
     },

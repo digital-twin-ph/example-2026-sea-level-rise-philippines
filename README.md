@@ -72,6 +72,23 @@ within 0.45 m of it). The six Explore notes are in the write-up too. Everything 
 review. *Heights on a low coast* (added 2026-12-15) is the write-up's vertical-datum diagram, `docs/vertical-datums.svg`,
 drawn again at the story's width with the Introduction note's words; at 1200 px its labels would read at 5 to 6 px there.
 
+**How the story map is assembled.** The manual builds it as it builds the workflows: each chapter is marked on its step,
+in that step's Inspector under **In the story map**, as soon as the step has run. Then come the Explore notes, then the
+parts.
+
+| Order | What you do | Where in the manual |
+| --- | --- | --- |
+| 1 | Chapter 1, *Manila and its tide gauges*: mark the Map *Hospitals and gauges* | workflow 1, after its inset |
+| 2 | Chapter 2, *How much the sea will rise*: mark its Table, *Point table* | workflow 2, at its end |
+| 3 | Chapter 3, *Which hospitals the rise reaches*: mark the Map *Where the 2100 rise reaches the ground* | workflow 3, at its end |
+| 4 | Chapter 4, *Where Manila's ground is below the 2100 level*: mark the Map *Manila: ground below the 2100 level* | workflow 5, at its end |
+| 5 | Chapter 5, *How fast the sea is rising*: mark its Table, *Point table*, with the dates 1988 to 2014 | workflow 7 |
+| 6 | Add the six Explore notes in Notes, each with its diagram from `docs/` | workflow 7, after chapter 5 |
+| 7 | Open **Draft: Story map** and write the subtitle, introduction, conclusion, about the data and methods, and the sources | workflow 7 |
+| 8 | Add the six notes to Explore, in order | workflow 7, last |
+
+Workflows 4 and 6 are not chapters: the baseline check and Surigao are in the write-up, not the story.
+
 1. **Which tide gauge's projection applies to each facility, and how far is it?** **Measure distance** finds each
    Manila hospital's nearest gauge; all eight have projections. All 75 are nearest Manila's, at 1.3 to 12.0 km.
    The map spans the eight gauges, so Manila is enlarged in a focus inset beside them.

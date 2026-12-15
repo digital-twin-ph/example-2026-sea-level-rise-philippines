@@ -305,7 +305,19 @@ const WRITE_UP=[
 // A CHAPTER OF THE STORY MAP (the practitioner, 2026-12-14: "for sea level rise, let's also make a story map", then "Yes
 // to 5 sections and draft notes"): a step marked from its Inspector, its title and note drafted for the practitioner's
 // review, as the DRC story map's were ("I draft, you review", 2026-12-10).
+// THIS EXAMPLE'S STORY MAP, ASSEMBLED AS IT IS BUILT (the practitioner, 2026-12-15: "for worked examples they are specific
+// to the steps in the workflow, because worked examples have to teach users how a particular example's story map
+// workflow for assembled"): each chapter is marked on its step as soon as that step has run, so a note before each says
+// which chapter it is, and the first says how the whole is put together.
+const STORY_CHAPTERS=['Manila and its tide gauges','How much the sea will rise','Which hospitals the rise reaches',
+  'Where Manila’s ground is below the 2100 level','How fast the sea is rising'];
+const chapterNote=title=>{const n=STORY_CHAPTERS.indexOf(title)+1;
+  if(!n)throw new Error(`${title} is not one of STORY_CHAPTERS`);
+  return n===1
+    ?{note:`This project writes towards a story map as well as a publication. Its story map is assembled as you build: five chapters, each a step marked In the story map in its Inspector as soon as the step has run, in workflows 1, 2, 3, 5 and 7. After the last chapter, you add the six notes a reader explores, then write the story's parts. This map is chapter 1 of 5: “${title}”.`}
+    :{note:`Chapter ${n} of ${STORY_CHAPTERS.length}: mark this step In the story map. Its chapter is “${title}”.`};};
 const chapter=(node,title,note,{date,dateEnd}={})=>[
+  chapterNote(title),
   {select:node},
   {click:'label.story-take',label:'In the story map'},
   {fill:'[data-story-title]',label:'Title',value:title},
@@ -342,7 +354,7 @@ const STORY_PARTS=[
     'It cannot be answered in one step. A projection is a rise at a gauge, measured from the average sea of 1995–2014. A terrain model gives the ground’s height above the geoid, a surface of equal gravity. Neither says the other’s height. Before a rise can be set against the ground, four heights have to be put on one ruler: the ground, the geoid it is measured from, the average sea, and the rise.',
     '**Breaking the question into seven.** Each is one workflow, built from the same files:',
     '1. **Which gauge’s projection applies to each hospital, and how far away is it?**\n2. **How much is the sea projected to rise at that gauge by 2100?**\n3. **Which hospitals stand on ground below the sea level projected for 2100?**\n4. **What does each gauge’s own record say about the baseline AR6 measures from?**\n5. **Where is Manila’s ground below the 2100 level?**\n6. **Where is Surigao’s, at a second gauge, for comparison?**\n7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?**',
-    'Read through the seven chapters, then go on to Explore for what lies behind them: the heights a coast is measured from, the ruler, the hospitals near the line, how the level is built, and what this does not say.')],
+    'Read through the five chapters, then go on to Explore for what lies behind them: the heights a coast is measured from, the ruler, the hospitals near the line, how the level is built, and what this does not say.')],
   ['role:conclusion','Conclusion · one paragraph',p(
     'Set on one ruler, the published evidence gives an answer that is narrow, and that can be checked.',
     '- **The rise at Manila is large, and nearly half of it is the land.** By 2100 under SSP2-4.5, the median projection at Manila’s gauge is 1,124 mm, of which about 520 mm is the land’s own sinking.\n- **The gauges say the land is sinking faster than AR6 assumes.** Over 1988–2014 the sea at Manila rose 10.86 mm a year faster than at Surigao; AR6’s land motion accounts for 5.79.\n- **Six of Manila’s 75 hospitals stand on ground below the 2100 level, and 17 are too close to the line to call.** Two of the six are the only registry hospitals of the study area in Navotas and in Malabon.\n- **Small numbers matter near the line.** The 29 mm between two averaging periods moves one hospital across it; DeltaDTM’s typical error of 0.45 m could move many more.\n- **Where a gauge’s record is incomplete, nothing is drawn.** Six of the eight gauges miss a year the baseline needs.',
@@ -409,7 +421,7 @@ const storyMap=()=>[
     {click:'[data-pub-save]',label:'Save'}]),
   {note:'Then choose the notes for Explore, in order.'},
   ...EXPLORE.map(n=>({choose:'story-explore-add',label:'Add a note to Explore',option:n.text.split('\n\n')[0]})),
-  {see:'the story map whole: its subtitle, introduction, seven chapters, Explore with six notes and their diagrams, the conclusion and the sources',within:'#publication-view',check:'What this does not say'},
+  {see:'the story map whole: its subtitle, introduction, five chapters, Explore with six notes and their diagrams, the conclusion and the sources',within:'#publication-view',check:'What this does not say'},
   {click:'[data-publication-back]',label:'Back to Notes'}];
 const workflows=[];
 

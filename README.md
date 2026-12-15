@@ -127,7 +127,7 @@ Workflows 4 and 6 are not chapters: the baseline check and Surigao are in the wr
    projections, AR6's land motion at each gauge (the 2100 rise with it less without it, SSP2-4.5, the median, over the
    95 years from 2005), Manila less Surigao, **5.79 mm a year**. A check in Python on the source files gives the
    same. The gauges show Manila's land sinking against Surigao's about twice as fast as AR6 assumes over those years.
-8. **How does the projected rise at Manila grow, decade by decade, under each scenario?** The projections every
+8. **How does Manila's projected rise grow, decade by decade, in each scenario?** The projections every
    decade to 2150, narrowed to Manila's gauge, medium confidence and the rise with the land's own motion, drawn by
    **Chart** as a **Middle line and its range**: each of the five scenarios' median as a line, shaded from the 17th to
    the 83rd percentile, as Kopp and others drew tide-gauge projections. At 2100 the SSP2-4.5 line passes 1,124 mm, the

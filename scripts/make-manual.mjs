@@ -993,7 +993,7 @@ workflows.push({name:'How much faster does the sea rise at Manila than at Suriga
 // "We should also include our projections"): Chart's middle line and its range, from validation-lab's extract by
 // decade (pull request 6). Manila's gauge, medium confidence, with the land's own motion, as the second workflow chose;
 // here every scenario and decade it holds. At 2100 under SSP2-4.5 the line passes 1,124 mm, the second workflow's number.
-const DECADES='How does the projected rise at Manila grow, decade by decade, under each scenario?';
+const DECADES='How does Manila’s projected rise grow, decade by decade, in each scenario?';
 workflows.push({name:DECADES,steps:[
   ...steps.newWorkflow(),
   ...steps.name(DECADES),

@@ -23,6 +23,7 @@ the projected rise, measured from one surface. No seawall, drain, pump or connec
 | `scripts/registry_hospitals.py` | Makes both from PhilFacilities' API |
 | `scripts/make_grid_subsets.py` | Makes both from where they are published, reading only what is needed. Neither publisher lets a browser read its file in parts; both whole files can be downloaded instead and chosen in Fieldwork |
 | `docs/vertical-datums.svg` | The heights a flood question would need, and how they relate. Not to scale |
+| `docs/photos/palm-cove-tide-gauge.jpg` | A tide gauge on the jetty at Palm Cove, Queensland, 2018. Photo by Kerry Raymond, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Storm_tide_monitoring_equipment_on_the_jetty_at_Palm_Cove,_2018.jpg); not CC0, so kept apart in its own folder |
 
 ### The projections
 
@@ -54,7 +55,7 @@ a different number.
 
 ## Workflows
 
-The project file `fieldwork-project.json.gz` holds the workflows and a write-up of thirty-three notes, six diagrams among them, as it would be
+The project file `fieldwork-project.json.gz` holds the workflows and a write-up of thirty-four notes, six diagrams and a photo among them, as it would be
 submitted: the question and the datum diagram in the Introduction; sources and methods, with how to read the diagram
 and the two parts of the offset; the findings, from the gauges to the sea level projected at Manila and Surigao; and in
 the Discussion what the land's motion means, why a few centimetres are kept, why this is not a flood map, and the
@@ -63,14 +64,16 @@ checks made. Eight notes, each opening "In plain words", say what each height an
 
 A **story map** (Notes, *Draft as* Story map) is written whole, as the West Africa Ebola genomics example's is: a
 subtitle and an introduction that breaks the question into seven; five chapters (Manila and its gauges; how much the sea
-will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is rising); six Explore stops, each
-a note with a diagram from `docs/` (one question in seven workflows, heights on a low coast, one ruler at Manila's gauge, the hospitals near the
+will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is rising); seven Explore stops, each
+a note with a diagram or photo from `docs/` (one question in seven workflows, what a tide gauge is, heights on a low coast, one ruler at Manila's gauge, the hospitals near the
 line, how the 2100 level is built, what this does not say); a conclusion; about the data and methods; and the sources.
 `scripts/make_story_diagrams.py` draws the diagrams 400 px wide with no text under 16 px, the hospitals near the line
 from this repository's own files, and stops if it does not give the workflows' counts (6 of 75 below the level, 17
-within 0.45 m of it). The six Explore notes are in the write-up too. Everything in it was drafted on 2026-12-14 for
+within 0.45 m of it). The seven Explore notes are in the write-up too. Everything in it was drafted on 2026-12-14 for
 review. *Heights on a low coast* (added 2026-12-15) is the write-up's vertical-datum diagram, `docs/vertical-datums.svg`,
 drawn again at the story's width with the Introduction note's words; at 1200 px its labels would read at 5 to 6 px there.
+*What a tide gauge is* (added 2026-12-15) shows Kerry Raymond's photo of the gauge on the jetty at Palm Cove,
+Queensland: rotated upright, resized to 800 px wide and its EXIF, with a GPS position, removed.
 
 **How the story map is assembled.** The manual builds it as it builds the workflows: each chapter is marked on its step,
 in that step's Inspector under **In the story map**, as soon as the step has run. Then come the Explore notes, then the
@@ -83,9 +86,9 @@ parts.
 | 3 | Chapter 3, *Which hospitals the rise reaches*: mark the Map *Where the 2100 rise reaches the ground* | workflow 3, at its end |
 | 4 | Chapter 4, *Where Manila's ground is below the 2100 level*: mark the Map *Manila: ground below the 2100 level* | workflow 5, at its end |
 | 5 | Chapter 5, *How fast the sea is rising*: mark its Table, *Point table*, with the dates 1988 to 2014 | workflow 7 |
-| 6 | Add the six Explore notes in Notes, each with its diagram from `docs/` | workflow 7, after chapter 5 |
+| 6 | Add the seven Explore notes in Notes, each with its diagram or photo from `docs/` | workflow 7, after chapter 5 |
 | 7 | Open **Draft: Story map** and write the subtitle, introduction, conclusion, about the data and methods, and the sources | workflow 7 |
-| 8 | Add the six notes to Explore, in order | workflow 7, last |
+| 8 | Add the seven notes to Explore, in order | workflow 7, last |
 
 Workflows 4 and 6 are not chapters: the baseline check and Surigao are in the write-up, not the story.
 
@@ -241,6 +244,10 @@ workflows fetch it and run (the practitioner, 2026-12-12). The project file keep
 
 **Surigao's study area:** a box inside Surigao City's bounds in geoBoundaries' PHL ADM3 (gbOpen, 2020, CC BY 3.0
 IGO).
+
+**Photo of a tide gauge:** Kerry Raymond, *Storm tide monitoring equipment on the jetty at Palm Cove, 2018*,
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Storm_tide_monitoring_equipment_on_the_jetty_at_Palm_Cove,_2018.jpg),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rotated upright, resized and its metadata removed.
 
 **Study area, diagram, manual and scripts:** the Fieldwork project, [digital-twin-ph](https://github.com/digital-twin-ph).
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), no rights reserved, as in the rulesets example.

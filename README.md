@@ -83,10 +83,10 @@ parts.
 | Order | What you do | Where in the manual |
 | --- | --- | --- |
 | 1 | Chapter 1, *Manila and its tide gauges*: mark the Map *Hospitals and gauges* | workflow 1, after its inset |
-| 2 | Chapter 2, *How much the sea will rise*: mark its Table, *Point table* | workflow 2, at its end |
+| 2 | Chapter 2, *How much the sea will rise*: mark its Table, *Each hospital and the rise at its gauge* | workflow 2, at its end |
 | 3 | Chapter 3, *Which hospitals the rise reaches*: mark the Map *Where the 2100 rise reaches the ground* | workflow 3, at its end |
 | 4 | Chapter 4, *Where Manila's ground is below the 2100 level*: mark the Map *Manila: ground below the 2100 level* | workflow 5, at its end |
-| 5 | Chapter 5, *How fast the sea is rising*: mark its Table, *Point table*, with the dates 1988 to 2014 | workflow 7 |
+| 5 | Chapter 5, *How fast the sea is rising*: mark its Table, *Manila against Surigao, by the gauges and by AR6*, with the dates 1988 to 2014 | workflow 7 |
 | 6 | Add the seven Explore notes in Notes, each with its diagram or photo from `docs/` | workflow 7, after chapter 5 |
 | 7 | Open **Draft: Story map** and write the subtitle, introduction, conclusion, about the data and methods, and the sources | workflow 7 |
 | 8 | Add the seven notes to Explore, in order | workflow 7, last |

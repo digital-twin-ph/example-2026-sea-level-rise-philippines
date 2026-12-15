@@ -1,4 +1,4 @@
-"""THE STORY MAP'S FIVE DIAGRAMS, one for each Explore stop, written as SVG into docs/.
+"""THE STORY MAP'S SIX DIAGRAMS, one for each Explore stop, written as SVG into docs/.
 
 Drawn 400 px wide, the width of the story map's narrative column on a laptop, with no text smaller than 16 px, so each
 reads where it stands; View larger enlarges it. The hospitals near the line are drawn from this repository's own files:
@@ -227,9 +227,66 @@ def what_this_does_not_say():
                'Four cards. ' + ' '.join(f'{t}: {" ".join(s)}' for t, s in cards), body)
 
 
+def heights_on_a_coast():
+    """THE WRITE-UP'S VERTICAL-DATUM DIAGRAM (docs/vertical-datums.svg), drawn again at the story map's width (the
+    practitioner, 2026-12-15: "We also should include our diagram about tide gauges which are in the notes"). Drawn
+    1200 px wide, its labels would read at 5 to 6 px in the story's column; the surfaces and heights are the same."""
+    PURPLE, BROWN, GREY = '#5a2a8c', '#6b3d0c', '#555555'
+    body = text(20, 28, 'Heights on a low coast', 20, 700)
+    t, _ = lines(20, 54, ['What each height is measured from.', 'Not to scale: the gaps are stretched to be seen.'],
+                 16, fill=MUTED)
+    body += t
+    top = 80
+    # The surfaces, from the top: the sea projected for 2100, local mean sea, the geoid, the ellipsoid.
+    proj, msl, geoid, ell = top + 70, top + 150, top + 230, top + 330
+    # THE SHORE TO THE RIGHT of the labels: the seabed stays low under them, the ground rises past local sea at about x 310.
+    land = f'M20 {msl + 62} C 180 {msl + 62}, 260 {msl + 30}, 310 {msl - 5} C 335 {msl - 22}, 355 {msl - 40}, {W - 20} {msl - 75}'
+    body += f'<rect x="20" y="{msl}" width="300" height="{ell - msl}" fill="{PALE}"/>'
+    body += f'<path d="{land} L{W - 20} {ell} L20 {ell} Z" fill="#efe4d2"/>'
+    body += f'<path d="{land}" stroke="{BROWN}" stroke-width="4" fill="none"/>'
+    body += f'<line x1="20" y1="{proj}" x2="{W - 20}" y2="{proj}" stroke="{BLUE}" stroke-width="3" stroke-dasharray="14 6"/>'
+    body += f'<line x1="20" y1="{msl}" x2="{W - 20}" y2="{msl}" stroke="{BLUE}" stroke-width="3"/>'
+    body += f'<line x1="20" y1="{geoid}" x2="{W - 20}" y2="{geoid}" stroke="{PURPLE}" stroke-width="3" stroke-dasharray="3 5"/>'
+    body += f'<line x1="20" y1="{ell}" x2="{W - 20}" y2="{ell}" stroke="{GREY}" stroke-width="3" stroke-dasharray="12 7"/>'
+    # LABELS CLEAR OF THE GAUGE, which stands out at sea on the left.
+    lx = 84
+    body += text(lx, proj - 10, 'Sea projected for 2100', 16, 700, BLUE)
+    body += text(lx, msl - 10, 'Local mean sea, 1995–2014', 16, 700, BLUE)
+    body += text(lx, geoid + 24, 'Geoid: the sea under', 16, 700, PURPLE) + text(lx, geoid + 44, 'gravity alone', 16, 400, PURPLE)
+    body += text(lx, ell - 10, 'Ellipsoid (GNSS heights)', 16, 700, GREY)
+    # The tide gauge in the water, and the offset it gives: geoid up to local mean sea.
+    gx = 52
+    body += f'<rect x="{gx - 6}" y="{msl - 40}" width="12" height="{ell - msl}" fill="#b0b0b0" stroke="{INK}" stroke-width="1.5"/>'
+    body += f'<line x1="{gx + 22}" y1="{geoid - 4}" x2="{gx + 22}" y2="{msl + 4}" stroke="{INK}" stroke-width="2.5"/>'
+    body += text(gx + 30, (geoid + msl) / 2 + 6, 'offset', 16, 700)
+    body += text(gx - 12, msl - 48, 'Tide gauge', 16, 700)
+    # A place on land: H above the geoid, which terrain models give; above local sea, H less the offset.
+    px, py = 352, msl - 44
+    body += f'<circle cx="{px}" cy="{py}" r="6" fill="{BROWN}" stroke="{PAPER}" stroke-width="1.5"/>'
+    body += f'<line x1="{px + 18}" y1="{geoid - 4}" x2="{px + 18}" y2="{py + 4}" stroke="{BROWN}" stroke-width="2.5"/>'
+    body += text(px + 8, (geoid + py) / 2 + 30, 'H', 20, 700, BROWN, 'end')
+    body += text(px - 10, py - 14, 'A place', 16, 700, BROWN, 'end')
+    y = ell + 40
+    t, y = lines(20, y, ['A terrain model gives H, the ground above', 'the geoid: not above the sea.'], 16)
+    body += t
+    t, y = lines(20, y + 8, ['A projection is a rise above local mean sea,', 'which stands above the geoid by an offset:',
+                             'the sea surface from satellites, and the', 'gauge’s record for 1995–2014.'], 16)
+    body += t
+    t, y = lines(20, y + 8, ['Above local sea = H − the offset. This place', 'is above today’s sea and below the', 'projected one.'], 16, 600)
+    body += t
+    return svg(y + 16, 'Heights on a low coast',
+               'A cross-section of a low coast, not to scale. From the top: the sea projected for 2100; local mean sea '
+               'level over 1995 to 2014, the AR6 baseline; the geoid, where the sea would rest under gravity alone; and '
+               'the WGS84 ellipsoid, which satellite positioning measures from. A tide gauge stands in the water; the '
+               'offset from the geoid up to local mean sea is marked beside it. On land, a place on the ground has H, its '
+               'height above the geoid, which terrain models give. Its height above local sea is H less the offset. The '
+               'place is above today\'s sea and below the projected one.', body)
+
+
 def main():
     ground = ground_under_hospitals()
-    for name, drawn in [('story-seven-questions.svg', seven_questions()), ('story-one-ruler.svg', one_ruler()),
+    for name, drawn in [('story-seven-questions.svg', seven_questions()),
+                        ('story-heights-on-a-coast.svg', heights_on_a_coast()), ('story-one-ruler.svg', one_ruler()),
                         ('story-near-the-line.svg', near_the_line(ground)),
                         ('story-how-the-level-is-built.svg', how_the_level_is_built()),
                         ('story-what-this-does-not-say.svg', what_this_does_not_say())]:

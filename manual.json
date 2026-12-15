@@ -511,7 +511,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -3595,7 +3595,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -4303,7 +4303,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/psmsl-annual-philippine-gauges.zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/psmsl-annual-philippine-gauges.zip",
      "dialog": "Tabular data"
     },
     {
@@ -5585,7 +5585,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -7658,7 +7658,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -8656,7 +8656,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/psmsl-annual-philippine-gauges.zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/psmsl-annual-philippine-gauges.zip",
      "dialog": "Tabular data"
     },
     {
@@ -8737,7 +8737,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -9395,7 +9395,7 @@
     {
      "fill": "pub-text",
      "label": "About the data and methods · one or two paragraphs",
-     "value": "**How it was made.** Seven workflows, each built in Fieldwork by following this example’s manual from an empty canvas; the published project is the result of that run. Each step’s receipt states what it read and how it was set, and the steps that make a table from tables show the SQL each amounts to.\n\n**The heights.** The ground is DeltaDTM v1.1, bare ground in cells of about 30 m, above EGM2008. The average sea is DTU25MSS, the 1993–2012 mean sea surface above the ellipsoid, less EGM2008’s height there, plus the shift to 1995–2014 that each gauge’s PSMSL record gives. The rise is IPCC AR6’s Sea Level Projections, version 20210809, medium confidence: SSP2-4.5, 2100, the median, with vertical land motion. No national datum is used.\n\n**The hospitals.** The 75 hospitals in a box over coastal Manila, 120.93° to 121.05° E and 14.52° to 14.68° N, and the 4 in a box over Surigao, that the Department of Health’s National Health Facility Registry (September 2026) lists with a position from the National Housing Authority, read through PhilFacilities on 2026-12-12. Clinics, health centres and hospitals missing from the registry are not among them.\n\n**Checks.** The eight AR6 site numbers agree with PSMSL’s station pages in number, name and position. The count of hospitals below the line, 6 of 75, and the two rates of rise, 10.86 and 5.79 mm a year, were each checked in Python on the source files."
+     "value": "**How it was made.** Eight workflows, each built in Fieldwork by following this example’s manual from an empty canvas; the published project is the result of that run. Each step’s receipt states what it read and how it was set, and the steps that make a table from tables show the SQL each amounts to.\n\n**The heights.** The ground is DeltaDTM v1.1, bare ground in cells of about 30 m, above EGM2008. The average sea is DTU25MSS, the 1993–2012 mean sea surface above the ellipsoid, less EGM2008’s height there, plus the shift to 1995–2014 that each gauge’s PSMSL record gives. The rise is IPCC AR6’s Sea Level Projections, version 20210809, medium confidence: SSP2-4.5, 2100, the median, with vertical land motion. No national datum is used.\n\n**The hospitals.** The 75 hospitals in a box over coastal Manila, 120.93° to 121.05° E and 14.52° to 14.68° N, and the 4 in a box over Surigao, that the Department of Health’s National Health Facility Registry (September 2026) lists with a position from the National Housing Authority, read through PhilFacilities on 2026-12-12. Clinics, health centres and hospitals missing from the registry are not among them.\n\n**Checks.** The eight AR6 site numbers agree with PSMSL’s station pages in number, name and position. The count of hospitals below the line, 6 of 75, and the two rates of rise, 10.86 and 5.79 mm a year, were each checked in Python on the source files."
     },
     {
      "click": "[data-pub-save]",
@@ -9460,6 +9460,399 @@
     {
      "click": "[data-publication-back]",
      "label": "Back to Notes"
+    }
+   ]
+  },
+  {
+   "name": "How does the projected rise at Manila grow, decade by decade, under each scenario?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow",
+     "view": "workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "How does the projected rise at Manila grow, decade by decade, under each scenario?"
+    },
+    {
+     "note": "The second workflow read one projection: 2100, SSP2-4.5, the median. AR6 projects every decade to 2150, under five scenarios, each with its likely range. This workflow draws them together, as Kopp and others drew theirs for tide gauges: each scenario’s median as a line, shaded across its likely range, the 17th to the 83rd percentile."
+    },
+    {
+     "note": "The projections every decade, from the same published files."
+    },
+    {
+     "add": "table_input",
+     "as": "decades"
+    },
+    {
+     "select": "decades"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "click": "#table-tab-remote",
+     "label": "From an address",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-url",
+     "label": "URL of a CSV, Stata file or zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges-by-decade.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-fetch",
+     "label": "Fetch",
+     "dialog": "Tabular data"
+    },
+    {
+     "source": {
+      "site": "Zenodo, IPCC AR6 Sea Level Projections",
+      "from": "https://doi.org/10.5281/zenodo.5914709",
+      "how": "The same published files, every decade from 2020 to 2150: the eight gauges, five scenarios at medium confidence and three at low, taken from them, values unchanged, by validation-lab’s scripts/extract_ar6_philippines.py; an extract of your own is chosen under Your file in Tabular data."
+     }
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "long",
+     "shown": "Long",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-value",
+     "label": "Value column",
+     "value": "value_mm",
+     "dialog": "Tabular data"
+    },
+    {
+     "tick": "table-keys",
+     "label": "Key columns",
+     "values": [
+      "site_id",
+      "scenario",
+      "basis",
+      "family",
+      "year",
+      "quantile"
+     ],
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-unit",
+     "label": "Unit of the value",
+     "value": "millimetre",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-save",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "AR6 projections at the gauges, every decade"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "click": "#describe-source",
+     "label": "Describe source…",
+     "opens": "Describe source"
+    },
+    {
+     "fill": "source-source",
+     "label": "Who published it",
+     "value": "IPCC AR6 Sea Level Projections",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-address",
+     "label": "DOI or web address",
+     "value": "10.5281/zenodo.5914709",
+     "dialog": "Describe source"
+    },
+    {
+     "fill": "source-licence",
+     "label": "Licence",
+     "value": "CC-BY-4.0",
+     "dialog": "Describe source"
+    },
+    {
+     "click": "#source-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Describe source"
+    },
+    {
+     "note": "Declare what they are, with the same published ruleset as the projections for 2050 and 2100."
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "decadeExtract"
+    },
+    {
+     "select": "decadeExtract"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "urn:fieldwork:ruleset:extract-contract@1.1.0",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "decades",
+      "to": "decadeExtract",
+      "port": "projections"
+     }
+    },
+    {
+     "select": "decadeExtract"
+    },
+    {
+     "fill": "ruleset-label",
+     "label": "Label",
+     "value": "What the projections are"
+    },
+    {
+     "click": "[data-label-form=\"ruleset-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "note": "Narrow them to Manila’s gauge, the rise with the land’s own motion, and medium confidence. Low confidence adds ice-sheet processes AR6 could not rule out, for three scenarios only; it is kept in the file, not drawn here."
+    },
+    {
+     "add": "select_rows",
+     "as": "manilaDecades"
+    },
+    {
+     "connect": {
+      "from": "decadeExtract",
+      "to": "manilaDecades",
+      "port": "records"
+     }
+    },
+    {
+     "select": "manilaDecades"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "site_id",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"145\"])",
+     "label": "145",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Only Manila, South Harbor"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "select_rows",
+     "as": "withLand"
+    },
+    {
+     "connect": {
+      "from": "manilaDecades",
+      "to": "withLand",
+      "port": "records"
+     }
+    },
+    {
+     "select": "withLand"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "family",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"with_vlm\"])",
+     "label": "with_vlm",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Only the rise with the land’s own motion"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "select_rows",
+     "as": "medium"
+    },
+    {
+     "connect": {
+      "from": "withLand",
+      "to": "medium",
+      "port": "records"
+     }
+    },
+    {
+     "select": "medium"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "basis",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"medium\"])",
+     "label": "medium",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Only medium confidence"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "note": "Draw the rows as Chart’s Middle line and its range. It fills the rest from the table: the years along the bottom, the 0.17, 0.5 and 0.83 quantiles as the low, middle and high, a colour for each scenario."
+    },
+    {
+     "add": "chart_output",
+     "as": "decadesChart"
+    },
+    {
+     "connect": {
+      "from": "medium",
+      "to": "decadesChart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "decadesChart"
+    },
+    {
+     "run": true
+    },
+    {
+     "select": "decadesChart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-figure",
+     "label": "Draw",
+     "value": "band",
+     "shown": "Middle line and its range",
+     "dialog": "Chart"
+    },
+    {
+     "see": "a line for each of the five scenarios, shaded across its likely range",
+     "appears": "#chart-config-preview path[aria-roledescription=\"area mark\"]"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Projected rise at Manila, South Harbor, every decade to 2150",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-x-axis",
+     "label": "Horizontal axis label",
+     "value": "Year",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-y-axis",
+     "label": "Vertical axis label",
+     "value": "Rise above the 1995–2014 average, mm",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "IPCC AR6 Sea Level Projections (Garner et al. 2021; Fox-Kemper et al. 2021), Manila (PSMSL 145), medium confidence, with vertical land motion. Lines: medians; shading: 17th to 83rd percentiles.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "run": true
+    },
+    {
+     "click": "[data-view=\"results\"]",
+     "label": "Results"
+    },
+    {
+     "see": "the five scenarios’ lines drawn in Results, each shaded across its likely range",
+     "appears": "#vega-chart path[aria-roledescription=\"area mark\"]"
+    },
+    {
+     "note": "At 2100 the SSP2-4.5 line passes 1,124 mm, the second workflow’s number; by 2150 the scenarios are further apart than they are in 2100."
     }
    ]
   }

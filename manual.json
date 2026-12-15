@@ -508,7 +508,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -3589,7 +3589,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -4294,7 +4294,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/psmsl-annual-philippine-gauges.zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/psmsl-annual-philippine-gauges.zip",
      "dialog": "Tabular data"
     },
     {
@@ -5576,7 +5576,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -7646,7 +7646,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -8644,7 +8644,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/psmsl-annual-philippine-gauges.zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/psmsl-annual-philippine-gauges.zip",
      "dialog": "Tabular data"
     },
     {
@@ -8725,7 +8725,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/f6c847d1fd8fbed086b449d76e0cb5db09faf521/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/870dad0621f45b1f58af9c2ccfb114f6f6433ad4/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -9093,7 +9093,45 @@
     {
      "fill": "note-text",
      "label": "The note",
-     "value": "**2. One ruler at Manila’s gauge.**\n\n“Above sea level” sounds simple, but heights are measured from different surfaces. Read the ruler from the bottom up. The geoid is where the sea would rest under gravity alone; DeltaDTM measures the ground from it. The average sea of 1993–2012 stands 0.93 m above it at the gauge. The gauge’s own record lifts that by 29 mm to the average of 1995–2014, the baseline AR6 measures from. AR6’s median rise adds 1.12 m, to 2.08 m.\n\nThe lowest hospital’s ground, 1.60 m, is below the 2100 line, and above today’s average sea."
+     "value": "**2. Heights on a low coast.**\n\nA projected rise is a change in the sea’s level at a tide gauge. Saying which ground it would reach needs the height of the ground and the height of the local sea measured from the same surface, and open terrain models measure from a geoid, not from the local sea."
+    },
+    {
+     "choose": "note-function",
+     "label": "Function",
+     "value": "method"
+    },
+    {
+     "click": "[data-note-tab=\"image\"]",
+     "label": "Image"
+    },
+    {
+     "file": "note-image-file",
+     "label": "Picture: PNG, JPEG, WebP or SVG",
+     "path": "docs/story-heights-on-a-coast.svg"
+    },
+    {
+     "fill": "note-image-alt",
+     "label": "Alt text: what the picture shows",
+     "value": "A cross-section of a low coast, not to scale. From the top: the sea projected for 2100; local mean sea level over 1995 to 2014, the AR6 baseline; the geoid, where the sea would rest under gravity alone; and the WGS84 ellipsoid. A tide gauge stands in the water, the offset from the geoid up to local mean sea beside it. A place on land has H, its height above the geoid, which terrain models give; its height above local sea is H less the offset. The place is above today’s sea and below the projected one."
+    },
+    {
+     "fill": "note-image-caption",
+     "label": "Caption: what a reader is to take from it",
+     "value": "Heights and the surfaces they are measured from. A terrain model gives H above the geoid; a projection is a rise above local mean sea level; comparing them needs the offset between the two. Not to scale."
+    },
+    {
+     "click": "#note-save",
+     "label": "Add note"
+    },
+    {
+     "click": ".notes-part [data-add-note=\"Methods\"]",
+     "view": "notes",
+     "label": "note"
+    },
+    {
+     "fill": "note-text",
+     "label": "The note",
+     "value": "**3. One ruler at Manila’s gauge.**\n\n“Above sea level” sounds simple, but heights are measured from different surfaces. Read the ruler from the bottom up. The geoid is where the sea would rest under gravity alone; DeltaDTM measures the ground from it. The average sea of 1993–2012 stands 0.93 m above it at the gauge. The gauge’s own record lifts that by 29 mm to the average of 1995–2014, the baseline AR6 measures from. AR6’s median rise adds 1.12 m, to 2.08 m.\n\nThe lowest hospital’s ground, 1.60 m, is below the 2100 line, and above today’s average sea."
     },
     {
      "choose": "note-function",
@@ -9131,7 +9169,7 @@
     {
      "fill": "note-text",
      "label": "The note",
-     "value": "**3. The hospitals near the line.**\n\nEach dot is one of Manila’s hospitals, placed by how far its ground stands above or below the 2100 level. Six are below it. The shaded band is DeltaDTM’s typical error, 0.45 m either side of the line: 17 hospitals fall inside it, and the data cannot say which side of the line they are truly on.\n\nMost hospitals are far from the line: 51 stand more than a metre above it, up to 27.9 m. The question that matters is about the few near it, and for those the ground should be surveyed, not read from a satellite."
+     "value": "**4. The hospitals near the line.**\n\nEach dot is one of Manila’s hospitals, placed by how far its ground stands above or below the 2100 level. Six are below it. The shaded band is DeltaDTM’s typical error, 0.45 m either side of the line: 17 hospitals fall inside it, and the data cannot say which side of the line they are truly on.\n\nMost hospitals are far from the line: 51 stand more than a metre above it, up to 27.9 m. The question that matters is about the few near it, and for those the ground should be surveyed, not read from a satellite."
     },
     {
      "choose": "note-function",
@@ -9169,7 +9207,7 @@
     {
      "fill": "note-text",
      "label": "The note",
-     "value": "**4. Under the hood: how the 2100 level is built.**\n\nNo height in this story is typed in. Two Sample raster steps read the average sea and the geoid at the gauge. An Apply ruleset step then computes, rule by rule, the sea above the geoid, the shift to the AR6 baseline, and the level for 2100, each rule reading what the one before it gave; its SQL shows the same arithmetic as a query. Contour lines and Clip raster draw the ground below the level.\n\nOpen the fifth workflow and select any step to see what it read, what it gave, and its receipt."
+     "value": "**5. Under the hood: how the 2100 level is built.**\n\nNo height in this story is typed in. Two Sample raster steps read the average sea and the geoid at the gauge. An Apply ruleset step then computes, rule by rule, the sea above the geoid, the shift to the AR6 baseline, and the level for 2100, each rule reading what the one before it gave; its SQL shows the same arithmetic as a query. Contour lines and Clip raster draw the ground below the level.\n\nOpen the fifth workflow and select any step to see what it read, what it gave, and its receipt."
     },
     {
      "choose": "note-function",
@@ -9207,7 +9245,7 @@
     {
      "fill": "note-text",
      "label": "The note",
-     "value": "**5. What this does not say.**\n\nFour limits to keep in mind whenever a sea-level projection is read for a place. It is not a flood map: no tide, surge, drain, pump or seawall is counted. One gauge stands for the whole city, up to 12 km away. The ground is known to about 0.45 m, and 17 hospitals stand within that of the line. And AR6 takes the land’s sinking as steady, while the gauges show Manila sinking faster.\n\nNo hospital is said here to lie below a projected sea level. The six are where to look first."
+     "value": "**6. What this does not say.**\n\nFour limits to keep in mind whenever a sea-level projection is read for a place. It is not a flood map: no tide, surge, drain, pump or seawall is counted. One gauge stands for the whole city, up to 12 km away. The ground is known to about 0.45 m, and 17 hospitals stand within that of the line. And AR6 takes the land’s sinking as steady, while the gauges show Manila sinking faster.\n\nNo hospital is said here to lie below a projected sea level. The six are where to look first."
     },
     {
      "choose": "note-function",
@@ -9265,7 +9303,7 @@
     {
      "fill": "pub-text",
      "label": "Introduction · one paragraph",
-     "value": "Manila’s shore on Manila Bay is low, built over, and sinking. In a box over coastal Manila, the Department of Health’s registry lists 75 hospitals, all within 12 km of the Manila tide gauge. IPCC AR6 projects how much higher the sea will stand at that gauge by 2100. The question a planner asks next is plain: **which of those hospitals stand on ground lower than that?**\n\nIt cannot be answered in one step. A projection is a rise at a gauge, measured from the average sea of 1995–2014. A terrain model gives the ground’s height above the geoid, a surface of equal gravity. Neither says the other’s height. Before a rise can be set against the ground, four heights have to be put on one ruler: the ground, the geoid it is measured from, the average sea, and the rise.\n\n**Breaking the question into seven.** Each is one workflow, built from the same files:\n\n1. **Which gauge’s projection applies to each hospital, and how far away is it?**\n2. **How much is the sea projected to rise at that gauge by 2100?**\n3. **Which hospitals stand on ground below the sea level projected for 2100?**\n4. **What does each gauge’s own record say about the baseline AR6 measures from?**\n5. **Where is Manila’s ground below the 2100 level?**\n6. **Where is Surigao’s, at a second gauge, for comparison?**\n7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?**\n\nRead through the seven chapters, then go on to Explore for what lies behind them: the ruler, the hospitals near the line, how the level is built, and what this does not say."
+     "value": "Manila’s shore on Manila Bay is low, built over, and sinking. In a box over coastal Manila, the Department of Health’s registry lists 75 hospitals, all within 12 km of the Manila tide gauge. IPCC AR6 projects how much higher the sea will stand at that gauge by 2100. The question a planner asks next is plain: **which of those hospitals stand on ground lower than that?**\n\nIt cannot be answered in one step. A projection is a rise at a gauge, measured from the average sea of 1995–2014. A terrain model gives the ground’s height above the geoid, a surface of equal gravity. Neither says the other’s height. Before a rise can be set against the ground, four heights have to be put on one ruler: the ground, the geoid it is measured from, the average sea, and the rise.\n\n**Breaking the question into seven.** Each is one workflow, built from the same files:\n\n1. **Which gauge’s projection applies to each hospital, and how far away is it?**\n2. **How much is the sea projected to rise at that gauge by 2100?**\n3. **Which hospitals stand on ground below the sea level projected for 2100?**\n4. **What does each gauge’s own record say about the baseline AR6 measures from?**\n5. **Where is Manila’s ground below the 2100 level?**\n6. **Where is Surigao’s, at a second gauge, for comparison?**\n7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?**\n\nRead through the seven chapters, then go on to Explore for what lies behind them: the heights a coast is measured from, the ruler, the hospitals near the line, how the level is built, and what this does not say."
     },
     {
      "click": "[data-pub-save]",
@@ -9321,25 +9359,30 @@
     {
      "choose": "story-explore-add",
      "label": "Add a note to Explore",
-     "option": "**2. One ruler at Manila’s gauge.**"
+     "option": "**2. Heights on a low coast.**"
     },
     {
      "choose": "story-explore-add",
      "label": "Add a note to Explore",
-     "option": "**3. The hospitals near the line.**"
+     "option": "**3. One ruler at Manila’s gauge.**"
     },
     {
      "choose": "story-explore-add",
      "label": "Add a note to Explore",
-     "option": "**4. Under the hood: how the 2100 level is built.**"
+     "option": "**4. The hospitals near the line.**"
     },
     {
      "choose": "story-explore-add",
      "label": "Add a note to Explore",
-     "option": "**5. What this does not say.**"
+     "option": "**5. Under the hood: how the 2100 level is built.**"
     },
     {
-     "see": "the story map whole: its subtitle, introduction, seven chapters, Explore with five notes and their diagrams, the conclusion and the sources",
+     "choose": "story-explore-add",
+     "label": "Add a note to Explore",
+     "option": "**6. What this does not say.**"
+    },
+    {
+     "see": "the story map whole: its subtitle, introduction, seven chapters, Explore with six notes and their diagrams, the conclusion and the sources",
      "within": "#publication-view",
      "check": "What this does not say"
     },

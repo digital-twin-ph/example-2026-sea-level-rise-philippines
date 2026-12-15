@@ -63,13 +63,14 @@ checks made. Eight notes, each opening "In plain words", say what each height an
 
 A **story map** (Notes, *Draft as* Story map) is written whole, as the West Africa Ebola genomics example's is: a
 subtitle and an introduction that breaks the question into seven; five chapters (Manila and its gauges; how much the sea
-will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is rising); five Explore stops, each
-a note with a diagram from `docs/` (one question in seven workflows, one ruler at Manila's gauge, the hospitals near the
+will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is rising); six Explore stops, each
+a note with a diagram from `docs/` (one question in seven workflows, heights on a low coast, one ruler at Manila's gauge, the hospitals near the
 line, how the 2100 level is built, what this does not say); a conclusion; about the data and methods; and the sources.
 `scripts/make_story_diagrams.py` draws the diagrams 400 px wide with no text under 16 px, the hospitals near the line
 from this repository's own files, and stops if it does not give the workflows' counts (6 of 75 below the level, 17
-within 0.45 m of it). The five Explore notes are in the write-up too. Everything in it was drafted on 2026-12-14 for
-review.
+within 0.45 m of it). The six Explore notes are in the write-up too. Everything in it was drafted on 2026-12-14 for
+review. *Heights on a low coast* (added 2026-12-15) is the write-up's vertical-datum diagram, `docs/vertical-datums.svg`,
+drawn again at the story's width with the Introduction note's words; at 1200 px its labels would read at 5 to 6 px there.
 
 1. **Which tide gauge's projection applies to each facility, and how far is it?** **Measure distance** finds each
    Manila hospital's nearest gauge; all eight have projections. All 75 are nearest Manila's, at 1.3 to 12.0 km.

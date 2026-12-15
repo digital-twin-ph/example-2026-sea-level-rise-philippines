@@ -54,16 +54,22 @@ a different number.
 
 ## Workflows
 
-The project file `fieldwork-project.json.gz` holds the workflows and a write-up of twenty-eight notes, the diagram among them, as it would be
+The project file `fieldwork-project.json.gz` holds the workflows and a write-up of thirty-three notes, six diagrams among them, as it would be
 submitted: the question and the datum diagram in the Introduction; sources and methods, with how to read the diagram
 and the two parts of the offset; the findings, from the gauges to the sea level projected at Manila and Surigao; and in
 the Discussion what the land's motion means, why a few centimetres are kept, why this is not a flood map, and the
 checks made. Eight notes, each opening "In plain words", say what each height and source is for a reader new to them (drafted 2026-12-12, for review). Fourteen works are cited.
 `manual.json` builds all of it from an empty canvas.
 
-A **story map** (Notes, *Draft as* Story map) walks through five of the figures: Manila and its gauges; how much the
-sea will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is
-rising. Its notes were drafted on 2026-12-14 for review.
+A **story map** (Notes, *Draft as* Story map) is written whole, as the West Africa Ebola genomics example's is: a
+subtitle and an introduction that breaks the question into seven; five chapters (Manila and its gauges; how much the sea
+will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is rising); five Explore stops, each
+a note with a diagram from `docs/` (one question in seven workflows, one ruler at Manila's gauge, the hospitals near the
+line, how the 2100 level is built, what this does not say); a conclusion; about the data and methods; and the sources.
+`scripts/make_story_diagrams.py` draws the diagrams 400 px wide with no text under 16 px, the hospitals near the line
+from this repository's own files, and stops if it does not give the workflows' counts (6 of 75 below the level, 17
+within 0.45 m of it). The five Explore notes are in the write-up too. Everything in it was drafted on 2026-12-14 for
+review.
 
 1. **Which tide gauge's projection applies to each facility, and how far is it?** **Measure distance** finds each
    Manila hospital's nearest gauge; all eight have projections. All 75 are nearest Manila's, at 1.3 to 12.0 km.

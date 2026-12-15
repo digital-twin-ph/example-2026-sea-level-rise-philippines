@@ -1,0 +1,241 @@
+"""THE STORY MAP'S FIVE DIAGRAMS, one for each Explore stop, written as SVG into docs/.
+
+Drawn 400 px wide, the width of the story map's narrative column on a laptop, with no text smaller than 16 px, so each
+reads where it stands; View larger enlarges it. The hospitals near the line are drawn from this repository's own files:
+each hospital's ground is DeltaDTM's cell containing it, as Sample raster reads it, set against the 2100 level the fifth
+workflow computes at Manila's gauge. The script stops if it does not reproduce the counts the workflows give.
+
+    python3 scripts/make_story_diagrams.py
+"""
+import csv
+import math
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+import rasterio
+
+REPO = Path(__file__).resolve().parent.parent
+DOCS = REPO / 'docs'
+
+# THE 2100 LEVEL AT MANILA'S GAUGE, as the fifth workflow computes it: DTU25MSS less EGM2008 at the gauge, the shift from
+# 1993-2012 to 1995-2014 the gauge's own record gives, and AR6's median rise (SSP2-4.5, with vertical land motion).
+MSS_M, EGM_M, SHIFT_M, RISE_M = 43.93684, 43.00922, 0.02935, 1.124
+SEA_M = MSS_M - EGM_M
+LEVEL_M = SEA_M + SHIFT_M + RISE_M
+ERROR_M = 0.45  # DeltaDTM's mean absolute error against airborne laser surveys
+
+W = 400
+INK, MUTED, BLUE, PALE, LINE, PAPER = '#1a1a1a', '#4a4a4a', '#0b4f8a', '#dbe8f5', '#8a8a8a', '#ffffff'
+FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+
+
+def text(x, y, words, size=16, weight=400, fill=INK, anchor='start'):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
+            f'text-anchor="{anchor}">{escape(words)}</text>')
+
+
+def lines(x, y, rows, size=16, weight=400, fill=INK, step=None, anchor='start'):
+    step = step or round(size * 1.35)
+    return ''.join(text(x, y + i * step, r, size, weight, fill, anchor) for i, r in enumerate(rows)), y + len(rows) * step
+
+
+def svg(height, title, desc, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" height="{height}" '
+            f'role="img" aria-labelledby="t d" font-family="{FONT}">'
+            f'<title id="t">{escape(title)}</title><desc id="d">{escape(desc)}</desc>'
+            f'<rect width="{W}" height="{height}" fill="{PAPER}"/>{body}</svg>\n')
+
+
+def ground_under_hospitals():
+    """Each Manila hospital's ground, the DeltaDTM cell containing it."""
+    with open(REPO / 'data/non-commercial/hospitals-doh-registry-manila.csv', newline='', encoding='utf-8') as f:
+        hospitals = list(csv.DictReader(f))
+    with rasterio.open(REPO / 'data/deltadtm-manila.tif') as grid:
+        band = grid.read(1)
+        ground = []
+        for h in hospitals:
+            row, col = grid.index(float(h['longitude']), float(h['latitude']))
+            ground.append(float(band[row, col]))
+    return ground
+
+
+def seven_questions():
+    asks = [
+        ('Which gauge’s projection applies', 'to each hospital, and how far?', 'All 75: Manila’s, 1.3 to 12.0 km'),
+        ('How much will the sea rise', 'at that gauge by 2100?', '1,124 mm, 520 mm of it the land'),
+        ('Which hospitals stand on ground', 'below the 2100 sea level?', '6 of 75; 17 too close to call'),
+        ('What do the gauges’ own records', 'say about the AR6 baseline?', '29 mm at Manila, 8 at Surigao'),
+        ('Where is Manila’s ground', 'below the 2100 level?', 'Level 2.08 m above the geoid'),
+        ('Where is Surigao’s ground', 'below its 2100 level?', 'Level 1.74 m; its 4 stand higher'),
+        ('How much faster does the sea rise', 'at Manila than at Surigao?', 'Gauges 10.86 mm a year; AR6 5.79'),
+    ]
+    body, y = '', 28
+    body += text(20, y, 'One question, seven workflows', 20, 700); y += 30
+    t, y = lines(20, y, ['Read from the same files: AR6’s projections,', 'PSMSL’s gauge records, the registry’s',
+                          'hospitals, and three height grids.'], 16, fill=MUTED)
+    body += t; y += 8
+    for i, (a, b, said) in enumerate(asks, 1):
+        body += f'<rect x="16" y="{y}" width="{W - 32}" height="96" rx="6" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>'
+        body += f'<circle cx="40" cy="{y + 26}" r="14" fill="{BLUE}"/>' + text(40, y + 32, str(i), 16, 700, PAPER, 'middle')
+        body += text(64, y + 26, a, 16, 600) + text(64, y + 48, b, 16, 600)
+        body += text(64, y + 78, said, 16, 400, BLUE)
+        y += 106
+    return svg(y + 10, 'One question, seven workflows',
+               'Seven numbered questions, each answered by one workflow from the same files. ' +
+               ' '.join(f'{i}. {a} {b} {said}.' for i, (a, b, said) in enumerate(asks, 1)), body)
+
+
+def one_ruler():
+    top, bottom = 90, 560
+    scale = (bottom - top) / 2.4  # metres 0 to 2.4 above the geoid
+    at = lambda m: bottom - m * scale
+    body = text(20, 28, 'One ruler at Manila’s gauge', 20, 700)
+    t, _ = lines(20, 54, ['Heights above the geoid, in metres'], 16, fill=MUTED)
+    body += t
+    x = 70
+    body += f'<line x1="{x}" y1="{at(0)}" x2="{x}" y2="{at(2.4)}" stroke="{INK}" stroke-width="2"/>'
+    for m in (0, 0.5, 1.0, 1.5, 2.0):
+        body += f'<line x1="{x - 8}" y1="{at(m):.1f}" x2="{x}" y2="{at(m):.1f}" stroke="{INK}" stroke-width="2"/>'
+        body += text(x - 14, at(m) + 6, f'{m:.1f}', 16, 400, INK, 'end')
+    # The rise, as a band from the baseline to the 2100 level.
+    base, level = SEA_M + SHIFT_M, LEVEL_M
+    body += f'<rect x="{x + 2}" y="{at(level):.1f}" width="{W - x - 22}" height="{at(base) - at(level):.1f}" fill="{PALE}"/>'
+    marks = [
+        (0.0, 'The geoid: where the sea', 'would rest under gravity alone', INK),
+        (SEA_M, f'Average sea, 1993–2012: {SEA_M:.2f}', 'DTU25MSS less EGM2008', INK),
+        (base, f'AR6 baseline, 1995–2014: {base:.2f}', f'+{SHIFT_M * 1000:.0f} mm, from the gauge’s record', INK),
+        (level, f'Sea projected for 2100: {level:.2f}', f'+{RISE_M:.2f} m, AR6’s median rise', BLUE),
+    ]
+    for m, a, b, colour in marks:
+        y = at(m)
+        body += f'<line x1="{x}" y1="{y:.1f}" x2="{W - 20}" y2="{y:.1f}" stroke="{colour}" stroke-width="2.5"/>'
+        # Labels above their line, except the baselines, which sit close together, one above and one below.
+        dy = -32 if m != SEA_M else 22
+        body += text(x + 12, y + dy, a, 16, 600, colour) + text(x + 12, y + dy + 20, b, 16, 400, MUTED)
+    lowest = 1.597
+    y = at(lowest)
+    body += f'<circle cx="{W - 44}" cy="{y:.1f}" r="7" fill="{INK}"/>'
+    body += text(W - 56, y + 6, f'Lowest hospital’s ground: {lowest:.2f}', 16, 600, INK, 'end')
+    foot, _ = lines(20, bottom + 40, ['A height compares with another only once both', 'are measured from the same surface.'],
+                    16, fill=MUTED)
+    return svg(bottom + 88, 'One ruler at Manila’s gauge',
+               f'A vertical ruler of heights above the geoid at Manila’s gauge, in metres: the geoid at 0; the average sea of '
+               f'1993–2012 at {SEA_M:.2f}; the AR6 baseline of 1995–2014 at {base:.2f}, {SHIFT_M * 1000:.0f} mm higher, from '
+               f'the gauge’s record; and the sea projected for 2100 at {level:.2f}, the median rise of {RISE_M:.2f} m above '
+               f'the baseline, shaded. The lowest hospital’s ground, {lowest:.2f}, is below the 2100 line.', body + foot)
+
+
+def near_the_line(ground):
+    margins = sorted(g - LEVEL_M for g in ground)
+    below = sum(1 for m in margins if m < 0)
+    close = sum(1 for m in margins if abs(m) <= ERROR_M)
+    assert (len(margins), below, close) == (75, 6, 17), (len(margins), below, close)
+    shown = [m for m in margins if m <= 1.0]
+    beyond = len(margins) - len(shown)
+    lo, hi = -0.6, 1.0
+    left, right = 40, W - 24
+    at = lambda m: left + (m - lo) / (hi - lo) * (right - left)
+    top = 150
+    body = text(20, 28, 'The hospitals near the line', 20, 700)
+    t, _ = lines(20, 56, [f'Ground less the 2100 level at Manila, in', f'metres: {below} below it, and {close} within the',
+                          f'ground’s typical error, {ERROR_M} m, of it.'], 16, fill=MUTED)
+    body += t
+    band_h = 26 + 15 * 13
+    body += f'<rect x="{at(-ERROR_M):.1f}" y="{top - 10}" width="{at(ERROR_M) - at(-ERROR_M):.1f}" height="{band_h}" fill="{PALE}"/>'
+    body += f'<line x1="{at(0):.1f}" y1="{top - 10}" x2="{at(0):.1f}" y2="{top + band_h - 10}" stroke="{BLUE}" stroke-width="2.5"/>'
+    # Each hospital a dot, stacked where they crowd, in bins of 0.1 m that stop at the line, so a dot below it is drawn
+    # left of it and one above it right of it.
+    stacks = {}
+    for m in shown:
+        b = math.floor(m / 0.1)
+        n = stacks.get(b, 0)
+        stacks[b] = n + 1
+        cx, cy = at(b * 0.1 + 0.05), top + band_h - 24 - n * 15
+        body += (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6.5" fill="{BLUE if m < 0 else PAPER}" '
+                 f'stroke="{BLUE if m < 0 else INK}" stroke-width="1.8"/>')
+    axis = top + band_h
+    body += f'<line x1="{left}" y1="{axis}" x2="{right}" y2="{axis}" stroke="{INK}" stroke-width="2"/>'
+    for m in (-0.5, 0, 0.5, 1.0):
+        body += f'<line x1="{at(m):.1f}" y1="{axis}" x2="{at(m):.1f}" y2="{axis + 8}" stroke="{INK}" stroke-width="2"/>'
+        body += text(at(m), axis + 28, f'{m:+.1f}' if m else '0', 16, 400, INK, 'middle')
+    key = axis + 64
+    body += f'<circle cx="32" cy="{key - 5}" r="6.5" fill="{BLUE}" stroke="{BLUE}" stroke-width="1.8"/>'
+    body += text(46, key, 'Ground below the 2100 level', 16)
+    body += f'<circle cx="32" cy="{key + 21}" r="6.5" fill="{PAPER}" stroke="{INK}" stroke-width="1.8"/>'
+    body += text(46, key + 26, 'Ground above it', 16)
+    body += f'<rect x="25" y="{key + 38}" width="14" height="14" fill="{PALE}"/>'
+    body += text(46, key + 52, f'Within {ERROR_M} m of the line', 16)
+    foot, end = lines(20, key + 90, [f'{beyond} more stand higher, up to {max(margins):.1f} m above', 'the level, and are not drawn.'],
+                      16, fill=MUTED)
+    return svg(end + 6, 'The hospitals near the line',
+               f'A dot plot of Manila’s 75 hospitals by their ground less the 2100 level, from -0.6 to +1.0 m. {below} dots '
+               f'are below zero, filled. A band from -{ERROR_M} to +{ERROR_M} m, DeltaDTM’s typical error, holds {close} '
+               f'hospitals. {beyond} more stand higher than +1.0 m and are not drawn.', body + foot)
+
+
+def how_the_level_is_built():
+    steps = [
+        ('Sample raster', ['DTU25MSS at the gauge, the average', 'sea of 1993–2012'], f'{MSS_M:.3f} m above the ellipsoid'),
+        ('Sample raster', ['EGM2008 at the gauge, the geoid'], f'{EGM_M:.3f} m above the ellipsoid'),
+        ('Apply ruleset', ['Rules the step writes, each', 'computing from the one before'],
+         f'{MSS_M:.3f} − {EGM_M:.3f} = {SEA_M:.3f} m'),
+        ('', ['+ the shift to 1995–2014, from the', 'gauge’s record (fourth workflow)'], f'+ {SHIFT_M:.3f} = {SEA_M + SHIFT_M:.3f} m'),
+        ('', ['+ AR6’s median rise for 2100,', 'SSP2-4.5, with the land’s motion'], f'+ {RISE_M:.3f} = {LEVEL_M:.3f} m'),
+        ('Contour lines, Clip raster', ['The ground below the level,', 'drawn over DeltaDTM'], '21,763 cells at Manila'),
+    ]
+    body = text(20, 28, 'How the 2100 level is built', 20, 700)
+    t, y = lines(20, 54, ['At Manila’s gauge, step by step. Each step', 'can be opened in the fifth workflow.'], 16, fill=MUTED)
+    body += t + ''
+    y += 6
+    for widget, said, value in steps:
+        h = 34 + 21 * len(said) + 26 + (0 if not widget else 22)
+        body += f'<rect x="16" y="{y}" width="{W - 32}" height="{h}" rx="6" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>'
+        yy = y + 26
+        if widget:
+            body += text(30, yy, widget, 16, 700, BLUE)
+            yy += 22
+        t, yy = lines(30, yy, said, 16, step=21)
+        body += t + text(30, yy + 10, value, 16, 600)
+        y += h
+        if widget != steps[-1][0]:
+            body += f'<path d="M {W / 2} {y + 2} l 0 12 m -6 -6 l 6 6 l 6 -6" stroke="{INK}" stroke-width="2" fill="none"/>'
+        y += 18
+    return svg(y + 4, 'How the 2100 level is built',
+               'Six boxes from top to bottom. Sample raster reads DTU25MSS at the gauge, ' + f'{MSS_M:.3f} m, and EGM2008, '
+               f'{EGM_M:.3f} m, above the ellipsoid. Apply ruleset takes one from the other, {SEA_M:.3f} m, adds the shift to '
+               f'1995–2014 from the gauge’s record, {SHIFT_M:.3f} m, and AR6’s median rise, {RISE_M:.3f} m, giving '
+               f'{LEVEL_M:.3f} m. Contour lines and Clip raster draw the ground below it.', body)
+
+
+def what_this_does_not_say():
+    cards = [
+        ('Not a flood map', ['Two numbers at each hospital. No tide,', 'surge, drain, pump or seawall is in it.']),
+        ('One gauge for the whole city', ['Every hospital takes Manila’s gauge’s', 'projection, up to 12 km away.']),
+        ('The ground is known to ±0.45 m', ['DeltaDTM’s typical error. 17 hospitals', 'stand within it of the line.']),
+        ('The land’s sinking, assumed steady', ['The gauges show Manila sinking against', 'Surigao twice as fast as AR6 assumes.']),
+    ]
+    body = text(20, 28, 'What this does not say', 20, 700)
+    y = 48
+    for title, said in cards:
+        h = 30 + 21 * len(said) + 16
+        body += f'<rect x="16" y="{y}" width="{W - 32}" height="{h}" rx="6" fill="{PAPER}" stroke="{BLUE}" stroke-width="2"/>'
+        body += text(30, y + 26, title, 16, 700, BLUE)
+        t, _ = lines(30, y + 50, said, 16, step=21)
+        body += t
+        y += h + 12
+    return svg(y + 4, 'What this does not say',
+               'Four cards. ' + ' '.join(f'{t}: {" ".join(s)}' for t, s in cards), body)
+
+
+def main():
+    ground = ground_under_hospitals()
+    for name, drawn in [('story-seven-questions.svg', seven_questions()), ('story-one-ruler.svg', one_ruler()),
+                        ('story-near-the-line.svg', near_the_line(ground)),
+                        ('story-how-the-level-is-built.svg', how_the_level_is_built()),
+                        ('story-what-this-does-not-say.svg', what_this_does_not_say())]:
+        (DOCS / name).write_text(drawn, encoding='utf-8')
+        print('wrote', DOCS / name)
+
+
+if __name__ == '__main__':
+    main()

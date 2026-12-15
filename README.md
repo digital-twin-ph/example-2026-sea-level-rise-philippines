@@ -64,9 +64,10 @@ checks made. Eight notes, each opening "In plain words", say what each height an
 `manual.json` builds all of it from an empty canvas.
 
 A **story map** (Notes, *Draft as* Story map) is written whole, as the West Africa Ebola genomics example's is: a
-subtitle and an introduction that breaks the question into seven; five chapters (Manila and its gauges; how much the sea
-will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is rising); seven Explore stops, each
-a note with a diagram or photo from `docs/` (one question in seven workflows, what a tide gauge is, heights on a low coast, one ruler at Manila's gauge, the hospitals near the
+subtitle and an introduction that breaks the question into eight; six chapters (Manila and its gauges; how much the sea
+will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is rising;
+how the rise grows to 2150); seven Explore stops, each
+a note with a diagram or photo from `docs/` (one question in eight workflows, what a tide gauge is, heights on a low coast, one ruler at Manila's gauge, the hospitals near the
 line, how the 2100 level is built, what this does not say); a conclusion; about the data and methods; and the sources.
 `scripts/make_story_diagrams.py` draws the diagrams 400 px wide with no text under 16 px, the hospitals near the line
 from this repository's own files, and stops if it does not give the workflows' counts (6 of 75 below the level, 17
@@ -87,9 +88,10 @@ parts.
 | 3 | Chapter 3, *Which hospitals the rise reaches*: mark the Map *Where the 2100 rise reaches the ground* | workflow 3, at its end |
 | 4 | Chapter 4, *Where Manila's ground is below the 2100 level*: mark the Map *Manila: ground below the 2100 level* | workflow 5, at its end |
 | 5 | Chapter 5, *How fast the sea is rising*: mark its Table, *Manila against Surigao, by the gauges and by AR6*, with the dates 1988 to 2014 | workflow 7 |
-| 6 | Add the seven Explore notes in Notes, each with its diagram or photo from `docs/` | workflow 7, after chapter 5 |
-| 7 | Open **Draft: Story map** and write the subtitle, introduction, conclusion, about the data and methods, and the sources | workflow 7 |
-| 8 | Add the seven notes to Explore, in order | workflow 7, last |
+| 6 | Chapter 6, *How the rise grows to 2150*: mark the Chart *Manila's projected rise, every decade, each scenario*, with the dates 2020 to 2150 | workflow 8 |
+| 7 | Add the seven Explore notes in Notes, each with its diagram or photo from `docs/` | workflow 8, after chapter 6 |
+| 8 | Open **Draft: Story map** and write the subtitle, introduction, conclusion, about the data and methods, and the sources | workflow 8 |
+| 9 | Add the seven notes to Explore, in order | workflow 8, last |
 
 Workflows 4 and 6 are not chapters: the baseline check and Surigao are in the write-up, not the story.
 

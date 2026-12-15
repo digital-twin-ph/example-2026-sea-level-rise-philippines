@@ -312,11 +312,11 @@ const WRITE_UP=[
 // workflow for assembled"): each chapter is marked on its step as soon as that step has run, so a note before each says
 // which chapter it is, and the first says how the whole is put together.
 const STORY_CHAPTERS=['Manila and its tide gauges','How much the sea will rise','Which hospitals the rise reaches',
-  'Where Manila’s ground is below the 2100 level','How fast the sea is rising'];
+  'Where Manila’s ground is below the 2100 level','How fast the sea is rising','How the rise grows to 2150'];
 const chapterNote=title=>{const n=STORY_CHAPTERS.indexOf(title)+1;
   if(!n)throw new Error(`${title} is not one of STORY_CHAPTERS`);
   return n===1
-    ?{note:`This project writes towards a story map as well as a publication. Its story map is assembled as you build: five chapters, each a step marked In the story map in its Inspector as soon as the step has run, in workflows 1, 2, 3, 5 and 7. After the last chapter, you add the seven notes a reader explores, then write the story's parts. This map is chapter 1 of 5: “${title}”.`}
+    ?{note:`This project writes towards a story map as well as a publication. Its story map is assembled as you build: ${STORY_CHAPTERS.length} chapters, each a step marked In the story map in its Inspector as soon as the step has run, in workflows 1, 2, 3, 5, 7 and 8. After the last chapter, you add the seven notes a reader explores, then write the story's parts. This map is chapter 1 of ${STORY_CHAPTERS.length}: “${title}”.`}
     :{note:`Chapter ${n} of ${STORY_CHAPTERS.length}: mark this step In the story map. Its chapter is “${title}”.`};};
 const chapter=(node,title,note,{date,dateEnd}={})=>[
   chapterNote(title),
@@ -348,7 +348,11 @@ const CHAPTERS={
     '**What this does not say:** the level is the gauge’s, applied to ground up to 12 km away. Ground below the level is not ground that floods: low ground behind a seawall, or with no way for the sea to reach it, stays dry.'),
   rate:p('**Do the gauges agree with AR6?** A tide gauge measures the sea against the land it stands on, so where the land sinks the sea rises faster there. Over the 15 years both gauges recorded between 1988 and 2014, the sea at Manila rose **10.86 mm a year** faster than at Surigao, a straight line through the difference between them.',
     'AR6’s own figures for the land’s motion at the two gauges put that difference at **5.79 mm a year**. The gauges show Manila’s land sinking against Surigao’s about twice as fast as AR6 assumes over those years.',
-    '**What this does not say:** why, and whether it holds after 2014, is not established here. Two queries answer it, in SQL, from the records and the projections.')};
+    '**What this does not say:** why, and whether it holds after 2014, is not established here. Two queries answer it, in SQL, from the records and the projections.'),
+  // DRAFTED FOR THE PRACTITIONER'S REVIEW (2026-12-15, "Yes to Kopp style figure"), as the other chapters were.
+  decades:p('**How the rise grows to 2150.** AR6 projects Manila’s gauge every decade, under five scenarios of emissions, each with a likely range: the 17th to the 83rd percentile. Drawn together, as Kopp and others drew tide-gauge projections, each scenario’s median is a line and its range is shaded.',
+    'To 2050 the scenarios barely part: **434 to 484 mm**. By 2100 they span **932 to 1,329 mm**, with SSP2-4.5 at the 1,124 mm the second chapter reads. By 2150 they span **1,418 to 2,199 mm**, and the likely ranges are wider than the gap between neighbouring scenarios.',
+    '**What this does not say:** which scenario the world will follow. Low confidence, which adds ice-sheet processes AR6 could not rule out, is in the file and not drawn; at Manila it reaches higher.')};
 const STORY_PARTS=[
   // A DRAFT FOR THE PRACTITIONER TO REVIEW (2026-12-15: "For sea level example just add a draft title"); the story was
   // titled with the project's name.
@@ -357,9 +361,9 @@ const STORY_PARTS=[
   ['role:storyIntroduction','Introduction · one paragraph',p(
     'Manila’s shore on Manila Bay is low, built over, and sinking. In a box over coastal Manila, the Department of Health’s registry lists 75 hospitals, all within 12 km of the Manila tide gauge. IPCC AR6 projects how much higher the sea will stand at that gauge by 2100. The question a planner asks next is plain: **which of those hospitals stand on ground lower than that?**',
     'It cannot be answered in one step. A projection is a rise at a gauge, measured from the average sea of 1995–2014. A terrain model gives the ground’s height above the geoid, a surface of equal gravity. Neither says the other’s height. Before a rise can be set against the ground, four heights have to be put on one ruler: the ground, the geoid it is measured from, the average sea, and the rise.',
-    '**Breaking the question into seven.** Each is one workflow, built from the same files:',
-    '1. **Which gauge’s projection applies to each hospital, and how far away is it?**\n2. **How much is the sea projected to rise at that gauge by 2100?**\n3. **Which hospitals stand on ground below the sea level projected for 2100?**\n4. **What does each gauge’s own record say about the baseline AR6 measures from?**\n5. **Where is Manila’s ground below the 2100 level?**\n6. **Where is Surigao’s, at a second gauge, for comparison?**\n7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?**',
-    'Read through the five chapters, then go on to Explore for what lies behind them: what a tide gauge is, the heights a coast is measured from, the ruler, the hospitals near the line, how the level is built, and what this does not say.')],
+    '**Breaking the question into eight.** Each is one workflow, built from the same files:',
+    '1. **Which gauge’s projection applies to each hospital, and how far away is it?**\n2. **How much is the sea projected to rise at that gauge by 2100?**\n3. **Which hospitals stand on ground below the sea level projected for 2100?**\n4. **What does each gauge’s own record say about the baseline AR6 measures from?**\n5. **Where is Manila’s ground below the 2100 level?**\n6. **Where is Surigao’s, at a second gauge, for comparison?**\n7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?**\n8. **How does Manila’s projected rise grow, decade by decade, in each scenario?**',
+    'Read through the six chapters, then go on to Explore for what lies behind them: what a tide gauge is, the heights a coast is measured from, the ruler, the hospitals near the line, how the level is built, and what this does not say.')],
   ['role:conclusion','Conclusion · one paragraph',p(
     'Set on one ruler, the published evidence gives an answer that is narrow, and that can be checked.',
     '- **The rise at Manila is large, and nearly half of it is the land.** By 2100 under SSP2-4.5, the median projection at Manila’s gauge is 1,124 mm, of which about 520 mm is the land’s own sinking.\n- **The gauges say the land is sinking faster than AR6 assumes.** Over 1988–2014 the sea at Manila rose 10.86 mm a year faster than at Surigao; AR6’s land motion accounts for 5.79.\n- **Six of Manila’s 75 hospitals stand on ground below the 2100 level, and 17 are too close to the line to call.** Two of the six are the only registry hospitals of the study area in Navotas and in Malabon.\n- **Small numbers matter near the line.** The 29 mm between two averaging periods moves one hospital across it; DeltaDTM’s typical error of 0.45 m could move many more.\n- **Where a gauge’s record is incomplete, nothing is drawn.** Six of the eight gauges miss a year the baseline needs.',
@@ -380,10 +384,10 @@ const STORY_PARTS=[
     '**Photo:** the tide gauge at Palm Cove, Kerry Raymond, CC BY 4.0, via Wikimedia Commons.')]];
 // THE EXPLORE STOPS: a note each, with its diagram, in the write-up's sections as the genomics example's are.
 const EXPLORE=[
-  {section:'Methods',fn:'rationale',file:'docs/story-seven-questions.svg',
-    text:p('**1. One question, seven workflows.**','“Which hospitals will the sea reach?” sounds like one question. It is seven, each small enough to check: which gauge applies, how much it rises, which hospitals stand below it, what the gauges’ records say about the baseline, where the ground is low at Manila and at Surigao, and whether the gauges agree with AR6.','Every workflow reads the same files, so every answer stands on the same evidence. Open any of them in this project to look at, or run again, each step.'),
-    alt:'Seven numbered boxes, one for each workflow, each with its question and its answer: 1, all 75 hospitals take Manila’s gauge, 1.3 to 12.0 km away; 2, 1,124 mm by 2100, 520 mm of it the land; 3, 6 of 75 below the level, 17 too close to call; 4, the baseline shift is 29 mm at Manila and 8 at Surigao; 5, the level is 2.08 m above the geoid at Manila; 6, 1.74 m at Surigao, whose 4 hospitals stand higher; 7, the gauges show 10.86 mm a year, AR6 5.79.',
-    caption:'One question about hospitals and the sea, broken into seven workflows that read the same files.'},
+  {section:'Methods',fn:'rationale',file:'docs/story-eight-questions.svg',
+    text:p('**1. One question, eight workflows.**','“Which hospitals will the sea reach?” sounds like one question. It is eight, each small enough to check: which gauge applies, how much it rises, which hospitals stand below it, what the gauges’ records say about the baseline, where the ground is low at Manila and at Surigao, whether the gauges agree with AR6, and how the rise grows, decade by decade, to 2150.','Every workflow reads the same files, so every answer stands on the same evidence. Open any of them in this project to look at, or run again, each step.'),
+    alt:'Eight numbered boxes, one for each workflow, each with its question and its answer: 1, all 75 hospitals take Manila’s gauge, 1.3 to 12.0 km away; 2, 1,124 mm by 2100, 520 mm of it the land; 3, 6 of 75 below the level, 17 too close to call; 4, the baseline shift is 29 mm at Manila and 8 at Surigao; 5, the level is 2.08 m above the geoid at Manila; 6, 1.74 m at Surigao, whose 4 hospitals stand higher; 7, the gauges show 10.86 mm a year, AR6 5.79; 8, by 2100 the scenarios span 932 to 1,329 mm.',
+    caption:'One question about hospitals and the sea, broken into eight workflows that read the same files.'},
   // WHAT A TIDE GAUGE LOOKS LIKE (the practitioner, 2026-12-15: "Can we look for a picture or tide gauge?"; download
   // agreed the same day). Kerry Raymond's photo, CC BY 4.0, from Wikimedia Commons, rotated upright, resized to 800 px wide
   // and its EXIF (with a GPS position) removed; kept in docs/photos/ apart from the CC0 files.
@@ -434,7 +438,7 @@ const storyMap=()=>[
     {click:'[data-pub-save]',label:'Save'}]),
   {note:'Then choose the notes for Explore, in order.'},
   ...EXPLORE.map(n=>({choose:'story-explore-add',label:'Add a note to Explore',option:n.text.split('\n\n')[0]})),
-  {see:'the story map whole: its subtitle, introduction, five chapters, Explore with seven notes, the photo and the diagrams, the conclusion and the sources',within:'#publication-view',check:'What this does not say'},
+  {see:'the story map whole: its subtitle, introduction, six chapters, Explore with seven notes, the photo and the diagrams, the conclusion and the sources',within:'#publication-view',check:'What this does not say'},
   {click:'[data-publication-back]',label:'Back to Notes'}];
 const workflows=[];
 
@@ -988,8 +992,7 @@ workflows.push({name:'How much faster does the sea rise at Manila than at Suriga
   ...units('against',{manila_less_surigao_mm_a_year:'millimetres a year'}),
   {run:true},
   {see:'two rows: 10.86 mm a year from the tide gauge records, 1988–2014, and 5.79 from AR6’s land motion',check:'10.86'},
-  ...chapter('table','How fast the sea is rising',CHAPTERS.rate,{date:'1988-01-01',dateEnd:'2014-12-31'}),
-  ...storyMap()]});
+  ...chapter('table','How fast the sea is rising',CHAPTERS.rate,{date:'1988-01-01',dateEnd:'2014-12-31'})]});
 
 // 8. EVERY DECADE TO 2150, EVERY SCENARIO (the practitioner, 2026-12-15, of Kopp et al. 2014's tide-gauge projections:
 // "We should also include our projections"): Chart's middle line and its range, from validation-lab's extract by
@@ -1024,7 +1027,9 @@ workflows.push({name:DECADES,steps:[
   {run:true},
   {click:'[data-view="results"]',label:'Results'},
   {see:'the five scenarios’ lines drawn in Results, each shaded across its likely range',appears:'#vega-chart path[aria-roledescription="area mark"]'},
-  {note:'At 2100 the SSP2-4.5 line passes 1,124 mm, the second workflow’s number; by 2150 the scenarios are further apart than they are in 2100.'}]});
+  {note:'At 2100 the SSP2-4.5 line passes 1,124 mm, the second workflow’s number; by 2150 the scenarios are further apart than they are in 2100.'},
+  ...chapter('decadesChart','How the rise grows to 2150',CHAPTERS.decades,{date:'2020-01-01',dateEnd:'2150-12-31'}),
+  ...storyMap()]});
 
 writeFileSync(new URL('../manual.json',import.meta.url),JSON.stringify({
   schema:'fieldwork/worked-example-manual/1',example:'urn:fieldwork:example:sea-level-rise-philippines',

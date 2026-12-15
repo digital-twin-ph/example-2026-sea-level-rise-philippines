@@ -511,7 +511,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/460e2a6e19c5ccef392876c14797e77e8a9c5d1f/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -3595,7 +3595,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/460e2a6e19c5ccef392876c14797e77e8a9c5d1f/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -4303,7 +4303,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/psmsl-annual-philippine-gauges.zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/460e2a6e19c5ccef392876c14797e77e8a9c5d1f/data/psmsl-annual-philippine-gauges.zip",
      "dialog": "Tabular data"
     },
     {
@@ -5585,7 +5585,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/460e2a6e19c5ccef392876c14797e77e8a9c5d1f/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -7658,7 +7658,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/460e2a6e19c5ccef392876c14797e77e8a9c5d1f/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -8656,7 +8656,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/psmsl-annual-philippine-gauges.zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/460e2a6e19c5ccef392876c14797e77e8a9c5d1f/data/psmsl-annual-philippine-gauges.zip",
      "dialog": "Tabular data"
     },
     {
@@ -8737,7 +8737,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/460e2a6e19c5ccef392876c14797e77e8a9c5d1f/data/ar6-projections-philippine-gauges.csv",
      "dialog": "Tabular data"
     },
     {
@@ -9464,7 +9464,7 @@
    ]
   },
   {
-   "name": "How does the projected rise at Manila grow, decade by decade, under each scenario?",
+   "name": "How does Manila’s projected rise grow, decade by decade, in each scenario?",
    "steps": [
     {
      "click": "#add-workflow",
@@ -9475,7 +9475,7 @@
      "fill": "workflow-name-edit",
      "view": "project",
      "label": "This workflow’s name — the question it answers",
-     "value": "How does the projected rise at Manila grow, decade by decade, under each scenario?"
+     "value": "How does Manila’s projected rise grow, decade by decade, in each scenario?"
     },
     {
      "note": "The second workflow read one projection: 2100, SSP2-4.5, the median. AR6 projects every decade to 2150, under five scenarios, each with its likely range. This workflow draws them together, as Kopp and others drew theirs for tide gauges: each scenario’s median as a line, shaded across its likely range, the 17th to the 83rd percentile."
@@ -9503,7 +9503,7 @@
     {
      "fill": "table-url",
      "label": "URL of a CSV, Stata file or zip",
-     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/ec7a75367adeb1cc99f03e07a42f680db4c6d30b/data/ar6-projections-philippine-gauges-by-decade.csv",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2026-sea-level-rise-philippines/460e2a6e19c5ccef392876c14797e77e8a9c5d1f/data/ar6-projections-philippine-gauges-by-decade.csv",
      "dialog": "Tabular data"
     },
     {

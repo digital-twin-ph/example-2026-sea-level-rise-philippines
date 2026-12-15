@@ -62,19 +62,19 @@ const steps={
     {click:'#area-boundary-use',label:'Use the selected units',dialog:'Choose your study area'},
     {click:'#area-apply',label:'Apply study area',dialog:'Choose your study area'}],
   // THE PROJECTIONS, one row per gauge, scenario, family, year and quantile, fetched at a fixed commit.
-  projections:as=>[
+  projections:(as,{file='ar6-projections-philippine-gauges.csv',label='AR6 projections at the gauges',source=GET_IT.projections}={})=>[
     {add:'table_input',as},{select:as},
     {click:'#configure-step',label:'Configure…',opens:'Tabular data'},
     {click:'#table-tab-remote',label:'From an address',dialog:'Tabular data'},
-    {fill:'table-url',label:'URL of a CSV, Stata file or zip',value:RAW+'ar6-projections-philippine-gauges.csv',dialog:'Tabular data'},
+    {fill:'table-url',label:'URL of a CSV, Stata file or zip',value:RAW+file,dialog:'Tabular data'},
     {click:'#table-fetch',label:'Fetch',dialog:'Tabular data'},
-    {source:GET_IT.projections},
+    {source},
     {choose:'table-shape',label:'Shape of the file',value:'long',shown:'Long',dialog:'Tabular data'},
     {choose:'table-value',label:'Value column',value:'value_mm',dialog:'Tabular data'},
     {tick:'table-keys',label:'Key columns',values:KEYS,dialog:'Tabular data'},
     {fill:'table-unit',label:'Unit of the value',value:'millimetre',dialog:'Tabular data'},
     {click:'#table-save',label:'Apply',dialog:'Tabular data'},
-    ...labelled('table-label','AR6 projections at the gauges'),
+    ...labelled('table-label',label),
     // ITS SOURCE, AS PUBLISHED EXTRACT 1.1.0 REQUIRES IT (2026-12-13): the dataset's DOI and its licence.
     {click:'#describe-source',label:'Describe source…',opens:'Describe source'},
     {fill:'source-source',label:'Who published it',value:'IPCC AR6 Sea Level Projections',dialog:'Describe source'},
@@ -197,6 +197,8 @@ const GET_IT={
     how:`Download DeltaDTM tile${tiles.length>1?'s':''} ${tiles.join(' and ')} and choose ${tiles.length>1?'them together':'it'} under GeoTIFF or NetCDF file${tiles.length>1?': Fieldwork joins tiles that lie side by side':''}. The file in this example is cut from ${tiles.length>1?'them':'it'}, values unchanged.`}),
   projections:{site:'Zenodo, IPCC AR6 Sea Level Projections',from:'https://doi.org/10.5281/zenodo.5914709',
     how:'The published files hold every tide gauge and grid point and are large. The eight gauges here were taken from them, values unchanged, by validation-lab’s scripts/extract_ar6_philippines.py; an extract of your own is chosen under Your file in Tabular data.'},
+  decades:{site:'Zenodo, IPCC AR6 Sea Level Projections',from:'https://doi.org/10.5281/zenodo.5914709',
+    how:'The same published files, every decade from 2020 to 2150: the eight gauges, five scenarios at medium confidence and three at low, taken from them, values unchanged, by validation-lab’s scripts/extract_ar6_philippines.py; an extract of your own is chosen under Your file in Tabular data.'},
   psmsl:{site:'PSMSL’s annual data',from:'https://psmsl.org/data/obtaining/rlr.annual.data/',names:['145','260','394','522','537','664','1708','1711'].map(id=>`${id}.rlrdata`),
     how:'Download each file, then choose all eight together under Your file in Tabular data: Fieldwork reads PSMSL’s format, and the table is the same as the copy fetched here.'},
   hospitals:city=>({site:'PhilFacilities, which joins the Department of Health’s National Health Facility Registry with the National Housing Authority’s positions for it',
@@ -363,7 +365,7 @@ const STORY_PARTS=[
     '- **The rise at Manila is large, and nearly half of it is the land.** By 2100 under SSP2-4.5, the median projection at Manila’s gauge is 1,124 mm, of which about 520 mm is the land’s own sinking.\n- **The gauges say the land is sinking faster than AR6 assumes.** Over 1988–2014 the sea at Manila rose 10.86 mm a year faster than at Surigao; AR6’s land motion accounts for 5.79.\n- **Six of Manila’s 75 hospitals stand on ground below the 2100 level, and 17 are too close to the line to call.** Two of the six are the only registry hospitals of the study area in Navotas and in Malabon.\n- **Small numbers matter near the line.** The 29 mm between two averaging periods moves one hospital across it; DeltaDTM’s typical error of 0.45 m could move many more.\n- **Where a gauge’s record is incomplete, nothing is drawn.** Six of the eight gauges miss a year the baseline needs.',
     'Read with its limits, this is a list of hospitals whose ground is worth surveying first. It is not a list of hospitals that will flood.')],
   ['role:storyAbout','About the data and methods · one or two paragraphs',p(
-    '**How it was made.** Seven workflows, each built in Fieldwork by following this example’s manual from an empty canvas; the published project is the result of that run. Each step’s receipt states what it read and how it was set, and the steps that make a table from tables show the SQL each amounts to.',
+    '**How it was made.** Eight workflows, each built in Fieldwork by following this example’s manual from an empty canvas; the published project is the result of that run. Each step’s receipt states what it read and how it was set, and the steps that make a table from tables show the SQL each amounts to.',
     '**The heights.** The ground is DeltaDTM v1.1, bare ground in cells of about 30 m, above EGM2008. The average sea is DTU25MSS, the 1993–2012 mean sea surface above the ellipsoid, less EGM2008’s height there, plus the shift to 1995–2014 that each gauge’s PSMSL record gives. The rise is IPCC AR6’s Sea Level Projections, version 20210809, medium confidence: SSP2-4.5, 2100, the median, with vertical land motion. No national datum is used.',
     '**The hospitals.** The 75 hospitals in a box over coastal Manila, 120.93° to 121.05° E and 14.52° to 14.68° N, and the 4 in a box over Surigao, that the Department of Health’s National Health Facility Registry (September 2026) lists with a position from the National Housing Authority, read through PhilFacilities on 2026-12-12. Clinics, health centres and hospitals missing from the registry are not among them.',
     '**Checks.** The eight AR6 site numbers agree with PSMSL’s station pages in number, name and position. The count of hospitals below the line, 6 of 75, and the two rates of rise, 10.86 and 5.79 mm a year, were each checked in Python on the source files.')],
@@ -986,6 +988,40 @@ workflows.push({name:'How much faster does the sea rise at Manila than at Suriga
   {see:'two rows: 10.86 mm a year from the tide gauge records, 1988–2014, and 5.79 from AR6’s land motion',check:'10.86'},
   ...chapter('table','How fast the sea is rising',CHAPTERS.rate,{date:'1988-01-01',dateEnd:'2014-12-31'}),
   ...storyMap()]});
+
+// 8. EVERY DECADE TO 2150, EVERY SCENARIO (the practitioner, 2026-12-15, of Kopp et al. 2014's tide-gauge projections:
+// "We should also include our projections"): Chart's middle line and its range, from validation-lab's extract by
+// decade (pull request 6). Manila's gauge, medium confidence, with the land's own motion, as the second workflow chose;
+// here every scenario and decade it holds. At 2100 under SSP2-4.5 the line passes 1,124 mm, the second workflow's number.
+const DECADES='How does the projected rise at Manila grow, decade by decade, under each scenario?';
+workflows.push({name:DECADES,steps:[
+  ...steps.newWorkflow(),
+  ...steps.name(DECADES),
+  {note:'The second workflow read one projection: 2100, SSP2-4.5, the median. AR6 projects every decade to 2150, under five scenarios, each with its likely range. This workflow draws them together, as Kopp and others drew theirs for tide gauges: each scenario’s median as a line, shaded across its likely range, the 17th to the 83rd percentile.'},
+  {note:'The projections every decade, from the same published files.'},
+  ...steps.projections('decades',{file:'ar6-projections-philippine-gauges-by-decade.csv',label:'AR6 projections at the gauges, every decade',source:GET_IT.decades}),
+  {note:'Declare what they are, with the same published ruleset as the projections for 2050 and 2100.'},
+  ...steps.contract('decadeExtract','decades'),
+  {note:'Narrow them to Manila’s gauge, the rise with the land’s own motion, and medium confidence. Low confidence adds ice-sheet processes AR6 could not rule out, for three scenarios only; it is kept in the file, not drawn here.'},
+  ...steps.keep('manilaDecades','decadeExtract','site_id','145','Only Manila, South Harbor'),
+  ...steps.keep('withLand','manilaDecades','family','with_vlm','Only the rise with the land’s own motion'),
+  ...steps.keep('medium','withLand','basis','medium','Only medium confidence'),
+  {note:'Draw the rows as Chart’s Middle line and its range. It fills the rest from the table: the years along the bottom, the 0.17, 0.5 and 0.83 quantiles as the low, middle and high, a colour for each scenario.'},
+  {add:'chart_output',as:'decadesChart'},{connect:{from:'medium',to:'decadesChart',port:'records'}},{select:'decadesChart'},
+  {run:true},
+  {select:'decadesChart'},
+  {click:'#configure-step',label:'Configure…',opens:'Chart'},
+  {choose:'chart-figure',label:'Draw',value:'band',shown:'Middle line and its range',dialog:'Chart'},
+  {see:'a line for each of the five scenarios, shaded across its likely range',appears:'#chart-config-preview path[aria-roledescription="area mark"]'},
+  {fill:'chart-title',label:'Chart title',value:'Projected rise at Manila, South Harbor, every decade to 2150',dialog:'Chart'},
+  {fill:'chart-x-axis',label:'Horizontal axis label',value:'Year',dialog:'Chart'},
+  {fill:'chart-y-axis',label:'Vertical axis label',value:'Rise above the 1995–2014 average, mm',dialog:'Chart'},
+  {fill:'chart-source-note',label:'Source / method note',value:'IPCC AR6 Sea Level Projections (Garner et al. 2021; Fox-Kemper et al. 2021), Manila (PSMSL 145), medium confidence, with vertical land motion. Lines: medians; shading: 17th to 83rd percentiles.',dialog:'Chart'},
+  {click:'#config-apply',label:'Apply',dialog:'Chart'},
+  {run:true},
+  {click:'[data-view="results"]',label:'Results'},
+  {see:'the five scenarios’ lines drawn in Results, each shaded across its likely range',appears:'#vega-chart path[aria-roledescription="area mark"]'},
+  {note:'At 2100 the SSP2-4.5 line passes 1,124 mm, the second workflow’s number; by 2150 the scenarios are further apart than they are in 2100.'}]});
 
 writeFileSync(new URL('../manual.json',import.meta.url),JSON.stringify({
   schema:'fieldwork/worked-example-manual/1',example:'urn:fieldwork:example:sea-level-rise-philippines',

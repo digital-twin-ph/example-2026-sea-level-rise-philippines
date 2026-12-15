@@ -14,6 +14,7 @@ the projected rise, measured from one surface. No seawall, drain, pump or connec
 | File | What it holds |
 | --- | --- |
 | `data/ar6-projections-philippine-gauges.csv` | 288 projections: 8 gauges × 3 scenarios × with and without vertical land motion × 2050 and 2100 × 3 quantiles, in millimetres |
+| `data/ar6-projections-philippine-gauges-by-decade.csv` | 5,376 projections: 8 gauges × every decade 2020–2150 × with and without vertical land motion × 3 quantiles, five scenarios at medium confidence and three at low, in millimetres |
 | `data/ar6-projection-sites.geojson` | The 8 tide gauges, with `site_id` and `name` |
 | `data/psmsl-annual-philippine-gauges.zip` | The 8 gauges' annual mean sea level from PSMSL, the files as PSMSL publishes them (`145.rlrdata` to `1711.rlrdata`), retrieved 2026-12-10. Cite PSMSL as below |
 | `data/manila-study-area.geojson` | The study area: a box over coastal Manila, 120.93° to 121.05° E, 14.52° to 14.68° N |
@@ -126,6 +127,11 @@ Workflows 4 and 6 are not chapters: the baseline check and Surigao are in the wr
    projections, AR6's land motion at each gauge (the 2100 rise with it less without it, SSP2-4.5, the median, over the
    95 years from 2005), Manila less Surigao, **5.79 mm a year**. A check in Python on the source files gives the
    same. The gauges show Manila's land sinking against Surigao's about twice as fast as AR6 assumes over those years.
+8. **How does the projected rise at Manila grow, decade by decade, under each scenario?** The projections every
+   decade to 2150, narrowed to Manila's gauge, medium confidence and the rise with the land's own motion, drawn by
+   **Chart** as a **Middle line and its range**: each of the five scenarios' median as a line, shaded from the 17th to
+   the 83rd percentile, as Kopp and others drew tide-gauge projections. At 2100 the SSP2-4.5 line passes 1,124 mm, the
+   second workflow's number.
    Not established: why, how well a straight line fits 15 scattered years, or that the rate holds after 2014, where
    Surigao's shared years end.
 
@@ -199,7 +205,8 @@ here can say that a place lies below a projected sea level.
 
 **Sea-level projections and sites:** IPCC AR6 Sea Level Projections, version 20210809,
 [doi:10.5281/zenodo.5914709](https://doi.org/10.5281/zenodo.5914709). CC BY 4.0. Extracted for eight Philippine
-gauges by `validation-lab/scripts/extract_ar6_philippines.py`; values unchanged. Its terms ask for three citations:
+gauges by `validation-lab/scripts/extract_ar6_philippines.py`, for 2050 and 2100 and, in the file by decade, every
+decade from 2020 to 2150 (validation-lab pull request 6); values unchanged. Its terms ask for three citations:
 
 - Fox-Kemper, B., et al. 2021: Ocean, Cryosphere and Sea Level Change. In *Climate Change 2021: The Physical Science
   Basis*. IPCC AR6 WG1, Chapter 9. [doi:10.1017/9781009157896.011](https://doi.org/10.1017/9781009157896.011)

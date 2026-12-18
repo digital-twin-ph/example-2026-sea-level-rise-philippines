@@ -321,24 +321,36 @@
      "run": true
     },
     {
-     "note": "This project writes towards a story map as well as a publication. Its story map is assembled as you build: 6 chapters, each a step marked In the story map in its Inspector as soon as the step has run, in workflows 1, 2, 3, 5, 7 and 8. After the last chapter, you add the seven notes a reader explores, then write the story's parts. This map is chapter 1 of 6: “Manila and its tide gauges”."
+     "note": "This project writes towards a story map as well as a publication. Its story map is assembled as you build: 6 chapters, each a step marked In the story map under Story chapters… as soon as the step has run, in workflows 1, 2, 3, 5, 7 and 8. After the last chapter, you add the seven notes a reader explores, then write the story's parts. This map is chapter 1 of 6: “Manila and its tide gauges”."
     },
     {
      "select": "map"
     },
     {
+     "click": "#story-chapters",
+     "label": "Story chapters…"
+    },
+    {
      "click": "label.story-take",
-     "label": "In the story map"
+     "label": "In the story map",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-title]",
      "label": "Title",
-     "value": "Manila and its tide gauges"
+     "value": "Manila and its tide gauges",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-note]",
      "label": "Story note",
-     "value": "**Which gauge speaks for each hospital.** A sea-level projection is made for a place: here, each of the eight Philippine tide gauges that IPCC AR6 projects for. Before reading one for a hospital, find the gauge it is nearest and how far away that is.\n\nAll 75 hospitals in Manila’s study area are nearest the same gauge, Manila, South Harbor (PSMSL station 145), at 1.3 to 12.0 km. Half are within 6.3 km of it, and 23 within 5 km. The inset enlarges Manila; the whole map shows how far away the other seven gauges are.\n\n**What this does not say:** a projection is for its gauge. How much the change varies across 12 km of city is not known from these data, so every hospital here takes the one gauge’s projection."
+     "value": "**Which gauge speaks for each hospital.** A sea-level projection is made for a place: here, each of the eight Philippine tide gauges that IPCC AR6 projects for. Before reading one for a hospital, find the gauge it is nearest and how far away that is.\n\nAll 75 hospitals in Manila’s study area are nearest the same gauge, Manila, South Harbor (PSMSL station 145), at 1.3 to 12.0 km. Half are within 6.3 km of it, and 23 within 5 km. The inset enlarges Manila; the whole map shows how far away the other seven gauges are.\n\n**What this does not say:** a projection is for its gauge. How much the change varies across 12 km of city is not known from these data, so every hospital here takes the one gauge’s projection.",
+     "dialog": "Story map"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Story map"
     }
    ]
   },
@@ -912,24 +924,36 @@
      "check": "1124"
     },
     {
-     "note": "Chapter 2 of 6: mark this step In the story map. Its chapter is “How much the sea will rise”."
+     "note": "Chapter 2 of 6: press Story chapters… and mark this step In the story map. Its chapter is “How much the sea will rise”."
     },
     {
      "select": "table"
     },
     {
+     "click": "#story-chapters",
+     "label": "Story chapters…"
+    },
+    {
      "click": "label.story-take",
-     "label": "In the story map"
+     "label": "In the story map",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-title]",
      "label": "Title",
-     "value": "How much the sea will rise"
+     "value": "How much the sea will rise",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-note]",
      "label": "Story note",
-     "value": "**How much higher the sea will stand.** AR6 gives many projections for each gauge: three emissions scenarios, two years, three levels of its range, and each with and without the land’s own rise or sinking. This workflow states one choice of each: SSP2-4.5, a middle path close to current policies; 2100; the median; and the rise relative to the land.\n\nAt Manila’s gauge that is **1,124 mm** above the average sea of 1995–2014, with a likely range of 963 to 1,366 mm. Without the land’s own motion, the same projection is 602 mm. About 520 mm of the median, nearly half of it, is the land sinking.\n\n**Why the land counts:** a hospital meets the sea relative to the ground it stands on, so the projection with the land’s motion is the one that applies to it. The other is kept beside it, to show how much of the rise is the land."
+     "value": "**How much higher the sea will stand.** AR6 gives many projections for each gauge: three emissions scenarios, two years, three levels of its range, and each with and without the land’s own rise or sinking. This workflow states one choice of each: SSP2-4.5, a middle path close to current policies; 2100; the median; and the rise relative to the land.\n\nAt Manila’s gauge that is **1,124 mm** above the average sea of 1995–2014, with a likely range of 963 to 1,366 mm. Without the land’s own motion, the same projection is 602 mm. About 520 mm of the median, nearly half of it, is the land sinking.\n\n**Why the land counts:** a hospital meets the sea relative to the ground it stands on, so the projection with the land’s motion is the one that applies to it. The other is kept beside it, to show how much of the rise is the land.",
+     "dialog": "Story map"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Story map"
     },
     {
      "note": "In Notes, add a note to the Introduction saying why a rise at a gauge does not say which ground would flood, with the vertical-datum diagram from this repository."
@@ -4241,24 +4265,36 @@
      "check": "Reaches"
     },
     {
-     "note": "Chapter 3 of 6: mark this step In the story map. Its chapter is “Which hospitals the rise reaches”."
+     "note": "Chapter 3 of 6: press Story chapters… and mark this step In the story map. Its chapter is “Which hospitals the rise reaches”."
     },
     {
      "select": "where"
     },
     {
+     "click": "#story-chapters",
+     "label": "Story chapters…"
+    },
+    {
      "click": "label.story-take",
-     "label": "In the story map"
+     "label": "In the story map",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-title]",
      "label": "Title",
-     "value": "Which hospitals the rise reaches"
+     "value": "Which hospitals the rise reaches",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-note]",
      "label": "Story note",
-     "value": "**Setting the rise against the ground.** The ground under each hospital is DeltaDTM’s bare ground, measured from the geoid, the surface of equal gravity. The rise is measured from the average sea. At Manila’s gauge the average sea of 1995–2014 stands 0.96 m above the geoid, so the sea projected for 2100 stands **2.08 m** above it.\n\nOn that reckoning the 2100 level reaches the ground of **6 of the 75 hospitals** and stays below the other 69. None stands below today’s average sea. Four of the six are in the City of Manila. The other two are the only registry hospitals of the study area in Navotas and in Malabon, and both are government hospitals.\n\n**What this does not say:** it compares two numbers at each hospital and is not a flood model. No tide, storm surge, drain, pump or seawall is counted. DeltaDTM’s heights are off by 0.45 m on average, so the 17 hospitals within 0.45 m of the line could fall on either side of it."
+     "value": "**Setting the rise against the ground.** The ground under each hospital is DeltaDTM’s bare ground, measured from the geoid, the surface of equal gravity. The rise is measured from the average sea. At Manila’s gauge the average sea of 1995–2014 stands 0.96 m above the geoid, so the sea projected for 2100 stands **2.08 m** above it.\n\nOn that reckoning the 2100 level reaches the ground of **6 of the 75 hospitals** and stays below the other 69. None stands below today’s average sea. Four of the six are in the City of Manila. The other two are the only registry hospitals of the study area in Navotas and in Malabon, and both are government hospitals.\n\n**What this does not say:** it compares two numbers at each hospital and is not a flood model. No tide, storm surge, drain, pump or seawall is counted. DeltaDTM’s heights are off by 0.45 m on average, so the 17 hospitals within 0.45 m of the line could fall on either side of it.",
+     "dialog": "Story map"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Story map"
     }
    ]
   },
@@ -7074,24 +7110,36 @@
      "check": "Reaches"
     },
     {
-     "note": "Chapter 4 of 6: mark this step In the story map. Its chapter is “Where Manila’s ground is below the 2100 level”."
+     "note": "Chapter 4 of 6: press Story chapters… and mark this step In the story map. Its chapter is “Where Manila’s ground is below the 2100 level”."
     },
     {
      "select": "manilaMap"
     },
     {
+     "click": "#story-chapters",
+     "label": "Story chapters…"
+    },
+    {
      "click": "label.story-take",
-     "label": "In the story map"
+     "label": "In the story map",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-title]",
      "label": "Title",
-     "value": "Where Manila’s ground is below the 2100 level"
+     "value": "Where Manila’s ground is below the 2100 level",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-note]",
      "label": "Story note",
-     "value": "**From the hospitals to the whole shore.** The same level, 2.08 m above the geoid, drawn over all of Manila’s ground. Shaded: DeltaDTM’s cells below the level, a darker blue for every half metre deeper. Lines: the ground’s contours, every 5 m. The hospitals are drawn over it, so a reader sees which stand on the shaded ground.\n\nIn the study area, 21,763 of DeltaDTM’s cells, each about 30 m across, are below the level.\n\n**What this does not say:** the level is the gauge’s, applied to ground up to 12 km away. Ground below the level is not ground that floods: low ground behind a seawall, or with no way for the sea to reach it, stays dry."
+     "value": "**From the hospitals to the whole shore.** The same level, 2.08 m above the geoid, drawn over all of Manila’s ground. Shaded: DeltaDTM’s cells below the level, a darker blue for every half metre deeper. Lines: the ground’s contours, every 5 m. The hospitals are drawn over it, so a reader sees which stand on the shaded ground.\n\nIn the study area, 21,763 of DeltaDTM’s cells, each about 30 m across, are below the level.\n\n**What this does not say:** the level is the gauge’s, applied to ground up to 12 km away. Ground below the level is not ground that floods: low ground behind a seawall, or with no way for the sea to reach it, stays dry.",
+     "dialog": "Story map"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Story map"
     }
    ]
   },
@@ -9046,34 +9094,48 @@
      "check": "10.86"
     },
     {
-     "note": "Chapter 5 of 6: mark this step In the story map. Its chapter is “How fast the sea is rising”."
+     "note": "Chapter 5 of 6: press Story chapters… and mark this step In the story map. Its chapter is “How fast the sea is rising”."
     },
     {
      "select": "table"
     },
     {
+     "click": "#story-chapters",
+     "label": "Story chapters…"
+    },
+    {
      "click": "label.story-take",
-     "label": "In the story map"
+     "label": "In the story map",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-title]",
      "label": "Title",
-     "value": "How fast the sea is rising"
+     "value": "How fast the sea is rising",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-note]",
      "label": "Story note",
-     "value": "**Do the gauges agree with AR6?** A tide gauge measures the sea against the land it stands on, so where the land sinks the sea rises faster there. Over the 15 years both gauges recorded between 1988 and 2014, the sea at Manila rose **10.86 mm a year** faster than at Surigao, a straight line through the difference between them.\n\nAR6’s own figures for the land’s motion at the two gauges put that difference at **5.79 mm a year**. The gauges show Manila’s land sinking against Surigao’s about twice as fast as AR6 assumes over those years.\n\n**What this does not say:** why, and whether it holds after 2014, is not established here. Two queries answer it, in SQL, from the records and the projections."
+     "value": "**Do the gauges agree with AR6?** A tide gauge measures the sea against the land it stands on, so where the land sinks the sea rises faster there. Over the 15 years both gauges recorded between 1988 and 2014, the sea at Manila rose **10.86 mm a year** faster than at Surigao, a straight line through the difference between them.\n\nAR6’s own figures for the land’s motion at the two gauges put that difference at **5.79 mm a year**. The gauges show Manila’s land sinking against Surigao’s about twice as fast as AR6 assumes over those years.\n\n**What this does not say:** why, and whether it holds after 2014, is not established here. Two queries answer it, in SQL, from the records and the projections.",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-date]",
      "label": "Date",
-     "value": "1988-01-01"
+     "value": "1988-01-01",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-date-end]",
      "label": "To",
-     "value": "2014-12-31"
+     "value": "2014-12-31",
+     "dialog": "Story map"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Story map"
     }
    ]
   },
@@ -9474,34 +9536,48 @@
      "note": "At 2100 the SSP2-4.5 line passes 1,124 mm, the second workflow’s number; by 2150 the scenarios are further apart than they are in 2100."
     },
     {
-     "note": "Chapter 6 of 6: mark this step In the story map. Its chapter is “How the rise grows to 2150”."
+     "note": "Chapter 6 of 6: press Story chapters… and mark this step In the story map. Its chapter is “How the rise grows to 2150”."
     },
     {
      "select": "decadesChart"
     },
     {
+     "click": "#story-chapters",
+     "label": "Story chapters…"
+    },
+    {
      "click": "label.story-take",
-     "label": "In the story map"
+     "label": "In the story map",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-title]",
      "label": "Title",
-     "value": "How the rise grows to 2150"
+     "value": "How the rise grows to 2150",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-note]",
      "label": "Story note",
-     "value": "**How the rise grows to 2150.** AR6 projects Manila’s gauge every decade, under five scenarios of emissions, each with a likely range: the 17th to the 83rd percentile. Drawn together, as Kopp and others drew tide-gauge projections, each scenario’s median is a line and its range is shaded.\n\nTo 2050 the scenarios barely part: **434 to 484 mm**. By 2100 they span **932 to 1,329 mm**, with SSP2-4.5 at the 1,124 mm the second chapter reads. By 2150 they span **1,418 to 2,199 mm**, and the likely ranges are wider than the gap between neighbouring scenarios.\n\n**What this does not say:** which scenario the world will follow. Low confidence, which adds ice-sheet processes AR6 could not rule out, is in the file and not drawn; at Manila it reaches higher."
+     "value": "**How the rise grows to 2150.** AR6 projects Manila’s gauge every decade, under five scenarios of emissions, each with a likely range: the 17th to the 83rd percentile. Drawn together, as Kopp and others drew tide-gauge projections, each scenario’s median is a line and its range is shaded.\n\nTo 2050 the scenarios barely part: **434 to 484 mm**. By 2100 they span **932 to 1,329 mm**, with SSP2-4.5 at the 1,124 mm the second chapter reads. By 2150 they span **1,418 to 2,199 mm**, and the likely ranges are wider than the gap between neighbouring scenarios.\n\n**What this does not say:** which scenario the world will follow. Low confidence, which adds ice-sheet processes AR6 could not rule out, is in the file and not drawn; at Manila it reaches higher.",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-date]",
      "label": "Date",
-     "value": "2020-01-01"
+     "value": "2020-01-01",
+     "dialog": "Story map"
     },
     {
      "fill": "[data-story-date-end]",
      "label": "To",
-     "value": "2150-12-31"
+     "value": "2150-12-31",
+     "dialog": "Story map"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Story map"
     },
     {
      "note": "The story map is written last: its parts, then the notes a reader explores after the chapters. First add those notes in Notes, each with its diagram from this repository."

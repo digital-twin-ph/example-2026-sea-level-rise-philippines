@@ -316,16 +316,23 @@ const STORY_CHAPTERS=['Manila and its tide gauges','How much the sea will rise',
 const chapterNote=title=>{const n=STORY_CHAPTERS.indexOf(title)+1;
   if(!n)throw new Error(`${title} is not one of STORY_CHAPTERS`);
   return n===1
-    ?{note:`This project writes towards a story map as well as a publication. Its story map is assembled as you build: ${STORY_CHAPTERS.length} chapters, each a step marked In the story map in its Inspector as soon as the step has run, in workflows 1, 2, 3, 5, 7 and 8. After the last chapter, you add the seven notes a reader explores, then write the story's parts. This map is chapter 1 of ${STORY_CHAPTERS.length}: “${title}”.`}
-    :{note:`Chapter ${n} of ${STORY_CHAPTERS.length}: mark this step In the story map. Its chapter is “${title}”.`};};
+    ?{note:`This project writes towards a story map as well as a publication. Its story map is assembled as you build: ${STORY_CHAPTERS.length} chapters, each a step marked In the story map under Story chapters… as soon as the step has run, in workflows 1, 2, 3, 5, 7 and 8. After the last chapter, you add the seven notes a reader explores, then write the story's parts. This map is chapter 1 of ${STORY_CHAPTERS.length}: “${title}”.`}
+    :{note:`Chapter ${n} of ${STORY_CHAPTERS.length}: press Story chapters… and mark this step In the story map. Its chapter is “${title}”.`};};
+// A CHAPTER IS WRITTEN IN A DIALOG, not on the step's panel (Fieldwork 0.234 item 5, 2026-12-18). The Inspector's
+// Story map section says in one sentence which chapters the story takes from this step, and **Story chapters…** opens
+// the form; nothing reaches the story until **Apply**, where before each box wrote to the project as you left it.
+// Caught by `sea-level-from-scratch` in Fieldwork's gate: these steps waited two minutes for `label.story-take` on the
+// panel, where it is now inside the dialog.
 const chapter=(node,title,note,{date,dateEnd}={})=>[
   chapterNote(title),
   {select:node},
-  {click:'label.story-take',label:'In the story map'},
-  {fill:'[data-story-title]',label:'Title',value:title},
-  {fill:'[data-story-note]',label:'Story note',value:note},
-  ...(date?[{fill:'[data-story-date]',label:'Date',value:date}]:[]),
-  ...(dateEnd?[{fill:'[data-story-date-end]',label:'To',value:dateEnd}]:[])];
+  {click:'#story-chapters',label:'Story chapters…'},
+  {click:'label.story-take',label:'In the story map',dialog:'Story map'},
+  {fill:'[data-story-title]',label:'Title',value:title,dialog:'Story map'},
+  {fill:'[data-story-note]',label:'Story note',value:note,dialog:'Story map'},
+  ...(date?[{fill:'[data-story-date]',label:'Date',value:date,dialog:'Story map'}]:[]),
+  ...(dateEnd?[{fill:'[data-story-date-end]',label:'To',value:dateEnd,dialog:'Story map'}]:[]),
+  {click:'#config-apply',label:'Apply',dialog:'Story map'}];
 
 // THE STORY MAP WRITTEN WHOLE (the practitioner, 2026-12-14: "You can follow the content fill up for the genomic epi worked
 // examples for sea level rise. They would appear to be a convincing example of what a story map looks like. Not a half

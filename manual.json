@@ -56,24 +56,24 @@
     {
      "click": "#configure-step",
      "label": "Configure…",
-     "opens": "Choose your study area"
+     "opens": "Study area"
     },
     {
      "click": "#area-file-source summary",
      "label": "Use a boundary file you already have",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "fill": "area-file-name-key",
      "label": "Property holding each boundary’s name",
      "value": "name",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "file": "area-file-input",
      "label": "Choose a GeoJSON file…",
      "path": "data/manila-study-area.geojson",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "pick": "area-boundary-pick",
@@ -81,17 +81,17 @@
      "values": [
       "Manila coastal study area"
      ],
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "click": "#area-boundary-use",
      "label": "Use the selected units",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
-     "click": "#area-apply",
-     "label": "Apply study area",
-     "dialog": "Choose your study area"
+     "click": "#area-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Study area"
     },
     {
      "note": "The hospitals in the box that the Department of Health’s National Health Facility Registry lists, placed where the National Housing Authority’s copy of the registry puts them."
@@ -571,7 +571,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -2744,24 +2744,24 @@
     {
      "click": "#configure-step",
      "label": "Configure…",
-     "opens": "Choose your study area"
+     "opens": "Study area"
     },
     {
      "click": "#area-file-source summary",
      "label": "Use a boundary file you already have",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "fill": "area-file-name-key",
      "label": "Property holding each boundary’s name",
      "value": "name",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "file": "area-file-input",
      "label": "Choose a GeoJSON file…",
      "path": "data/manila-study-area.geojson",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "pick": "area-boundary-pick",
@@ -2769,17 +2769,17 @@
      "values": [
       "Manila coastal study area"
      ],
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "click": "#area-boundary-use",
      "label": "Use the selected units",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
-     "click": "#area-apply",
-     "label": "Apply study area",
-     "dialog": "Choose your study area"
+     "click": "#area-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Study area"
     },
     {
      "add": "point_input",
@@ -3675,7 +3675,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -4401,7 +4401,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -5124,24 +5124,24 @@
     {
      "click": "#configure-step",
      "label": "Configure…",
-     "opens": "Choose your study area"
+     "opens": "Study area"
     },
     {
      "click": "#area-file-source summary",
      "label": "Use a boundary file you already have",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "fill": "area-file-name-key",
      "label": "Property holding each boundary’s name",
      "value": "name",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "file": "area-file-input",
      "label": "Choose a GeoJSON file…",
      "path": "data/manila-study-area.geojson",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "pick": "area-boundary-pick",
@@ -5149,17 +5149,17 @@
      "values": [
       "Manila coastal study area"
      ],
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "click": "#area-boundary-use",
      "label": "Use the selected units",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
-     "click": "#area-apply",
-     "label": "Apply study area",
-     "dialog": "Choose your study area"
+     "click": "#area-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Study area"
     },
     {
      "add": "raster_input",
@@ -5677,7 +5677,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -7209,24 +7209,24 @@
     {
      "click": "#configure-step",
      "label": "Configure…",
-     "opens": "Choose your study area"
+     "opens": "Study area"
     },
     {
      "click": "#area-file-source summary",
      "label": "Use a boundary file you already have",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "fill": "area-file-name-key",
      "label": "Property holding each boundary’s name",
      "value": "name",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "file": "area-file-input",
      "label": "Choose a GeoJSON file…",
      "path": "data/surigao-study-area.geojson",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "pick": "area-boundary-pick",
@@ -7234,17 +7234,17 @@
      "values": [
       "Surigao coastal study area"
      ],
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "click": "#area-boundary-use",
      "label": "Use the selected units",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
-     "click": "#area-apply",
-     "label": "Apply study area",
-     "dialog": "Choose your study area"
+     "click": "#area-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Study area"
     },
     {
      "add": "raster_input",
@@ -7762,7 +7762,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -8766,7 +8766,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -8841,7 +8841,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -9227,7 +9227,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },

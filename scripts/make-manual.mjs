@@ -54,13 +54,13 @@ const steps={
   // THE STUDY AREA, a box over coastal Manila, from its file.
   area:(as,path='data/manila-study-area.geojson',unit='Manila coastal study area')=>[
     {add:'study_area',as},{select:as},
-    {click:'#configure-step',label:'Configure…',opens:'Choose your study area'},
-    {click:'#area-file-source summary',label:'Use a boundary file you already have',dialog:'Choose your study area'},
-    {fill:'area-file-name-key',label:'Property holding each boundary’s name',value:'name',dialog:'Choose your study area'},
-    {file:'area-file-input',label:'Choose a GeoJSON file…',path,dialog:'Choose your study area'},
-    {pick:'area-boundary-pick',label:'Units',values:[unit],dialog:'Choose your study area'},
-    {click:'#area-boundary-use',label:'Use the selected units',dialog:'Choose your study area'},
-    {click:'#area-apply',label:'Apply study area',dialog:'Choose your study area'}],
+    {click:'#configure-step',label:'Configure…',opens:'Study area'},
+    {click:'#area-file-source summary',label:'Use a boundary file you already have',dialog:'Study area'},
+    {fill:'area-file-name-key',label:'Property holding each boundary’s name',value:'name',dialog:'Study area'},
+    {file:'area-file-input',label:'Choose a GeoJSON file…',path,dialog:'Study area'},
+    {pick:'area-boundary-pick',label:'Units',values:[unit],dialog:'Study area'},
+    {click:'#area-boundary-use',label:'Use the selected units',dialog:'Study area'},
+    {click:'#area-dialog #config-apply',label:'Apply',dialog:'Study area'}],
   // THE PROJECTIONS, one row per gauge, scenario, family, year and quantile, fetched at a fixed commit.
   projections:(as,{file='ar6-projections-philippine-gauges.csv',label='AR6 projections at the gauges',source=GET_IT.projections}={})=>[
     {add:'table_input',as},{select:as},
@@ -73,7 +73,7 @@ const steps={
     {choose:'table-value',label:'Value column',value:'value_mm',dialog:'Tabular data'},
     {tick:'table-keys',label:'Key columns',values:KEYS,dialog:'Tabular data'},
     {fill:'table-unit',label:'Unit of the value',value:'millimetre',dialog:'Tabular data'},
-    {click:'#table-save',label:'Apply',dialog:'Tabular data'},
+    {click:'#table-dialog #config-apply',label:'Apply',dialog:'Tabular data'},
     ...labelled('table-label',label),
     // ITS SOURCE, AS PUBLISHED EXTRACT 1.1.0 REQUIRES IT (2026-12-13): the dataset's DOI and its licence.
     {click:'#describe-source',label:'Describe source…',opens:'Describe source'},
@@ -674,7 +674,7 @@ const gaugeRecords=as=>[
   {choose:'table-value',label:'Value column',value:'msl_mm',dialog:TABLE},
   {tick:'table-keys',label:'Key columns',values:['psmsl_id','year'],dialog:TABLE},
   {fill:'table-unit',label:'Unit of the value',value:'millimetre',dialog:TABLE},
-  {click:'#table-save',label:'Apply',dialog:TABLE}];
+  {click:'#table-dialog #config-apply',label:'Apply',dialog:TABLE}];
 const bring=(as,{records,related,as:named,label})=>[
   {add:'relate_table',as},
   {connect:{from:records,to:as,port:'records'}},

@@ -1,4 +1,4 @@
-"""THE STORY MAP'S SIX DIAGRAMS, one for each Explore stop, written as SVG into docs/.
+"""THE STORY MAP'S EIGHT DIAGRAMS, one for each Explore stop but the photo, written as SVG into docs/.
 
 Drawn 400 px wide, the width of the story map's narrative column on a laptop, with no text smaller than 16 px, so each
 reads where it stands; View larger enlarges it. The hospitals near the line are drawn from this repository's own files:
@@ -59,7 +59,7 @@ def ground_under_hospitals():
     return ground
 
 
-def seven_questions():
+def nine_questions():
     asks = [
         ('Which gauge’s projection applies', 'to each hospital, and how far?', 'All 75: Manila’s, 1.3 to 12.0 km'),
         ('How much will the sea rise', 'at that gauge by 2100?', '1,124 mm, 520 mm of it the land'),
@@ -68,9 +68,11 @@ def seven_questions():
         ('Where is Manila’s ground', 'below the 2100 level?', 'Level 2.08 m above the geoid'),
         ('Where is Surigao’s ground', 'below its 2100 level?', 'Level 1.74 m; its 4 stand higher'),
         ('How much faster does the sea rise', 'at Manila than at Surigao?', 'Gauges 10.86 mm a year; AR6 5.79'),
+        ('How does Manila’s projected rise', 'grow, decade by decade?', 'By 2100, 932 to 1,329 mm by scenario'),
+        ('How much open water does the satellite', 'see within 500 m of each hospital?', 'Some at 44 of 75; over a tenth at 3'),
     ]
     body, y = '', 28
-    body += text(20, y, 'One question, seven workflows', 20, 700); y += 30
+    body += text(20, y, 'One question, nine workflows', 20, 700); y += 30
     t, y = lines(20, y, ['Read from the same files: AR6’s projections,', 'PSMSL’s gauge records, the registry’s',
                           'hospitals, and three height grids.'], 16, fill=MUTED)
     body += t; y += 8
@@ -80,8 +82,8 @@ def seven_questions():
         body += text(64, y + 26, a, 16, 600) + text(64, y + 48, b, 16, 600)
         body += text(64, y + 78, said, 16, 400, BLUE)
         y += 106
-    return svg(y + 10, 'One question, seven workflows',
-               'Seven numbered questions, each answered by one workflow from the same files. ' +
+    return svg(y + 10, 'One question, nine workflows',
+               'Nine numbered questions, each answered by one workflow from the same files. ' +
                ' '.join(f'{i}. {a} {b} {said}.' for i, (a, b, said) in enumerate(asks, 1)), body)
 
 
@@ -283,9 +285,109 @@ def heights_on_a_coast():
                'place is above today\'s sea and below the projected one.', body)
 
 
+def what_sentinel_2_sees():
+    """WHAT SENTINEL-2 IS (the practitioner, 2026-12-25): two satellites on one orbit, its tiles in the UTM grid, its 13
+    bands, and why band 11 finds open water. The two bars are the ninth workflow's own window: the median of the cells
+    below the level, and of those above it."""
+    body, y = '', 28
+    body += text(20, y, 'What Sentinel-2 sees', 20, 700); y += 30
+    t, y = lines(20, y, ['Two satellites of the Copernicus programme,', 'on one orbit, on opposite sides of the Earth:',
+                          'between them, every five days at the equator.'], 16, fill=MUTED)
+    body += t; y += 14
+    # The orbit: a circle, the Earth inside, 2A and 2B opposite.
+    cx, cy, r = W / 2, y + 70, 62
+    body += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{LINE}" stroke-width="1.5" stroke-dasharray="5 4"/>'
+    body += f'<circle cx="{cx}" cy="{cy}" r="34" fill="{PALE}" stroke="{BLUE}" stroke-width="1.5"/>' + text(cx, cy + 6, 'Earth', 16, 600, BLUE, 'middle')
+    for x, name in [(cx - r, '2A'), (cx + r, '2B')]:
+        body += f'<rect x="{x - 20}" y="{cy - 13}" width="40" height="26" rx="4" fill="{BLUE}"/>' + text(x, cy + 6, name, 16, 700, PAPER, 'middle')
+    y = cy + r + 34
+    body += text(20, y, 'Each scene, 290 km wide, is cut into tiles', 16, 600); y += 22
+    body += text(20, y, 'of about 110 km in the UTM grid.', 16, 600); y += 14
+    for i in range(3):
+        x = 60 + i * 96
+        fill = BLUE if i == 1 else PAPER
+        body += f'<rect x="{x}" y="{y}" width="88" height="56" fill="{PALE if i == 1 else PAPER}" stroke="{BLUE if i == 1 else LINE}" stroke-width="1.5"/>'
+    body += text(60 + 96 + 44, y + 25, '51PTS', 16, 700, BLUE, 'middle') + text(60 + 96 + 44, y + 46, 'Manila', 16, 400, BLUE, 'middle')
+    y += 56 + 34
+    body += text(20, y, '13 bands, blue to shortwave infrared:', 16, 600); y += 14
+    for i in range(13):
+        x = 20 + i * 28
+        on = i == 11  # B1-B8, B8A, B9, B10, B11, B12: band 11 is the twelfth
+        body += f'<rect x="{x}" y="{y}" width="24" height="24" rx="3" fill="{BLUE if on else PALE}"/>'
+    y += 24 + 24
+    t, y = lines(20, y, ['Band 11: 1.61 µm, 20 m cells. Water takes', 'in that light, so open water is the darkest', 'thing in the picture.'], 16)
+    body += t; y += 10
+    # The two bars: the medians of the window's water and land, as reflectance.
+    for label, value in [('Open water', WATER_MEDIAN), ('Land', LAND_MEDIAN)]:
+        width = max(2, (value + 0.1) / 0.3 * 230)
+        body += text(20, y + 18, label, 16, 600) + f'<rect x="130" y="{y + 2}" width="{width:.1f}" height="22" fill="{BLUE}"/>'
+        body += text(130 + width + 8, y + 19, f'{value:.2f}'.replace('-', '−'), 16, 400, MUTED)
+        y += 34
+    t, y = lines(20, y + 16, ['Median reflectance on 6 January 2025, from', 'the window over Manila. Bars start at −0.1.'], 16, fill=MUTED)
+    body += t
+    return svg(y + 14, 'What Sentinel-2 sees',
+               'Two satellites, Sentinel-2A and 2B, on one orbit on opposite sides of the Earth, passing every five days at the '
+               'equator between them. Each scene, 290 km wide, is cut into tiles of about 110 km in the UTM grid; Manila is on '
+               'tile 51PTS. Thirteen bands from blue to shortwave infrared, band 11 at 1.61 µm with 20 m cells. In band 11 the '
+               f'median reflectance over Manila on 6 January 2025 is {WATER_MEDIAN:.2f} for open water and {LAND_MEDIAN:.2f} for land.', body)
+
+
+def finding_the_files():
+    """HOW THE SATELLITE FILES ARE FOUND AND READ (the practitioner, 2026-12-25): the three steps the ninth workflow takes,
+    and what each gives. The bytes are those read in Fieldwork gis-2's check, 5.6 MB in 14 requests."""
+    steps_ = [('Find satellite products', ['A question becomes a product:', 'Sentinel-2 L2A on Earth Search.', 'No account is needed.']),
+              ('Search a satellite catalog', ['The study area and a date give', 'one scene, its files listed.', 'Nothing is downloaded.']),
+              ('Raster input', ['Only the window over Manila', 'is read from band 11: about', '5.6 MB of a 54.9 MB file.']),
+              ('Clip raster, Sample a raster', ['The water cells, and the water', 'within 500 m of each hospital.'])]
+    body, y = '', 28
+    body += text(20, y, 'From a question to the cells', 20, 700); y += 34
+    for i, (name, rows) in enumerate(steps_):
+        h = 46 + len(rows) * 22
+        body += f'<rect x="16" y="{y}" width="{W - 32}" height="{h}" rx="6" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>'
+        body += text(32, y + 26, name, 16, 700, BLUE)
+        t, _ = lines(32, y + 50, rows, 16, step=22)
+        body += t
+        y += h
+        if i < len(steps_) - 1:
+            body += f'<path d="M{W / 2} {y + 4} v18 m-7 -8 l7 8 l7 -8" fill="none" stroke="{INK}" stroke-width="1.5"/>'
+            y += 28
+    t, y = lines(20, y + 30, ['To look further, widen the dates: every scene', 'over the area is listed, and each is read the', 'same way. Choose a clear one first.'], 16, fill=MUTED)
+    body += t
+    return svg(y + 10, 'From a question to the cells',
+               'Four boxes joined by arrows. Find satellite products: a question becomes a product, Sentinel-2 L2A on Earth '
+               'Search, no account needed. Search a satellite catalog: the study area and a date give one scene, its files '
+               'listed, nothing downloaded. Raster input: only the window over Manila is read from band 11, about 5.6 MB of a '
+               '54.9 MB file. Clip raster and Sample a raster: the water cells, and the water within 500 m of each hospital. '
+               'To look further, widen the dates; choose a clear scene first.', body)
+
+
+def band_11_medians():
+    """The medians of the window's cells below and above the ninth workflow's level, from the window kept under
+    ~/Downloads/Fieldwork (not in this repository: the Copernicus data are read from Earth Search, not redistributed)."""
+    import json
+    import numpy
+    held = Path.home() / 'Downloads' / 'Fieldwork' / 'sentinel2-manila-b11'
+    meta = json.loads((held / 'window.json').read_text())
+    v = numpy.fromfile(held / 'window.f32', dtype='<f4')
+    v = v[numpy.isfinite(v)]
+    return float(numpy.median(v[v < WATER_LEVEL])), float(numpy.median(v[v >= WATER_LEVEL]))
+
+
+WATER_LEVEL = -0.05
+WATER_MEDIAN, LAND_MEDIAN = -0.0912, 0.0808  # replaced by main() from the window, where it is kept
+
+
 def main():
+    global WATER_MEDIAN, LAND_MEDIAN
+    try:
+        WATER_MEDIAN, LAND_MEDIAN = band_11_medians()
+        print(f'band 11 medians: water {WATER_MEDIAN:.4f}, land {LAND_MEDIAN:.4f}')
+    except FileNotFoundError:
+        print('band 11 window not kept here: drawing the medians as recorded')
     ground = ground_under_hospitals()
-    for name, drawn in [('story-seven-questions.svg', seven_questions()),
+    for name, drawn in [('story-nine-questions.svg', nine_questions()),
+                        ('story-what-sentinel-2-sees.svg', what_sentinel_2_sees()),
+                        ('story-finding-the-files.svg', finding_the_files()),
                         ('story-heights-on-a-coast.svg', heights_on_a_coast()), ('story-one-ruler.svg', one_ruler()),
                         ('story-near-the-line.svg', near_the_line(ground)),
                         ('story-how-the-level-is-built.svg', how_the_level_is_built()),

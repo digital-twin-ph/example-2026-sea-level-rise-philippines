@@ -56,7 +56,7 @@ a different number.
 
 ## Workflows
 
-The project file `fieldwork-project.json.gz` holds the workflows and a write-up of thirty-four notes, six diagrams and a photo among them, as it would be
+The project file `fieldwork-project.json.gz` holds the workflows and a write-up of forty notes, eight diagrams and a photo among them, as it would be
 submitted: the question and the datum diagram in the Introduction; sources and methods, with how to read the diagram
 and the two parts of the offset; the findings, from the gauges to the sea level projected at Manila and Surigao; and in
 the Discussion what the land's motion means, why a few centimetres are kept, why this is not a flood map, and the
@@ -64,18 +64,22 @@ checks made. Eight notes, each opening "In plain words", say what each height an
 `manual.json` builds all of it from an empty canvas.
 
 A **story map** (Notes, *Draft as* Story map) is written whole, as the West Africa Ebola genomics example's is: a
-subtitle and an introduction that breaks the question into eight; six chapters (Manila and its gauges; how much the sea
+subtitle and an introduction that breaks the question into nine; seven chapters (Manila and its gauges; how much the sea
 will rise; which hospitals the rise reaches; where Manila's ground is below the 2100 level; how fast the sea is rising;
-how the rise grows to 2150); seven Explore stops, each
-a note with a diagram or photo from `docs/` (one question in eight workflows, what a tide gauge is, heights on a low coast, one ruler at Manila's gauge, the hospitals near the
-line, how the 2100 level is built, what this does not say); a conclusion; about the data and methods; and the sources.
+how the rise grows to 2150; what the satellite sees near the hospitals); nine Explore stops, each
+a note with a diagram or photo from `docs/` (one question in nine workflows, what a tide gauge is, heights on a low coast, one ruler at Manila's gauge, the hospitals near the
+line, how the 2100 level is built, what Sentinel-2 sees, how the satellite files are found and read, what this does not
+say); a conclusion; about the data and methods; and the sources.
 `scripts/make_story_diagrams.py` draws the diagrams 400 px wide with no text under 16 px, the hospitals near the line
 from this repository's own files, and stops if it does not give the workflows' counts (6 of 75 below the level, 17
-within 0.45 m of it). The seven Explore notes are in the write-up too. Everything in it was drafted on 2026-12-14 for
+within 0.45 m of it). The nine Explore notes are in the write-up too. Everything in it was drafted on 2026-12-14 for
 review. *Heights on a low coast* (added 2026-12-15) is the write-up's vertical-datum diagram, `docs/vertical-datums.svg`,
 drawn again at the story's width with the Introduction note's words; at 1200 px its labels would read at 5 to 6 px there.
 *What a tide gauge is* (added 2026-12-15) shows Kerry Raymond's photo of the gauge on the jetty at Palm Cove,
-Queensland: rotated upright, resized to 800 px wide and its EXIF, with a GPS position, removed.
+Queensland: rotated upright, resized to 800 px wide and its EXIF, with a GPS position, removed. *What Sentinel-2 sees* and
+*How the satellite files are found and read* (added 2026-12-25) say what the satellite and its files are and how the
+ninth workflow finds and reads them; the first draws the median band 11 reflectance of water and of land from the window
+kept under `~/Downloads/Fieldwork/sentinel2-manila-b11`, and falls back to the recorded medians where it is not kept.
 
 **How the story map is assembled.** The manual builds it as it builds the workflows: each chapter is marked on its step,
 in that step's Inspector under **In the story map**, as soon as the step has run. Then come the Explore notes, then the
@@ -89,9 +93,10 @@ parts.
 | 4 | Chapter 4, *Where Manila's ground is below the 2100 level*: mark the Map *Manila: ground below the 2100 level* | workflow 5, at its end |
 | 5 | Chapter 5, *How fast the sea is rising*: mark its Table, *Manila against Surigao, by the gauges and by AR6*, with the dates 1988 to 2014 | workflow 7 |
 | 6 | Chapter 6, *How the rise grows to 2150*: mark the Chart *Manila's projected rise, every decade, each scenario*, with the dates 2020 to 2150 | workflow 8 |
-| 7 | Add the seven Explore notes in Notes, each with its diagram or photo from `docs/` | workflow 8, after chapter 6 |
-| 8 | Open **Draft: Story map** and write the subtitle, introduction, conclusion, about the data and methods, and the sources | workflow 8 |
-| 9 | Add the seven notes to Explore, in order | workflow 8, last |
+| 7 | Chapter 7, *What the satellite sees near the hospitals*: mark the Map *Open water within 500 m of each hospital, 6 January 2025*, with the date 2025-01-06 | workflow 9 |
+| 8 | Add the nine Explore notes in Notes, each with its diagram or photo from `docs/` | workflow 9, after its four notes |
+| 9 | Open **Draft: Story map** and write the subtitle, introduction, conclusion, about the data and methods, and the sources | workflow 9 |
+| 10 | Add the nine notes to Explore, in order | workflow 9, last |
 
 Workflows 4 and 6 are not chapters: the baseline check and Surigao are in the write-up, not the story.
 
@@ -136,6 +141,22 @@ Workflows 4 and 6 are not chapters: the baseline check and Surigao are in the wr
    second workflow's number.
    Not established: why, how well a straight line fits 15 scattered years, or that the rate holds after 2014, where
    Surigao's shared years end.
+9. **How much open water does the satellite see within 500 m of each hospital?** Sentinel-2B's band 11, shortwave
+   infrared at 1.61 µm, on 6 January 2025 (scene `S2B_51PTS_20250106_0_L2A`, tile 51PTS, 4.0% of the tile under cloud
+   as the catalog states it), found with **Find satellite products** (the topic *Flooding and surface water*) and
+   **Search a satellite catalog** on Earth Search, and read by **Raster input** in its own grid, UTM zone 51N, at its
+   20 m cells: only the window over the study area, about 5.6 MB of the 54.9 MB file. **Clip raster** keeps the cells
+   below −0.05 as open water: the window's values have two peaks, water near −0.09 and land near 0.08, and −0.05 is
+   the valley between them (Otsu's split, 0.009, falls on the land's side). **Geometry buffer** draws 500 m around each
+   hospital on the ellipsoid, **Sample a raster** counts the cells whose centre is in each circle, and **Apply ruleset**
+   gives the share that is water and its area. Water is within 500 m of **44 of the 75 hospitals**, and more than a
+   tenth of the circle at 3: Tondo Medical Center (29.9%), Ospital ng Maynila Medical Center (14.6%) and Justice Jose
+   Abad Santos General Hospital (14.0%). A count in Python on the window read again with rasterio (128-sided circles
+   from pyproj, the study area clipped and the cells counted with shapely) agrees for every hospital, cell for cell.
+   Not established: anything about floods. It is one dry-season morning; the level is read from this scene; about 30%
+   of the cells read below zero, because the file's offset of −0.1 is larger than dark water's stored value, and are
+   kept as read; deep shadow beside tall buildings can count as water. Sample a raster totals values over an area, and
+   no widget counts the cells of one kind, so the counts are read from the cells column it writes beside the total.
 
 ## What this does not say
 
@@ -253,6 +274,12 @@ workflows fetch it and run (the practitioner, 2026-12-12). The project file keep
 
 **Surigao's study area:** a box inside Surigao City's bounds in geoBoundaries' PHL ADM3 (gbOpen, 2020, CC BY 3.0
 IGO).
+
+**Satellite:** contains modified Copernicus Sentinel data 2025, processed by ESA. Sentinel-2B Level-2A, scene
+`S2B_51PTS_20250106_0_L2A`, band 11, read by Fieldwork from
+[Earth Search](https://earth-search.aws.element84.com/v1) by Element 84, on Amazon Web Services' open data, under the
+[Sentinel data legal notice](https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice) that the
+scene's catalog record names as its licence: free, full and open. Nothing of it is kept in this repository; Fieldwork's tests read a cut of the window, kept in Fieldwork.
 
 **Photo of a tide gauge:** Kerry Raymond, *Storm tide monitoring equipment on the jetty at Palm Cove, 2018*,
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Storm_tide_monitoring_equipment_on_the_jetty_at_Palm_Cove,_2018.jpg),

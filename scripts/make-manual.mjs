@@ -312,11 +312,12 @@ const WRITE_UP=[
 // workflow for assembled"): each chapter is marked on its step as soon as that step has run, so a note before each says
 // which chapter it is, and the first says how the whole is put together.
 const STORY_CHAPTERS=['Manila and its tide gauges','How much the sea will rise','Which hospitals the rise reaches',
-  'Where Manila’s ground is below the 2100 level','How fast the sea is rising','How the rise grows to 2150'];
+  'Where Manila’s ground is below the 2100 level','How fast the sea is rising','How the rise grows to 2150',
+  'What the satellite sees near the hospitals'];
 const chapterNote=title=>{const n=STORY_CHAPTERS.indexOf(title)+1;
   if(!n)throw new Error(`${title} is not one of STORY_CHAPTERS`);
   return n===1
-    ?{note:`This project writes towards a story map as well as a publication. Its story map is assembled as you build: ${STORY_CHAPTERS.length} chapters, each a step marked In the story map under Story chapters… as soon as the step has run, in workflows 1, 2, 3, 5, 7 and 8. After the last chapter, you add the seven notes a reader explores, then write the story's parts. This map is chapter 1 of ${STORY_CHAPTERS.length}: “${title}”.`}
+    ?{note:`This project writes towards a story map as well as a publication. Its story map is assembled as you build: ${STORY_CHAPTERS.length} chapters, each a step marked In the story map under Story chapters… as soon as the step has run, in workflows 1, 2, 3, 5, 7, 8 and 9. After the last chapter, you add the nine notes a reader explores, then write the story's parts. This map is chapter 1 of ${STORY_CHAPTERS.length}: “${title}”.`}
     :{note:`Chapter ${n} of ${STORY_CHAPTERS.length}: press Story chapters… and mark this step In the story map. Its chapter is “${title}”.`};};
 // A CHAPTER IS WRITTEN IN A DIALOG, not on the step's panel (Fieldwork 0.234 item 5, 2026-12-18). The Inspector's
 // Story map section says in one sentence which chapters the story takes from this step, and **Story chapters…** opens
@@ -360,6 +361,12 @@ const CHAPTERS={
   decades:p('**How the rise grows to 2150.** AR6 projects Manila’s gauge every decade, under five scenarios of emissions, each with a likely range: the 17th to the 83rd percentile. Drawn together, as Kopp and others drew tide-gauge projections, each scenario’s median is a line and its range is shaded.',
     'To 2050 the scenarios barely part: **434 to 484 mm**. By 2100 they span **932 to 1,329 mm**, with SSP2-4.5 at the 1,124 mm the second chapter reads. By 2150 they span **1,418 to 2,199 mm**, and the likely ranges are wider than the gap between neighbouring scenarios.',
     '**What this does not say:** which scenario the world will follow. Low confidence, which adds ice-sheet processes AR6 could not rule out, is in the file and not drawn; at Manila it reaches higher.')};
+// THE SATELLITE'S CHAPTER (the practitioner, 2026-12-25: "Yes, build the Manila sea-level example with B11", then "Yes,
+// add it as workflow 9 and chapter 7"). Its numbers are the ninth workflow's, checked in Python against rasterio's read of
+// the same window and pyproj's geodesic circles. Drafted for the practitioner's review, as the other chapters were.
+CHAPTERS.water=p('**What a satellite sees today.** The other chapters ask where the sea is projected to stand. This one asks where water stands now. On 6 January 2025, a clear morning in the dry season, Sentinel-2B photographed Manila Bay. Its band 11, shortwave infrared at 1.61 µm, is dark wherever there is open water, because water absorbs that light. Cells reflecting less than −0.05 are counted as open water, the level between the dark peak of the water and the bright peak of the land.',
+  'Within 500 m of **44 of the 75 hospitals** the satellite saw some open water, mostly the bay, the Pasig River and the esteros. For three it was more than a tenth of the circle: **Tondo Medical Center, 29.9%**, Ospital ng Maynila Medical Center, 14.6%, and Justice Jose Abad Santos General Hospital, 14%.',
+  '**What this does not say:** one dry-season morning is not a flood. A hospital with no water near it on 6 January can stand in water after a typhoon. The level is a choice read from the data, and another level gives other counts. About 30% of the cells read below zero, because the file’s offset of −0.1 is larger than dark water’s stored value; they are kept as read.');
 const STORY_PARTS=[
   // A DRAFT FOR THE PRACTITIONER TO REVIEW (2026-12-15: "For sea level example just add a draft title"); the story was
   // titled with the project's name.
@@ -368,18 +375,19 @@ const STORY_PARTS=[
   ['role:storyIntroduction','Introduction · one paragraph',p(
     'Manila’s shore on Manila Bay is low, built over, and sinking. In a box over coastal Manila, the Department of Health’s registry lists 75 hospitals, all within 12 km of the Manila tide gauge. IPCC AR6 projects how much higher the sea will stand at that gauge by 2100. The question a planner asks next is plain: **which of those hospitals stand on ground lower than that?**',
     'It cannot be answered in one step. A projection is a rise at a gauge, measured from the average sea of 1995–2014. A terrain model gives the ground’s height above the geoid, a surface of equal gravity. Neither says the other’s height. Before a rise can be set against the ground, four heights have to be put on one ruler: the ground, the geoid it is measured from, the average sea, and the rise.',
-    '**Breaking the question into eight.** Each is one workflow, built from the same files:',
-    '1. **Which gauge’s projection applies to each hospital, and how far away is it?**\n2. **How much is the sea projected to rise at that gauge by 2100?**\n3. **Which hospitals stand on ground below the sea level projected for 2100?**\n4. **What does each gauge’s own record say about the baseline AR6 measures from?**\n5. **Where is Manila’s ground below the 2100 level?**\n6. **Where is Surigao’s, at a second gauge, for comparison?**\n7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?**\n8. **How does Manila’s projected rise grow, decade by decade, in each scenario?**',
-    'Read through the six chapters, then go on to Explore for what lies behind them: what a tide gauge is, the heights a coast is measured from, the ruler, the hospitals near the line, how the level is built, and what this does not say.')],
+    '**Breaking the question into nine.** Each is one workflow, built from the same files:',
+    '1. **Which gauge’s projection applies to each hospital, and how far away is it?**\n2. **How much is the sea projected to rise at that gauge by 2100?**\n3. **Which hospitals stand on ground below the sea level projected for 2100?**\n4. **What does each gauge’s own record say about the baseline AR6 measures from?**\n5. **Where is Manila’s ground below the 2100 level?**\n6. **Where is Surigao’s, at a second gauge, for comparison?**\n7. **How much faster does the sea rise at Manila than at Surigao, and does AR6 agree?**\n8. **How does Manila’s projected rise grow, decade by decade, in each scenario?**\n9. **How much open water does the satellite see within 500 m of each hospital, today?**',
+    'Read through the seven chapters, then go on to Explore for what lies behind them: what a tide gauge is, the heights a coast is measured from, the ruler, the hospitals near the line, how the level is built, what Sentinel-2 is, how its files are found and read, and what this does not say.')],
   ['role:conclusion','Conclusion · one paragraph',p(
     'Set on one ruler, the published evidence gives an answer that is narrow, and that can be checked.',
     '- **The rise at Manila is large, and nearly half of it is the land.** By 2100 under SSP2-4.5, the median projection at Manila’s gauge is 1,124 mm, of which about 520 mm is the land’s own sinking.\n- **The gauges say the land is sinking faster than AR6 assumes.** Over 1988–2014 the sea at Manila rose 10.86 mm a year faster than at Surigao; AR6’s land motion accounts for 5.79.\n- **Six of Manila’s 75 hospitals stand on ground below the 2100 level, and 17 are too close to the line to call.** Two of the six are the only registry hospitals of the study area in Navotas and in Malabon.\n- **Small numbers matter near the line.** The 29 mm between two averaging periods moves one hospital across it; DeltaDTM’s typical error of 0.45 m could move many more.\n- **Where a gauge’s record is incomplete, nothing is drawn.** Six of the eight gauges miss a year the baseline needs.',
     'Read with its limits, this is a list of hospitals whose ground is worth surveying first. It is not a list of hospitals that will flood.')],
   ['role:storyAbout','About the data and methods · one or two paragraphs',p(
-    '**How it was made.** Eight workflows, each built in Fieldwork by following this example’s manual from an empty canvas; the published project is the result of that run. Each step’s receipt states what it read and how it was set, and the steps that make a table from tables show the SQL each amounts to.',
+    '**How it was made.** Nine workflows, each built in Fieldwork by following this example’s manual from an empty canvas; the published project is the result of that run. Each step’s receipt states what it read and how it was set, and the steps that make a table from tables show the SQL each amounts to.',
     '**The heights.** The ground is DeltaDTM v1.1, bare ground in cells of about 30 m, above EGM2008. The average sea is DTU25MSS, the 1993–2012 mean sea surface above the ellipsoid, less EGM2008’s height there, plus the shift to 1995–2014 that each gauge’s PSMSL record gives. The rise is IPCC AR6’s Sea Level Projections, version 20210809, medium confidence: SSP2-4.5, 2100, the median, with vertical land motion. No national datum is used.',
     '**The hospitals.** The 75 hospitals in a box over coastal Manila, 120.93° to 121.05° E and 14.52° to 14.68° N, and the 4 in a box over Surigao, that the Department of Health’s National Health Facility Registry (September 2026) lists with a position from the National Housing Authority, read through PhilFacilities on 2026-12-12. Clinics, health centres and hospitals missing from the registry are not among them.',
-    '**Checks.** The eight AR6 site numbers agree with PSMSL’s station pages in number, name and position. The count of hospitals below the line, 6 of 75, and the two rates of rise, 10.86 and 5.79 mm a year, were each checked in Python on the source files.')],
+    '**Today’s water.** Sentinel-2B’s Level-2A surface reflectance, band 11, of 6 January 2025 (scene S2B_51PTS_20250106_0_L2A, tile 51PTS, 4.0% of the tile under cloud as the catalog states it), from Earth Search, read in its own grid, UTM zone 51N, at its 20 m cells. A cell counts as open water below −0.05. A cell counts towards a hospital when its centre is within 500 m of it, measured on the ellipsoid.',
+    '**Checks.** The eight AR6 site numbers agree with PSMSL’s station pages in number, name and position. The count of hospitals below the line, 6 of 75, and the two rates of rise, 10.86 and 5.79 mm a year, were each checked in Python on the source files. The satellite window was read again with rasterio and agrees cell for cell, and the water within 500 m of each hospital was counted again with pyproj and shapely.')],
   ['role:storyCredits','Sources and credits · as needed',p(
     '**Sea-level projections:** Garner, G. G., et al. 2021, IPCC AR6 Sea Level Projections, version 20210809, doi:10.5281/zenodo.5914709, CC BY 4.0; Fox-Kemper, B., et al. 2021, Ocean, Cryosphere and Sea Level Change, IPCC AR6 WG1 Chapter 9, doi:10.1017/9781009157896.011; Kopp, R. E., Garner, G. G., et al. 2023, The Framework for Assessing Changes To Sea-Level (FACTS) v1.0, Geoscientific Model Development 16, 7461–7489, doi:10.5194/gmd-16-7461-2023.',
     '**Ground:** Pronk, M., et al. 2024, DeltaDTM: a global coastal digital terrain model, Scientific Data 11, 273, doi:10.1038/s41597-024-03091-9; data doi:10.4121/21997565, CC BY 4.0.',
@@ -388,13 +396,14 @@ const STORY_PARTS=[
     '**Tide gauge records:** Permanent Service for Mean Sea Level (PSMSL), 2026, Tide Gauge Data, retrieved 2026-12-10 from psmsl.org; Holgate, S. J., et al. 2013, Journal of Coastal Research 29(3), 493–504, doi:10.2112/JCOASTRES-D-12-00175.1. The eight gauges’ records were supplied to PSMSL by NAMRIA’s Hydrography Department.',
     '**Hospitals:** Department of Health — National Health Facility Registry, September 2026 snapshot, read through PhilFacilities; positions from the National Housing Authority. The positions’ licence is not established.',
     '**Study areas:** Surigao’s inside Surigao City’s bounds in geoBoundaries’ PHL ADM3 (gbOpen, CC BY 3.0 IGO). The study areas, diagrams, manual and scripts are the Fieldwork project’s, CC0 1.0.',
+    '**Satellite:** contains modified Copernicus Sentinel data 2025, processed by ESA: Sentinel-2B Level-2A, scene S2B_51PTS_20250106_0_L2A, read from Earth Search by Element 84, on Amazon Web Services’ open data, under the Sentinel data legal notice its catalog record names: free, full and open.',
     '**Photo:** the tide gauge at Palm Cove, Kerry Raymond, CC BY 4.0, via Wikimedia Commons.')]];
 // THE EXPLORE STOPS: a note each, with its diagram, in the write-up's sections as the genomics example's are.
 const EXPLORE=[
-  {section:'Methods',fn:'rationale',file:'docs/story-eight-questions.svg',
-    text:p('**1. One question, eight workflows.**','“Which hospitals will the sea reach?” sounds like one question. It is eight, each small enough to check: which gauge applies, how much it rises, which hospitals stand below it, what the gauges’ records say about the baseline, where the ground is low at Manila and at Surigao, whether the gauges agree with AR6, and how the rise grows, decade by decade, to 2150.','Every workflow reads the same files, so every answer stands on the same evidence. Open any of them in this project to look at, or run again, each step.'),
-    alt:'Eight numbered boxes, one for each workflow, each with its question and its answer: 1, all 75 hospitals take Manila’s gauge, 1.3 to 12.0 km away; 2, 1,124 mm by 2100, 520 mm of it the land; 3, 6 of 75 below the level, 17 too close to call; 4, the baseline shift is 29 mm at Manila and 8 at Surigao; 5, the level is 2.08 m above the geoid at Manila; 6, 1.74 m at Surigao, whose 4 hospitals stand higher; 7, the gauges show 10.86 mm a year, AR6 5.79; 8, by 2100 the scenarios span 932 to 1,329 mm.',
-    caption:'One question about hospitals and the sea, broken into eight workflows that read the same files.'},
+  {section:'Methods',fn:'rationale',file:'docs/story-nine-questions.svg',
+    text:p('**1. One question, nine workflows.**','“Which hospitals will the sea reach?” sounds like one question. It is nine, each small enough to check: which gauge applies, how much it rises, which hospitals stand below it, what the gauges’ records say about the baseline, where the ground is low at Manila and at Surigao, whether the gauges agree with AR6, how the rise grows, decade by decade, to 2150, and where a satellite sees water near the hospitals today.','Every workflow reads the same files, so every answer stands on the same evidence. Open any of them in this project to look at, or run again, each step.'),
+    alt:'Nine numbered boxes, one for each workflow, each with its question and its answer: 1, all 75 hospitals take Manila’s gauge, 1.3 to 12.0 km away; 2, 1,124 mm by 2100, 520 mm of it the land; 3, 6 of 75 below the level, 17 too close to call; 4, the baseline shift is 29 mm at Manila and 8 at Surigao; 5, the level is 2.08 m above the geoid at Manila; 6, 1.74 m at Surigao, whose 4 hospitals stand higher; 7, the gauges show 10.86 mm a year, AR6 5.79; 8, by 2100 the scenarios span 932 to 1,329 mm; 9, the satellite sees open water within 500 m of 44 of the 75 hospitals, and more than a tenth of the circle at 3.',
+    caption:'One question about hospitals and the sea, broken into nine workflows that read the same files.'},
   // WHAT A TIDE GAUGE LOOKS LIKE (the practitioner, 2026-12-15: "Can we look for a picture or tide gauge?"; download
   // agreed the same day). Kerry Raymond's photo, CC BY 4.0, from Wikimedia Commons, rotated upright, resized to 800 px wide
   // and its EXIF (with a GPS position) removed; kept in docs/photos/ apart from the CC0 files.
@@ -420,8 +429,19 @@ const EXPLORE=[
     text:p('**6. Under the hood: how the 2100 level is built.**','No height in this story is typed in. Two Sample raster steps read the average sea and the geoid at the gauge. An Apply ruleset step then computes, rule by rule, the sea above the geoid, the shift to the AR6 baseline, and the level for 2100, each rule reading what the one before it gave; its SQL shows the same arithmetic as a query. Contour lines and Clip raster draw the ground below the level.','Open the fifth workflow and select any step to see what it read, what it gave, and its receipt.'),
     alt:'Six boxes from top to bottom. Sample raster reads DTU25MSS at the gauge, 43.937 m, and EGM2008, 43.009 m, above the ellipsoid. Apply ruleset takes one from the other, 0.928 m, adds the shift to 1995–2014 from the gauge’s record, 0.029 m, and AR6’s median rise, 1.124 m, giving 2.081 m. Contour lines and Clip raster draw the ground below it.',
     caption:'The 2100 level at Manila’s gauge, built step by step from three published sources.'},
+  // WHAT SENTINEL-2 IS, AND HOW ITS FILES ARE FOUND AND READ (the practitioner, 2026-12-25: "We have to explain what
+  // Sentinel 2a satellite and its data are. And in Explore, we also need to describe the process for downloading satellite
+  // data or what makes sense as an exploration flow."). The scene is Sentinel-2B's: the two satellites are a pair.
+  {section:'Methods',fn:'source',file:'docs/story-what-sentinel-2-sees.svg',
+    text:p('**7. What Sentinel-2 sees.**','Sentinel-2 is a pair of European satellites, Sentinel-2A and Sentinel-2B, of the Copernicus programme, run by the European Space Agency. They fly the same orbit on opposite sides of the Earth, so between them they pass over the same place every five days at the equator, more often further north and south. Each photographs a strip 290 km wide, in 13 bands of light from blue to shortwave infrared, in cells of 10, 20 or 60 m.','The files are cut into tiles of about 110 km in the UTM grid: Manila is on tile 51PTS, in zone 51 north, so its cells are 20 m squares in metres east and north, not degrees. Level-2A is the surface reflectance: the share of the light reaching the ground that the ground sends back, with the atmosphere taken out. In band 11, at 1.61 µm, water sends back almost none, so open water is the darkest thing in the picture.'),
+    alt:'A diagram, not to scale. At the top, two satellites, 2A and 2B, on one orbit on opposite sides of the Earth. Below, a strip of ground 290 km wide under one of them, divided into square tiles of 110 km; one tile, 51PTS, holds Manila. Below that, a row of 13 bands from blue to shortwave infrared, band 11 marked at 1.61 µm, 20 m cells. At the bottom, two bars for band 11: water reflects almost nothing, land a tenth or more.',
+    caption:'Sentinel-2 is two satellites on one orbit. Each scene is cut into tiles in the UTM grid, and in band 11 open water is the darkest thing seen.'},
+  {section:'Methods',fn:'method',file:'docs/story-finding-the-files.svg',
+    text:p('**8. How the satellite files are found and read.**','Nothing is downloaded whole. Find satellite products turns a question into a product: here, the topic Flooding and surface water offers Sentinel-2 Level-2A on Earth Search, which needs no account. Search a satellite catalog asks Earth Search which scenes cover the study area on the dates given, and lists them with their files. Raster input then reads only the part of band 11’s file over the study area, by asking for those bytes: about 5.6 MB of a 54.9 MB file.','To explore further, widen the dates in Search a satellite catalog: every scene over the area is listed, and each can be read the same way. A cloudy scene shows cloud, not water, so a clear scene is chosen before reading. This one was the clearest of January to April 2025.'),
+    alt:'Four boxes from top to bottom, joined by arrows. Find satellite products: a question becomes a product, Sentinel-2 L2A on Earth Search, no account. Search a satellite catalog: the study area and a date give one scene, S2B_51PTS_20250106_0_L2A, and its files; nothing is downloaded. Raster input: only the window over Manila is read from band 11, about 5.6 MB of 54.9 MB. Clip raster and Sample a raster: the water cells and the water near each hospital.',
+    caption:'From a question to the cells over Manila: a product, a catalog search, and a read of only the window needed.'},
   {section:'Discussion',fn:'limitation',file:'docs/story-what-this-does-not-say.svg',
-    text:p('**7. What this does not say.**','Four limits to keep in mind whenever a sea-level projection is read for a place. It is not a flood map: no tide, surge, drain, pump or seawall is counted. One gauge stands for the whole city, up to 12 km away. The ground is known to about 0.45 m, and 17 hospitals stand within that of the line. And AR6 takes the land’s sinking as steady, while the gauges show Manila sinking faster.','No hospital is said here to lie below a projected sea level. The six are where to look first.'),
+    text:p('**9. What this does not say.**','Four limits to keep in mind whenever a sea-level projection is read for a place. It is not a flood map: no tide, surge, drain, pump or seawall is counted. One gauge stands for the whole city, up to 12 km away. The ground is known to about 0.45 m, and 17 hospitals stand within that of the line. And AR6 takes the land’s sinking as steady, while the gauges show Manila sinking faster.','No hospital is said here to lie below a projected sea level. The six are where to look first.'),
     alt:'Four cards: Not a flood map, two numbers at each hospital with no tide, surge, drain, pump or seawall; One gauge for the whole city, up to 12 km away; The ground is known to plus or minus 0.45 m, with 17 hospitals within it of the line; The land’s sinking, assumed steady, while the gauges show Manila sinking against Surigao twice as fast as AR6 assumes.',
     caption:'Four limits for reading a sea-level projection at a place.'}];
 const exploreNote=({section,fn,file,text,alt,caption})=>[
@@ -445,7 +465,7 @@ const storyMap=()=>[
     {click:'[data-pub-save]',label:'Save'}]),
   {note:'Then choose the notes for Explore, in order.'},
   ...EXPLORE.map(n=>({choose:'story-explore-add',label:'Add a note to Explore',option:n.text.split('\n\n')[0]})),
-  {see:'the story map whole: its subtitle, introduction, six chapters, Explore with seven notes, the photo and the diagrams, the conclusion and the sources',within:'#publication-view',check:'What this does not say'},
+  {see:'the story map whole: its subtitle, introduction, seven chapters, Explore with nine notes, the photo and the diagrams, the conclusion and the sources',within:'#publication-view',check:'What this does not say'},
   {click:'[data-publication-back]',label:'Back to Notes'}];
 const workflows=[];
 
@@ -1035,7 +1055,119 @@ workflows.push({name:DECADES,steps:[
   {click:'[data-view="results"]',label:'Results'},
   {see:'the five scenarios’ lines drawn in Results, each shaded across its likely range',appears:'#vega-chart path[aria-roledescription="area mark"]'},
   {note:'At 2100 the SSP2-4.5 line passes 1,124 mm, the second workflow’s number; by 2150 the scenarios are further apart than they are in 2100.'},
-  ...chapter('decadesChart','How the rise grows to 2150',CHAPTERS.decades,{date:'2020-01-01',dateEnd:'2150-12-31'}),
+  ...chapter('decadesChart','How the rise grows to 2150',CHAPTERS.decades,{date:'2020-01-01',dateEnd:'2150-12-31'})]});
+
+// 9. WHAT THE SATELLITE SEES NEAR THE HOSPITALS (the practitioner, 2026-12-25: "Yes, build the Manila sea-level example with
+// B11", then "Yes, add it as workflow 9 and chapter 7"). Sentinel-2's band 11 over the study area, read in its own UTM grid
+// (Fieldwork gis-2), the cells below a level kept as open water, and each hospital's 500 m circle counted.
+// THE LEVEL, -0.05, READ FROM THE DATA (2026-12-25): the window's values have two peaks, water at -0.10 to -0.08 (about
+// 130,000 cells) and land near 0.07, and the fewest cells between them are at -0.04 to -0.03. Otsu's split, 0.009, falls on
+// the land's side, pulled by the water's large peak, so the valley is used, not Otsu.
+// COUNTING CELLS OF A KIND IS A WIDGET GAP (gis-4): Sample a raster totals values over an area, and a total of
+// reflectance means nothing, so the count is read from the cells column it writes beside the total.
+const WATER='How much open water does the satellite see within 500 m of each hospital?';
+const SAT_SCENE='S2B_51PTS_20250106_0_L2A';
+const WATER_NOTES=[
+  {section:'Methods',fn:'source',
+    text:`**Today’s water: Sentinel-2.** Sentinel-2B’s Level-2A surface reflectance of 6 January 2025, scene ${SAT_SCENE}, tile 51PTS, in UTM zone 51N, from Earth Search by Element 84, on Amazon Web Services’ open data; the catalog puts 4.0% of the tile under cloud. Band 11, shortwave infrared at 1.61 µm, at 20 m cells. Each stored value is multiplied by 0.0001 and has 0.1 taken away, as the file’s catalog record states for processing baseline 05.11. Contains modified Copernicus Sentinel data 2025.`},
+  {section:'Methods',fn:'method',
+    text:'**Water near each hospital.** Raster input read the window of band 11 over the study area in the file’s own grid, without resampling. Clip raster kept the cells below −0.05, the level between the two peaks of the window’s values, water and land. Geometry buffer drew a circle of 500 m around each hospital, on the ellipsoid. Sample a raster counted, in each circle, the cells whose centre is inside it: those kept as water, and the rest. Apply ruleset gave the share of the circle that is water, and its area at 400 m² a cell.'},
+  {section:'Results',fn:'finding',
+    text:'On 6 January 2025 the satellite saw open water within 500 m of 44 of the 75 hospitals. For three it was more than a tenth of the circle: Tondo Medical Center, 29.9%; Ospital ng Maynila Medical Center, 14.6%; and Justice Jose Abad Santos General Hospital, 14.0%. For every hospital the counts agree, cell for cell, with a second count made in Python on the window read again with rasterio: circles of 128 sides on the ellipsoid from pyproj, the study area clipped and the cells counted with shapely.'},
+  {section:'Discussion',fn:'limitation',
+    text:'**One morning, one level.** This is open water on one clear morning of the dry season, not a flood: a hospital with no water near it on 6 January can stand in water after a typhoon. The level, −0.05, is read from this scene’s values, and another level gives other counts. About 30% of the window’s cells read below zero, because the file’s offset of −0.1 is larger than dark water’s stored value; they are kept as read. Deep shadow beside tall buildings is dark in band 11 too, and can be counted as water. Circles at the edge of the study area are cut by it, and count only the cells inside.'}];
+workflows.push({name:WATER,steps:[
+  ...steps.newWorkflow(),
+  ...steps.name(WATER),
+  {note:'The other workflows ask where the sea is projected to stand. This one asks where water stands today, as a satellite sees it: Sentinel-2’s band 11 over Manila on a clear morning, 6 January 2025, and the open water within 500 m of each hospital.'},
+  ...steps.area('manilaArea'),
+  {note:'The satellite: under the topic Flooding and surface water, Sentinel-2’s surface reflectance, Level-2A, on Earth Search, with no account.'},
+  {add:'find_satellite_products',as:'product'},{select:'product'},
+  {click:'#configure-step',label:'Configure…',opens:'Find satellite products'},
+  {fill:'sat-question',label:'Research topic or measurement',value:'Flooding and surface water',dialog:'Find satellite products'},
+  {click:'#sat-find',label:'Find data pathways',dialog:'Find satellite products'},
+  {click:'[data-sat-choose="sentinel2-reflectance"]',label:'Choose this product',dialog:'Find satellite products'},
+  {click:'#sat-close',label:'Done',dialog:'Find satellite products'},
+  {note:`The scene: 6 January 2025 over the study area. One scene covers it, ${SAT_SCENE}, the clearest of January to April 2025. The catalog lists its files; none is downloaded.`},
+  {add:'search_satellite_catalog',as:'search'},
+  {connect:{from:'product',to:'search',port:'product'}},
+  {connect:{from:'manilaArea',to:'search',port:'area'}},
+  {select:'search'},
+  {click:'#configure-step',label:'Configure…',opens:'Search a satellite catalog'},
+  {fill:'cat-from',label:'From',value:'2025-01-06',dialog:'Search a satellite catalog'},
+  {fill:'cat-until',label:'Until',value:'2025-01-06',dialog:'Search a satellite catalog'},
+  {click:'#cat-search',label:'Search',dialog:'Search a satellite catalog'},
+  {see:`the one scene found, ${SAT_SCENE}, listed under Coverage`,appears:'#cat-coverage .satellite-items',dialog:'Search a satellite catalog'},
+  {click:'#cat-close',label:'Done',dialog:'Search a satellite catalog'},
+  {note:'Band 11 as one raster over the study area: only that window of the file is read, in the file’s own grid, UTM zone 51N, at its 20 m cells.'},
+  {add:'raster_input',as:'b11'},
+  {connect:{from:'manilaArea',to:'b11',port:'area'}},
+  {connect:{from:'search',to:'b11',port:'files'}},
+  {select:'b11'},...labelled('raster-label','Band 11, Sentinel-2B, 6 January 2025'),
+  {note:'Open water: the cells below −0.05. The window’s values have two peaks, water near −0.09 and land near 0.07, and −0.05 is the valley between them.'},
+  {add:'clip_raster',as:'water'},
+  {connect:{from:'manilaArea',to:'water',port:'area'}},
+  {connect:{from:'b11',to:'water',port:'raster'}},
+  {select:'water'},
+  {click:'#configure-step',label:'Configure…',opens:CLIP},
+  {click:'label:has(#clip-below-on)',label:'Keep only the cells below a level',dialog:CLIP},
+  {fill:'clip-level',label:'The level, in the raster’s own unit',value:'-0.05',dialog:CLIP},
+  {click:'#config-apply',label:'Apply',dialog:CLIP},
+  ...labelled('clip-raster-label','Open water: band 11 below −0.05'),
+  {note:'The hospitals, as in the first workflow, and a circle of 500 m around each, kept separate.'},
+  ...steps.hospitals('hospitals','manila','Registry hospitals, Manila'),
+  {add:'buffer_point',as:'near'},
+  {connect:{from:'hospitals',to:'near',port:'points'}},
+  {select:'near'},
+  {click:'#configure-step',label:'Configure…',opens:'Geometry buffer'},
+  {fill:'bp-distance',label:'Radius in metres',value:'500',dialog:'Geometry buffer'},
+  {choose:'bp-yields',label:'Where several areas are drawn',value:'polygons',shown:'Keep each one separate, as a polygon layer',dialog:'Geometry buffer'},
+  {click:'#config-apply',label:'Apply',dialog:'Geometry buffer'},
+  ...labelled('bp-label','500 m around each hospital'),
+  {note:'In each circle, the cells whose centre is inside it: the water cells, in the column cells, and the rest, in cells_no_data. The total it writes is of reflectance, which means nothing summed; the counts are what this workflow reads.'},
+  {add:'sample_raster',as:'waterNear'},
+  {connect:{from:'near',to:'waterNear',port:'areas'}},
+  {connect:{from:'water',to:'waterNear',port:'raster'}},
+  {select:'waterNear'},
+  {click:'#configure-step',label:'Configure…',opens:SAMPLE},
+  {fill:'sample-attribute',label:'Name of the total',value:'b11_sum',dialog:SAMPLE},
+  {fill:'sample-unit',label:'What those values measure',value:'band 11 reflectance, summed; not read here',dialog:SAMPLE},
+  {click:'#config-apply',label:'Apply',dialog:SAMPLE},
+  {fill:'sample-label',label:'Label',value:'Water cells within 500 m of each hospital'},
+  {add:'table_output',as:'waterTable'},
+  {connect:{from:'waterNear',to:'waterTable',port:'polygons'}},
+  {run:true},
+  {note:'The share of each circle that is water, and its area: rules, so each number says how it was made.'},
+  {add:'apply_ruleset',as:'waterShare'},{select:'waterShare'},
+  {click:'#configure-step',label:'Configure…',opens:RULES},
+  {choose:'ruleset-choice',label:'Ruleset',value:'authored',shown:'Write rules for this step',dialog:RULES},
+  {click:'#ruleset-config #config-apply',label:'Apply',dialog:RULES},
+  {click:'#rule-editor #config-apply',label:'Apply',dialog:RULES},
+  {connect:{from:'waterNear',to:'waterShare',port:'subjects'}},
+  {select:'waterShare'},
+  {click:'#configure-step',label:'Configure…',opens:RULES},
+  {fill:'[aria-label="Unit for cells"]',label:'Unit for cells',value:'cells',dialog:RULES},
+  {fill:'[aria-label="Unit for cells_no_data"]',label:'Unit for cells_no_data',value:'cells',dialog:RULES},
+  ...computedEvery(0,'cells_in_circle',{column:'cells'},'plus',{column:'cells_no_data'},'cells'),
+  ...computedEvery(1,'water_share',{column:'cells'},'dividedBy',{computed:'cells_in_circle'},'proportion'),
+  ...computedEvery(2,'water_km2',{column:'cells'},'times',0.0004,'km²'),
+  {click:'#rule-editor #config-apply',label:'Apply',dialog:RULES},
+  ...labelled('ruleset-label','Share of each circle that is water'),
+  {connect:{from:'waterShare',to:'waterTable',port:'polygons'}},
+  {run:true},
+  {see:'a row for each of the 75 hospitals: its water cells, the cells in its circle, the share that is water and its area; Tondo Medical Center’s share is the largest, 0.299',check:'water_share'},
+  {note:'On the map: the water cells, the circles shaded by their share of water, and the hospitals.'},
+  {add:'map_output',as:'waterMap'},
+  {connect:{from:'manilaArea',to:'waterMap',port:'area'}},
+  {connect:{from:'water',to:'waterMap',port:'raster'}},
+  {connect:{from:'waterShare',to:'waterMap',port:'polygons'}},
+  {connect:{from:'hospitals',to:'waterMap',port:'points'}},
+  {select:'waterMap'},
+  {fill:'map-label',label:'Label',value:'Open water within 500 m of each hospital, 6 January 2025'},
+  {run:true},
+  ...chapter('waterMap','What the satellite sees near the hospitals',CHAPTERS.water,{date:'2025-01-06'}),
+  {note:'In Notes, the ninth workflow’s part of the write-up: its source, its method, what it found and what it does not say.'},
+  ...WATER_NOTES.flatMap(writeNote),
   ...storyMap()]});
 
 writeFileSync(new URL('../manual.json',import.meta.url),JSON.stringify({

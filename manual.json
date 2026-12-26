@@ -71,7 +71,7 @@
     },
     {
      "file": "area-file-input",
-     "label": "Choose a GeoJSON file…",
+     "label": "Choose a boundary file…",
      "path": "data/manila-study-area.geojson",
      "dialog": "Study area"
     },
@@ -2759,7 +2759,7 @@
     },
     {
      "file": "area-file-input",
-     "label": "Choose a GeoJSON file…",
+     "label": "Choose a boundary file…",
      "path": "data/manila-study-area.geojson",
      "dialog": "Study area"
     },
@@ -5139,7 +5139,7 @@
     },
     {
      "file": "area-file-input",
-     "label": "Choose a GeoJSON file…",
+     "label": "Choose a boundary file…",
      "path": "data/manila-study-area.geojson",
      "dialog": "Study area"
     },
@@ -7224,7 +7224,7 @@
     },
     {
      "file": "area-file-input",
-     "label": "Choose a GeoJSON file…",
+     "label": "Choose a boundary file…",
      "path": "data/surigao-study-area.geojson",
      "dialog": "Study area"
     },
@@ -9623,7 +9623,7 @@
     },
     {
      "file": "area-file-input",
-     "label": "Choose a GeoJSON file…",
+     "label": "Choose a boundary file…",
      "path": "data/manila-study-area.geojson",
      "dialog": "Study area"
     },

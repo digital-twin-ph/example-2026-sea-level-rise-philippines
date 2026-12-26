@@ -57,7 +57,7 @@ const steps={
     {click:'#configure-step',label:'Configure…',opens:'Study area'},
     {click:'#area-file-source summary',label:'Use a boundary file you already have',dialog:'Study area'},
     {fill:'area-file-name-key',label:'Property holding each boundary’s name',value:'name',dialog:'Study area'},
-    {file:'area-file-input',label:'Choose a GeoJSON file…',path,dialog:'Study area'},
+    {file:'area-file-input',label:'Choose a boundary file…',path,dialog:'Study area'},
     {pick:'area-boundary-pick',label:'Units',values:[unit],dialog:'Study area'},
     {click:'#area-boundary-use',label:'Use the selected units',dialog:'Study area'},
     {click:'#area-dialog #config-apply',label:'Apply',dialog:'Study area'}],

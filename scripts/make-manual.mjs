@@ -26,7 +26,7 @@ const steps={
     {add:'point_input',as},{select:as},
     {click:'#configure-step',label:'Configure…',opens:'Input data'},
     {choose:'input-mode',label:'Input method',value:'geojson',shown:'Import GeoJSON'},
-    {file:'input-file',label:'Local file · 40 MB maximum',path},
+    {file:'input-file',label:'Local file',path},
     // #config-apply, NOT #input-apply (2026-11-24). Fieldwork has no control by that id and no button reading
     // "Save Edits"; every Configure… dialog applies with #config-apply. The committed manual.json already said so,
     // which is the only reason the test passed: this generator had drifted from its own output, so regenerating it
@@ -42,7 +42,7 @@ const steps={
     {click:'#configure-step',label:'Configure…',opens:'Input data'},
     {source:GET_IT.hospitals(city)},
     {choose:'input-mode',label:'Input method',value:'csv',shown:'Import CSV'},
-    {file:'input-file',label:'Local file · 40 MB maximum',path:`data/non-commercial/hospitals-doh-registry-${city}.csv`},
+    {file:'input-file',label:'Local file',path:`data/non-commercial/hospitals-doh-registry-${city}.csv`},
     {choose:'csv-longitude',label:'Longitude',value:'longitude'},
     {choose:'csv-latitude',label:'Latitude',value:'latitude'},
     {choose:'csv-id',label:'Record ID',value:'registry_id'},

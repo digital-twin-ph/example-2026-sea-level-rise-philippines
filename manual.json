@@ -123,7 +123,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/non-commercial/hospitals-doh-registry-manila.csv"
     },
     {
@@ -186,7 +186,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/ar6-projection-sites.geojson"
     },
     {
@@ -398,7 +398,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/non-commercial/hospitals-doh-registry-manila.csv"
     },
     {
@@ -458,7 +458,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/ar6-projection-sites.geojson"
     },
     {
@@ -2808,7 +2808,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/non-commercial/hospitals-doh-registry-manila.csv"
     },
     {
@@ -2868,7 +2868,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/ar6-projection-sites.geojson"
     },
     {
@@ -5095,7 +5095,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/ar6-projection-sites.geojson"
     },
     {
@@ -6252,7 +6252,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/non-commercial/hospitals-doh-registry-manila.csv"
     },
     {
@@ -7180,7 +7180,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/ar6-projection-sites.geojson"
     },
     {
@@ -8337,7 +8337,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/non-commercial/hospitals-doh-registry-surigao.csv"
     },
     {
@@ -9854,7 +9854,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/non-commercial/hospitals-doh-registry-manila.csv"
     },
     {
